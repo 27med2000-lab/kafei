@@ -17,7 +17,18 @@ export const FREE_OVER = CATALOGUE._delivery.freeOverFils;
 export const FEE = CATALOGUE._delivery.feeFils;
 // The delivery price: the owner sets it in the dashboard (shop_settings, key "delivery"); prices.json is the fallback.
 let delCache = null, delAt = 0;
-export function forgetDelivery() { delCache = null; }
+export function forgetDelivery() { delCache = null; payCache = null; }
+// How customers can pay (shop_settings, key "payments"): online (KNET, card, Apple Pay) and/or cash on delivery.
+let payCache = null, payAt = 0;
+export async function paySettings() {
+  const base = { online: true, cod: false };
+  if (!supaOn()) return base;
+  if (payCache && Date.now() - payAt < 30000) return payCache;
+  const r = await supa("GET", "/rest/v1/shop_settings?key=eq.payments&select=value").catch(() => null);
+  const v = r && r.ok && Array.isArray(r.data) && r.data[0] && r.data[0].value;
+  payCache = v && (v.online === true || v.cod === true) ? { online: v.online === true, cod: v.cod === true } : base;
+  payAt = Date.now(); return payCache;
+}
 export async function deliverySettings() {
   const base = { feeFils: FEE, freeOverFils: FREE_OVER ?? null };
   if (!supaOn()) return base;

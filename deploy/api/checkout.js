@@ -1,7 +1,7 @@
 // POST /api/checkout  {items:[{id,qty,color}], method:"knet"|"card"|"apple", lang, customer:{name,phone}, address:{gov,area,block,street,avenue,house,notes}}
 // Recomputes the total from the shop's own prices, creates a MyFatoorah invoice for the chosen method,
 // records the order as pending and returns {link, orderId, total}. The browser never decides the price.
-import { METHODS, json, readBody, mf, paymentMethodId, money, buildOrder, applyCode, getCatalogue, saveOrder, userFromToken, bearer } from "./_lib.js";
+import { METHODS, json, readBody, mf, paymentMethodId, money, buildOrder, applyCode, getCatalogue, saveOrder, userFromToken, bearer, paySettings } from "./_lib.js";
 
 const FAIL = "The payment page could not open. Try again, or choose another payment method.";
 
@@ -15,6 +15,7 @@ export default async function handler(req, res) {
   if (b && !code) return json(res, 400, { error: "method", message: "Choose KNET, card or Apple Pay." });
   const o = buildOrder(b, await getCatalogue());
   if (o.error) return json(res, o.error.status, o.error.body);
+  if (!(await paySettings()).online) return json(res, 400, { error: "method", message: "Online payment isn't available yet. Choose cash on delivery." });
   const codeErr = await applyCode(o, b.code).catch(() => "The discount code could not be checked. Try again.");
   if (codeErr) return json(res, 400, { error: "code", message: codeErr });
 

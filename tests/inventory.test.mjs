@@ -7,6 +7,7 @@ const { start, db } = await import("./fake-supabase.mjs");
 process.env.SUPABASE_URL = "http://127.0.0.1:4912"; process.env.SUPABASE_SERVICE_ROLE_KEY = "service-test-key"; process.env.ADMIN_EMAILS = "owner@kafei.test";
 process.env.PRICES_FILE = new URL("./fixtures/test-prices.json", import.meta.url).pathname;
 const srv = await start(4912);
+db.settings.push({ key: "payments", value: { online: true, cod: true } });   // these tests place cash orders
 const x = db.products.find(p => p.id === "xbloom-studio");
 x.colors = [{ id: "twilight", name_en: "Twilight", name_ar: "توايلايت", hex: "#E9E7E3" }, { id: "offline-blue", name_en: "Offline Blue", name_ar: "أزرق", hex: "#2F5FC4" }];
 const lib = await import("../api/_lib.js");

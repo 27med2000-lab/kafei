@@ -7,6 +7,7 @@ const CONFIG = {
   whatsapp: "96566908822",
   phoneVerified: true,
   freeOver: null, fee: 1500,     // fils
+  pay: { online: true, cod: false },   // how customers can pay; /api/settings brings the owner's choice
   // Visitor tracking. Paste the IDs to switch it on: Google Analytics "G-..." and the Meta pixel number.
   // Nothing loads until a visitor presses "Accept" on the cookie bar. Empty = no bar and no tracking.
   analytics: { ga4: "G-HXR99YQW73", metaPixel: "924273450680201" },

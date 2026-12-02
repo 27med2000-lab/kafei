@@ -20,7 +20,7 @@ function submitCheckout(e){
   const lines=[t("wa_order"),...cart.map(l=>`• ${l.qty} × ${cName(byId[l.id],colorOf(byId[l.id],l.color))}: ${money(byId[l.id].price*l.qty)}`),...(promo?[`${t("code_line",promo.code)}: −${money(disc(s))}`]:[]),`${t("delivery")}: ${f?money(f):t("free")}`,`${t("total")}: ${money(s-disc(s)+f)}`,`${t("f_name")}: ${v("name")}`,`${t("f_phone")}: +965 ${v("phone")}`,`${t("co_addr")}: ${lang==="ar"?g[2]:g[1]}, ${v("area")}, ${t("f_block")} ${v("block")}, ${t("f_street")} ${v("street")}${v("avenue")?", "+v("avenue"):""}, ${v("house")}`,`${t("co_pay")}: ${t("pay_"+$("input[name=pay]:checked").value)}`];
   if(sbUser&&$("#saveAddr")&&$("#saveAddr").checked) saveProfile({name:v("name"),phone:v("phone").replace(/\D/g,""),gov:v("gov"),area:v("area"),block:v("block"),street:v("street"),avenue:v("avenue"),house:v("house"),notes:v("notes")},true);
   const method=$("input[name=pay]:checked").value;
-  if(CONFIG.payments){ startPayment(method,v,g,lines); return; }
+  if(CONFIG.payments){ if(method==="cod") placeCod(v,g,lines,s,f); else startPayment(method,v,g,lines); return; }
   lastOrder={id:"KF-"+(20000+Math.floor(Math.random()*79999)),wa:wa(lines.join("\n"))};
   demoRecordOrder({id:lastOrder.id,status:"sent",method:"cod",total_fils:s+f,items:cart.map(l=>({id:l.id,color:l.color,name:cName(byId[l.id],colorOf(byId[l.id],l.color)),qty:l.qty}))});
   cart=[]; saveCart(); go("order");
@@ -30,7 +30,7 @@ async function placeCod(v,g,lines,s,f){
   let id=null;
   try{ const tok=await sbToken(), hd={"Content-Type":"application/json"}; if(tok) hd.Authorization="Bearer "+tok;
     const ctl=new AbortController(), timer=setTimeout(()=>ctl.abort(),6000);
-    const r=await fetch(CONFIG.payments.cod,{method:"POST",headers:hd,signal:ctl.signal,body:JSON.stringify({items:cart.map(l=>({id:l.id,qty:l.qty,color:l.color})),lang,customer:{name:v("name"),phone:v("phone")},address:{gov:g[0],area:v("area"),block:v("block"),street:v("street"),avenue:v("avenue"),house:v("house"),notes:v("notes")}})});
+    const r=await fetch(CONFIG.payments.cod,{method:"POST",headers:hd,signal:ctl.signal,body:JSON.stringify({items:cart.map(l=>({id:l.id,qty:l.qty,color:l.color})),lang,code:promo?promo.code:undefined,customer:{name:v("name"),phone:v("phone")},address:{gov:g[0],area:v("area"),block:v("block"),street:v("street"),avenue:v("avenue"),house:v("house"),notes:v("notes")}})});
     clearTimeout(timer); const d=await r.json().catch(()=>({})); if(r.ok&&d.orderId) id=d.orderId;
   }catch(e){}
   // the order still goes to WhatsApp if the server could not record it

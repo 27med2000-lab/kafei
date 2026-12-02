@@ -6,6 +6,7 @@ const CONFIG = {
   whatsapp: "96566908822",
   phoneVerified: true,
   freeOver: null, fee: 1500,     // fils
+  pay: { online: true, cod: false },   // how customers can pay; /api/settings brings the owner's choice
   // Visitor tracking. Paste the IDs to switch it on: Google Analytics "G-..." and the Meta pixel number.
   // Nothing loads until a visitor presses "Accept" on the cookie bar. Empty = no bar and no tracking.
   analytics: { ga4: "G-HXR99YQW73", metaPixel: "924273450680201" },
@@ -903,7 +904,7 @@ document.addEventListener("keydown",e=>{
     if(e.shiftKey&&document.activeElement===a){ e.preventDefault(); z.focus(); } else if(!e.shiftKey&&document.activeElement===z){ e.preventDefault(); a.focus(); } }
 });
 /* ===== cart ===== */
-const sub=()=>cart.reduce((s,l)=>s+byId[l.id].price*l.qty,0);
+const sub=()=>cart.reduce((s,l)=>s+(byId[l.id]?byId[l.id].price*l.qty:0),0);
 const count=()=>cart.reduce((s,l)=>s+l.qty,0);
 const fee=s=>s===0||(CONFIG.freeOver&&s>=CONFIG.freeOver)?0:CONFIG.fee;
 function saveCart(){ store.set("kafei-cart2",cart); updateCount(); }
@@ -922,6 +923,8 @@ let promo=null;
 const disc=s=>!promo||!s?0:promo.kind==="percent"?Math.round(s*promo.value/100):Math.min(promo.value,s);
 const promoLabel=p=>p.kind==="percent"?`${p.value}%`:money(p.value);
 const coTotals=(s,f)=>`<dt>${t("subtotal")}</dt><dd class="num">${money(s)}</dd>${promo?`<dt>${esc(t("code_line",promo.code))}</dt><dd class="num">−${money(disc(s))}</dd>`:""}<dt>${t("delivery")}</dt><dd>${f?money(f):t("free")}</dd><dt class="grand">${t("total")}</dt><dd class="grand num">${money(s-disc(s)+f)}</dd>`;
+/* the payment choices the owner switched on (all of them on a page with no server) */
+const payList=()=>{ const p=CONFIG.payments?CONFIG.pay:{online:true,cod:false}; const l=[...(p.online?["knet","card","apple"]:[]),...(p.cod?["cod"]:[])]; return l.length?l:["knet","card","apple"]; };
 function coRefresh(){ const s=sub(),f=fee(s),d=$("#coTotals"),p=$("#coPay"),i=$("#code"),b=$("#codeBtn");
   if(d) d.innerHTML=coTotals(s,f); if(p) p.textContent=money(s-disc(s)+f);
   if(i){ i.readOnly=!!promo; if(promo) i.value=promo.code; } if(b) b.textContent=promo?t("code_remove"):t("code_apply"); }
@@ -950,7 +953,7 @@ function viewCheckout(){
       <div class="f"><label for="gov">${t("f_gov")} <span class="req" aria-hidden="true">*</span></label><select id="gov" required aria-required="true"><option value="">${t("f_choose")}</option>${GOVS.map(g=>`<option value="${g[0]}">${lang==="ar"?g[2]:g[1]}</option>`).join("")}</select><p class="err" id="gov-err" hidden></p></div>
       ${field("area",t("f_area"))}${field("block",t("f_block"),{mode:"numeric"})}${field("street",t("f_street"))}${field("avenue",t("f_avenue"),{req:false})}${field("house",t("f_house"))}${field("notes",t("f_notes"),{type:"textarea",req:false,full:true})}</div></fieldset>
     <fieldset><legend>${t("code_l")}</legend><div class="codebox"><input id="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" aria-describedby="code-msg" value="${promo?esc(promo.code):""}" ${promo?"readonly":""}><button class="btn ghost" type="button" id="codeBtn">${promo?t("code_remove"):t("code_apply")}</button></div><p class="help" id="code-msg" aria-live="polite">${promo?esc(t("code_on",promo.code,promoLabel(promo))):""}</p></fieldset>
-    <fieldset><legend>${t("co_pay")}</legend><div class="radios">${["knet","card","apple"].map((m,i)=>`<label class="radio"><input type="radio" name="pay" value="${m}" ${i===0?"checked":""}><span>${t("pay_"+m)}</span></label>`).join("")}</div></fieldset>
+    <fieldset><legend>${t("co_pay")}</legend><div class="radios">${payList().map((m,i)=>`<label class="radio"><input type="radio" name="pay" value="${m}" ${i===0?"checked":""}><span>${t("pay_"+m)}</span></label>`).join("")}</div></fieldset>
     <button class="btn" type="submit" style="width:100%;min-height:58px">${t("place")}, <span class="num" id="coPay">${money(s-disc(s)+f)}</span></button><p class="demo">${t(CONFIG.payments?"demo_live":"demo")}</p><p class="demo">${lang==="ar"?`بالدفع فأنت توافق على <a href="/terms">شروط البيع</a> و<a href="/returns">سياسة الإرجاع</a>.`:`By paying you agree to our <a href="/terms">terms of sale</a> and <a href="/returns">returns policy</a>.`}</p>
   </form>
   <aside class="summary" aria-labelledby="sumH"><h2 id="sumH">${t("cart_h")}</h2>${cart.map(l=>`<p style="display:flex;justify-content:space-between;gap:12px;padding:6px 0"><span>${l.qty} × ${esc(cName(byId[l.id],colorOf(byId[l.id],l.color)))}</span><span class="num">${money(byId[l.id].price*l.qty)}</span></p>`).join("")}
@@ -982,7 +985,7 @@ function submitCheckout(e){
   const lines=[t("wa_order"),...cart.map(l=>`• ${l.qty} × ${cName(byId[l.id],colorOf(byId[l.id],l.color))}: ${money(byId[l.id].price*l.qty)}`),...(promo?[`${t("code_line",promo.code)}: −${money(disc(s))}`]:[]),`${t("delivery")}: ${f?money(f):t("free")}`,`${t("total")}: ${money(s-disc(s)+f)}`,`${t("f_name")}: ${v("name")}`,`${t("f_phone")}: +965 ${v("phone")}`,`${t("co_addr")}: ${lang==="ar"?g[2]:g[1]}, ${v("area")}, ${t("f_block")} ${v("block")}, ${t("f_street")} ${v("street")}${v("avenue")?", "+v("avenue"):""}, ${v("house")}`,`${t("co_pay")}: ${t("pay_"+$("input[name=pay]:checked").value)}`];
   if(sbUser&&$("#saveAddr")&&$("#saveAddr").checked) saveProfile({name:v("name"),phone:v("phone").replace(/\D/g,""),gov:v("gov"),area:v("area"),block:v("block"),street:v("street"),avenue:v("avenue"),house:v("house"),notes:v("notes")},true);
   const method=$("input[name=pay]:checked").value;
-  if(CONFIG.payments){ startPayment(method,v,g,lines); return; }
+  if(CONFIG.payments){ if(method==="cod") placeCod(v,g,lines,s,f); else startPayment(method,v,g,lines); return; }
   lastOrder={id:"KF-"+(20000+Math.floor(Math.random()*79999)),wa:wa(lines.join("\n"))};
   demoRecordOrder({id:lastOrder.id,status:"sent",method:"cod",total_fils:s+f,items:cart.map(l=>({id:l.id,color:l.color,name:cName(byId[l.id],colorOf(byId[l.id],l.color)),qty:l.qty}))});
   cart=[]; saveCart(); go("order");
@@ -992,7 +995,7 @@ async function placeCod(v,g,lines,s,f){
   let id=null;
   try{ const tok=await sbToken(), hd={"Content-Type":"application/json"}; if(tok) hd.Authorization="Bearer "+tok;
     const ctl=new AbortController(), timer=setTimeout(()=>ctl.abort(),6000);
-    const r=await fetch(CONFIG.payments.cod,{method:"POST",headers:hd,signal:ctl.signal,body:JSON.stringify({items:cart.map(l=>({id:l.id,qty:l.qty,color:l.color})),lang,customer:{name:v("name"),phone:v("phone")},address:{gov:g[0],area:v("area"),block:v("block"),street:v("street"),avenue:v("avenue"),house:v("house"),notes:v("notes")}})});
+    const r=await fetch(CONFIG.payments.cod,{method:"POST",headers:hd,signal:ctl.signal,body:JSON.stringify({items:cart.map(l=>({id:l.id,qty:l.qty,color:l.color})),lang,code:promo?promo.code:undefined,customer:{name:v("name"),phone:v("phone")},address:{gov:g[0],area:v("area"),block:v("block"),street:v("street"),avenue:v("avenue"),house:v("house"),notes:v("notes")}})});
     clearTimeout(timer); const d=await r.json().catch(()=>({})); if(r.ok&&d.orderId) id=d.orderId;
   }catch(e){}
   // the order still goes to WhatsApp if the server could not record it
@@ -1065,7 +1068,7 @@ applyLang();
 /* (a host without the /api functions answers 404: then checkout sends every order on WhatsApp instead of showing a payment error) */
 let booted=false; const boot=()=>{ if(booted) return; booted=true; render(); };
 /* a link straight to an inner page draws at once (the pre-built home was cleared for it), unless it names a product only the server knows */
-const deepNow=()=>{ if(!document.documentElement.classList.contains("deep")) return false; const h=curKey(); return !(h.startsWith("p-")&&!byId[h.slice(2)])&&!h.startsWith("brand-"); };
+const deepNow=()=>{ if(!document.documentElement.classList.contains("deep")) return false; const h=curKey(); return !(h.startsWith("p-")&&!byId[h.slice(2)])&&!h.startsWith("brand-")&&!cart.some(l=>!byId[l.id]); };   /* a saved cart needs the products first */
 if(CONFIG.payments&&CONFIG.payments.products){
   // until the server answers, show nothing rather than the built-in list (it may hold products you've hidden)
   const BUILTIN=P.slice(); P.length=0; for(const k of Object.keys(byId)) delete byId[k];
@@ -1084,6 +1087,7 @@ if(CONFIG.payments&&CONFIG.payments.products){
 /* the delivery price the owner set in the dashboard */
 if(CONFIG.payments&&CONFIG.payments.settings) fetch(CONFIG.payments.settings).then(r=>r.status===200?r.json():null).then(d=>{
   if(!d||!Number.isInteger(d.fee)) return; const free=Number.isInteger(d.freeOver)&&d.freeOver>0?d.freeOver:null;
-  if(d.fee===CONFIG.fee&&free===CONFIG.freeOver) return; CONFIG.fee=d.fee; CONFIG.freeOver=free; if(booted) refreshInPlace(); }).catch(()=>{});
+  const pay=d.pay&&(d.pay.online===true||d.pay.cod===true)?{online:d.pay.online===true,cod:d.pay.cod===true}:CONFIG.pay;
+  if(d.fee===CONFIG.fee&&free===CONFIG.freeOver&&pay.online===CONFIG.pay.online&&pay.cod===CONFIG.pay.cod) return; CONFIG.fee=d.fee; CONFIG.freeOver=free; CONFIG.pay=pay; if(booted) refreshInPlace(); }).catch(()=>{});
 })();
 

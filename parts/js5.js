@@ -36,7 +36,7 @@ applyLang();
 /* (a host without the /api functions answers 404: then checkout sends every order on WhatsApp instead of showing a payment error) */
 let booted=false; const boot=()=>{ if(booted) return; booted=true; render(); };
 /* a link straight to an inner page draws at once (the pre-built home was cleared for it), unless it names a product only the server knows */
-const deepNow=()=>{ if(!document.documentElement.classList.contains("deep")) return false; const h=curKey(); return !(h.startsWith("p-")&&!byId[h.slice(2)])&&!h.startsWith("brand-"); };
+const deepNow=()=>{ if(!document.documentElement.classList.contains("deep")) return false; const h=curKey(); return !(h.startsWith("p-")&&!byId[h.slice(2)])&&!h.startsWith("brand-")&&!cart.some(l=>!byId[l.id]); };   /* a saved cart needs the products first */
 if(CONFIG.payments&&CONFIG.payments.products){
   // until the server answers, show nothing rather than the built-in list (it may hold products you've hidden)
   const BUILTIN=P.slice(); P.length=0; for(const k of Object.keys(byId)) delete byId[k];
@@ -55,6 +55,7 @@ if(CONFIG.payments&&CONFIG.payments.products){
 /* the delivery price the owner set in the dashboard */
 if(CONFIG.payments&&CONFIG.payments.settings) fetch(CONFIG.payments.settings).then(r=>r.status===200?r.json():null).then(d=>{
   if(!d||!Number.isInteger(d.fee)) return; const free=Number.isInteger(d.freeOver)&&d.freeOver>0?d.freeOver:null;
-  if(d.fee===CONFIG.fee&&free===CONFIG.freeOver) return; CONFIG.fee=d.fee; CONFIG.freeOver=free; if(booted) refreshInPlace(); }).catch(()=>{});
+  const pay=d.pay&&(d.pay.online===true||d.pay.cod===true)?{online:d.pay.online===true,cod:d.pay.cod===true}:CONFIG.pay;
+  if(d.fee===CONFIG.fee&&free===CONFIG.freeOver&&pay.online===CONFIG.pay.online&&pay.cod===CONFIG.pay.cod) return; CONFIG.fee=d.fee; CONFIG.freeOver=free; CONFIG.pay=pay; if(booted) refreshInPlace(); }).catch(()=>{});
 })();
 </script>

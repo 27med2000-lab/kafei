@@ -24,7 +24,7 @@ const order = qty => ({ method: "knet", lang: "en", items: [{ id: "sias-cattopia
 
 await check("with nothing saved, delivery is the prices.json default (KWD 1.500)", async () => {
   const r = await call(checkout, { body: order(2) }); assert.equal(r.status, 200, JSON.stringify(r.body)); assert.equal(r.body.total, "10.500");
-  const s = await call(settings, { method: "GET" }); assert.deepEqual(s.body, { fee: 1500, freeOver: null }); });
+  const s = await call(settings, { method: "GET" }); assert.deepEqual(s.body, { fee: 1500, freeOver: null, pay: { online: true, cod: false } }); });
 await check("the dashboard form is checked and turned into fils", async () => {
   assert.deepEqual(cleanDelivery({ fee: "2", free_over: "" }).value, { fee_fils: 2000, free_over_fils: null });
   assert.deepEqual(cleanDelivery({ fee: "0", free_over: "9.000" }).value, { fee_fils: 0, free_over_fils: 9000 });
@@ -42,7 +42,7 @@ await check("checkout charges the new price, and nothing over the free-delivery 
   const two = await call(checkout, { body: order(2) }); assert.equal(two.body.total, "9.000");          // 9.000 >= 9.000: free
   assert.ok(!lastInvoice.InvoiceItems.some(i => i.ItemName === "Delivery"), "no delivery line when free"); });
 await check("the shop page reads the new price", async () => {
-  const s = await call(settings, { method: "GET" }); assert.deepEqual(s.body, { fee: 2000, freeOver: 9000 }); });
+  const s = await call(settings, { method: "GET" }); assert.deepEqual(s.body, { fee: 2000, freeOver: 9000, pay: { online: true, cod: false } }); });
 await check("the dashboard shows the current price", async () => {
   const r = await call(admin, { method: "GET", url: "/?days=30", token: "admin-token" }); assert.equal(r.status, 200);
   assert.deepEqual(r.body.deliveryPrice, { feeFils: 2000, freeOverFils: 9000 }); });

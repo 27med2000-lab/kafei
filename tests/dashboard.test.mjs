@@ -5,6 +5,7 @@ import { start, db, log } from "./fake-supabase.mjs";
 process.env.SUPABASE_URL = "http://127.0.0.1:4911"; process.env.SUPABASE_SERVICE_ROLE_KEY = "service-test-key"; process.env.ADMIN_EMAILS = "Owner@Kafei.test, someone@else.test";
 process.env.PRICES_FILE = new URL("./fixtures/test-prices.json", import.meta.url).pathname;
 const srv = await start(4911);
+db.settings.push({ key: "payments", value: { online: true, cod: true } });   // these tests place cash orders
 const admin = (await import("../api/admin.js")).default, cod = (await import("../api/order-cod.js")).default;
 function call(h, { method = "GET", url = "/api/admin?days=30", token, body } = {}) {
   return new Promise(ok => { const req = Readable.from(body ? [JSON.stringify(body)] : []); req.method = method; req.url = url; req.headers = token ? { authorization: "Bearer " + token } : {};

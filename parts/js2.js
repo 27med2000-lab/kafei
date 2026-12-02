@@ -1,5 +1,5 @@
 /* ===== cart ===== */
-const sub=()=>cart.reduce((s,l)=>s+byId[l.id].price*l.qty,0);
+const sub=()=>cart.reduce((s,l)=>s+(byId[l.id]?byId[l.id].price*l.qty:0),0);
 const count=()=>cart.reduce((s,l)=>s+l.qty,0);
 const fee=s=>s===0||(CONFIG.freeOver&&s>=CONFIG.freeOver)?0:CONFIG.fee;
 function saveCart(){ store.set("kafei-cart2",cart); updateCount(); }
