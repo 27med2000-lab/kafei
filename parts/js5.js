@@ -52,5 +52,9 @@ if(CONFIG.payments&&CONFIG.payments.products){
   for(const l of cartSaved) if(!have.has(lineKey(l))&&okLine(l)) cart.push(l);
   updateCount(); renderFooter(); if(booted) refreshInPlace(); else boot();
 }).catch(()=>{ useBuiltin(); if(booted) refreshInPlace(); boot(); }); } else boot();
+/* the delivery price the owner set in the dashboard */
+if(CONFIG.payments&&CONFIG.payments.settings) fetch(CONFIG.payments.settings).then(r=>r.status===200?r.json():null).then(d=>{
+  if(!d||!Number.isInteger(d.fee)) return; const free=Number.isInteger(d.freeOver)&&d.freeOver>0?d.freeOver:null;
+  if(d.fee===CONFIG.fee&&free===CONFIG.freeOver) return; CONFIG.fee=d.fee; CONFIG.freeOver=free; if(booted) refreshInPlace(); }).catch(()=>{});
 })();
 </script>

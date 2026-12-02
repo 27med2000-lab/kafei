@@ -15,6 +15,19 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 export const CATALOGUE = JSON.parse(fs.readFileSync(process.env.PRICES_FILE || path.join(here, "prices.json"), "utf8"));
 export const FREE_OVER = CATALOGUE._delivery.freeOverFils;
 export const FEE = CATALOGUE._delivery.feeFils;
+// The delivery price: the owner sets it in the dashboard (shop_settings, key "delivery"); prices.json is the fallback.
+let delCache = null, delAt = 0;
+export function forgetDelivery() { delCache = null; }
+export async function deliverySettings() {
+  const base = { feeFils: FEE, freeOverFils: FREE_OVER ?? null };
+  if (!supaOn()) return base;
+  if (delCache && Date.now() - delAt < 30000) return delCache;
+  const r = await supa("GET", "/rest/v1/shop_settings?key=eq.delivery&select=value").catch(() => null);
+  const v = r && r.ok && Array.isArray(r.data) && r.data[0] && r.data[0].value;
+  delCache = v && Number.isInteger(v.fee_fils) && v.fee_fils >= 0
+    ? { feeFils: v.fee_fils, freeOverFils: Number.isInteger(v.free_over_fils) && v.free_over_fils > 0 ? v.free_over_fils : null } : base;
+  delAt = Date.now(); return delCache;
+}
 const MF_ENV = (process.env.MYFATOORAH_BASE || "").trim();
 export const MF_BASE = (/^https:\/\//.test(MF_ENV) ? MF_ENV : "https://apitest.myfatoorah.com").replace(/\/+$/, "");
 // The shop's payment choices and MyFatoorah's codes for them
@@ -163,7 +176,8 @@ export function buildOrder(b, cat = CATALOGUE) {
     items.push({ id: l.id, ...(color ? { color: color.id } : {}), name: label, qty: q, price_fils: p.price });
   }
   if (!products.length) return bad("empty", "The cart is empty.");
-  const fee = FREE_OVER && sub >= FREE_OVER ? 0 : FEE;   // FREE_OVER null: delivery is always charged
+  const dl = cat._delivery || { feeFils: FEE, freeOverFils: FREE_OVER };
+  const fee = dl.freeOverFils && sub >= dl.freeOverFils ? 0 : dl.feeFils;   // freeOverFils null: delivery is always charged
   if (fee) products.push({ name: "Delivery", description: "Delivery in Kuwait", price: Number(money(fee)), quantity: 1 });
   const a = b.address || {};
   if (!a.gov || !a.area || !a.block || !a.street || !a.house) return bad("address", "Fill in the delivery address.");
@@ -255,7 +269,7 @@ export async function productRows() {
 export async function getCatalogue() {
   const rows = await productRows().catch(() => null);
   if (!rows) return CATALOGUE;
-  const out = { _delivery: CATALOGUE._delivery };
+  const out = { _delivery: await deliverySettings() };
   const lv = await stockLevels();
   for (const p of rows) if (p.visible) out[p.id] = { name: p.name_en, price: p.price_fils,
     ...(lv[p.id] !== undefined ? { left: lv[p.id], soldOut: lv[p.id] === 0 } : {}),

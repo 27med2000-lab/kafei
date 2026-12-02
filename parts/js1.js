@@ -16,7 +16,7 @@ const CONFIG = {
   // Customer accounts (Supabase). The publishable key is public by design; the database rules decide what each customer can see.
   // Off on the claude.ai preview (it can't reach Supabase); on everywhere else.
   accounts: (/^https?:$/.test(location.protocol) && !/claude|anthropic/i.test(location.hostname)) ? { url: "https://gupwztbbazuusnimjkvt.supabase.co", anonKey: "sb_publishable_TqNf6lA2qlFbYbVpsDcxjg_r8Gbf70p", googleClientId: "735250984104-g1kjolr1tvsmbgk1ajqhg276rdj7o9dc.apps.googleusercontent.com" } : null,
-  payments: (/^https?:$/.test(location.protocol) && !/claude|anthropic/i.test(location.hostname)) ? { checkout: "/api/checkout", status: "/api/status", cod: "/api/order-cod", products: "/api/products" } : null
+  payments: (/^https?:$/.test(location.protocol) && !/claude|anthropic/i.test(location.hostname)) ? { checkout: "/api/checkout", status: "/api/status", cod: "/api/order-cod", products: "/api/products", settings: "/api/settings" } : null
 };
 
 /* ===== real stock only. Set price in fils (e.g. 389000 = KWD 389.000) once known. ===== */
@@ -64,7 +64,7 @@ en:{menu:"Menu",skip:"Skip to content",nav_home:"Home",nav_shop:"Shop",nav_deliv
   film_esp:"An espresso shot through a bottomless portafilter", film_po:"Coffee blooming in a pour-over filter", film_po2:"Pouring water from a kettle into a dripper",
   shop_esp:"Espresso machines", shop_po:"Pour-over machines",
   deliv_more:"Delivery details", deliv_page_h:"Delivery",
-  fx_same:"Same day", fx_fee:"Delivery fee", fx_pay:"Payment", fx_fee_v:"KWD 1.500 anywhere in Kuwait.", fx_pay_v:"KNET, card or Apple Pay.", fx_same_v:"Order before 2 pm and it reaches the Capital and Hawalli the same day.",
+  fx_same:"Same day", fx_fee:"Delivery fee", fx_pay:"Payment", fx_fee_v:()=>delWhere()+".", fx_pay_v:"KNET, card or Apple Pay.", fx_same_v:"Order before 2 pm and it reaches the Capital and Hawalli the same day.",
   how_h:"How ordering works", st1:"Choose a product and tap Ask for price, or add it to your cart.", st2:"We reply on WhatsApp with the price and the delivery time.", st3:"Pay by KNET, card or Apple Pay.",
   far_h:"Outside the Capital and Hawalli?", far_p:"Message us and we'll tell you the delivery day for your area.", far_wa:"Hello Kafei, when can you deliver to my area?",
   about_h:"About us", about_lead:"Kafei sells a short list of coffee machines and beans in Kuwait, in Arabic and English.",
@@ -74,14 +74,14 @@ en:{menu:"Menu",skip:"Skip to content",nav_home:"Home",nav_shop:"Shop",nav_deliv
   cart_n:n=>n===1?"1 item in cart":`${n} items in cart`,
   lead:"A short list of coffee gear, chosen and delivered in Kuwait.",
   t1:"Same day in the Capital and Hawalli when you order before 2 pm",
-  t2:"Delivery KWD 1.500 anywhere in Kuwait",
+  t2:()=>delLine(),
   t3:"KNET, card or Apple Pay",
   see_all:"See all four", loom_label:"Kafei's four products",
   ask_price:"Ask for price", details:"Details", color_h:"Colour", choose_color:"Choose a colour", view_colors:"View colours", d_close:"close-up of the brewing head", d_side:"side view", details_h:"Closer look", sold_out:"sold out", all_sold:"Every colour is sold out right now. Ask us when the next ones arrive.", one_sold:"Sold out right now. Ask us when the next ones arrive.", out_ask:"Sold out. Ask us", wa_back:n=>`Hello Kafei, when will the ${n} be back in stock?`, add:"Add to cart", added:n=>`Added ${n} to your cart`,
   price_soon:"Price on request. Message us and we'll reply with today's price and delivery time.",
   wa_item:(n)=>`Hello Kafei, what is the price of the ${n}, and when can you deliver it?`,
   deliv_big:"Order before 2 pm and it reaches the Capital and Hawalli the same day.",
-  d2:"Delivery KWD 1.500 anywhere in Kuwait", d3:"Pay with KNET, card or Apple Pay",
+  d2:()=>delLine(), d3:"Pay with KNET, card or Apple Pay",
   ask_h:"Ask us first", ask_p:"Not sure which machine suits your counter or your coffee? Send us a message and we'll help you choose.",
   wa_open:"Message on WhatsApp", copy:"Copy number", copied:"Number copied", copy_fail:"Select the number to copy it",
   shop_h:"Shop", home:"Home",
@@ -109,7 +109,7 @@ ar:{menu:"القائمة",skip:"انتقل إلى المحتوى",nav_home:"ال
   film_esp:"شوت إسبريسو من حامل فلتر مفتوح", film_po:"قهوة تتفتح في فلتر التقطير", film_po2:"صب الماء من الغلاية في القمع",
   shop_esp:"مكائن الإسبريسو", shop_po:"مكائن التقطير",
   deliv_more:"تفاصيل التوصيل", deliv_page_h:"التوصيل",
-  fx_same:"في نفس اليوم", fx_fee:"رسوم التوصيل", fx_pay:"الدفع", fx_fee_v:"1.500 د.ك لجميع مناطق الكويت.", fx_pay_v:"كي نت، بطاقة أو Apple Pay.", fx_same_v:"اطلب قبل الساعة 2 ظهرًا ويصلك في العاصمة وحولي في اليوم نفسه.",
+  fx_same:"في نفس اليوم", fx_fee:"رسوم التوصيل", fx_pay:"الدفع", fx_fee_v:()=>delWhere()+".", fx_pay_v:"كي نت، بطاقة أو Apple Pay.", fx_same_v:"اطلب قبل الساعة 2 ظهرًا ويصلك في العاصمة وحولي في اليوم نفسه.",
   how_h:"كيف تطلب", st1:"اختر المنتج واضغط «اسأل عن السعر»، أو أضفه إلى السلة.", st2:"نرد عليك عبر واتساب بالسعر وموعد التوصيل.", st3:"ادفع بالكي نت أو البطاقة أو Apple Pay.",
   far_h:"خارج العاصمة وحولي؟", far_p:"راسلنا ونخبرك بيوم التوصيل لمنطقتك.", far_wa:"مرحبًا كفي، متى يمكن التوصيل لمنطقتي؟",
   about_h:"من نحن", about_lead:"كفي متجر يبيع قائمة قصيرة من مكائن القهوة والبن في الكويت، بالعربية والإنجليزية.",
@@ -119,14 +119,14 @@ ar:{menu:"القائمة",skip:"انتقل إلى المحتوى",nav_home:"ال
   cart_n:n=>n===1?"منتج واحد في السلة":`${n} منتجات في السلة`,
   lead:"قائمة قصيرة من أدوات القهوة، نختارها ونوصّلها في الكويت.",
   t1:"في نفس اليوم للعاصمة وحولي للطلبات قبل الساعة 2 ظهرًا",
-  t2:"التوصيل 1.500 د.ك لجميع مناطق الكويت",
+  t2:()=>delLine(),
   t3:"كي نت، بطاقة أو Apple Pay",
   see_all:"اعرض المنتجات الأربعة", loom_label:"منتجات كفي الأربعة",
   ask_price:"اسأل عن السعر", details:"التفاصيل", color_h:"اللون", choose_color:"اختر لونًا", view_colors:"عرض الألوان", d_close:"لقطة قريبة لرأس التحضير", d_side:"منظر جانبي", details_h:"نظرة أقرب", sold_out:"نفد", all_sold:"نفدت كل الألوان حاليًا. اسألنا عن موعد وصول الدفعة القادمة.", one_sold:"نفد حاليًا. اسألنا عن موعد وصول الدفعة القادمة.", out_ask:"نفد. اسألنا", wa_back:n=>`مرحبًا كفي، متى يتوفر ${n} من جديد؟`, add:"أضف إلى السلة", added:n=>`أُضيف ${n} إلى سلتك`,
   price_soon:"السعر عند الطلب. راسلنا ونرد عليك بسعر اليوم وموعد التوصيل.",
   wa_item:(n)=>`مرحبًا كفي، كم سعر ${n}، ومتى يمكن توصيله؟`,
   deliv_big:"اطلب قبل الساعة 2 ظهرًا ويصلك في العاصمة وحولي في اليوم نفسه.",
-  d2:"التوصيل 1.500 د.ك لجميع مناطق الكويت", d3:"ادفع بالكي نت أو البطاقة أو Apple Pay",
+  d2:()=>delLine(), d3:"ادفع بالكي نت أو البطاقة أو Apple Pay",
   ask_h:"اسألنا أولًا", ask_p:"محتار أي ماكينة تناسب مطبخك أو قهوتك؟ راسلنا ونساعدك في الاختيار.",
   wa_open:"راسلنا عبر واتساب", copy:"انسخ الرقم", copied:"تم نسخ الرقم", copy_fail:"حدّد الرقم لنسخه",
   shop_h:"المتجر", home:"الرئيسية",
@@ -161,6 +161,10 @@ const L=o=>o==null?"":(typeof o==="string"?o:o[lang]??o.en);
 const other=o=>lang==="ar"?o.en:o.ar;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+/* the delivery price in words, from CONFIG (which /api/settings updates with the owner's dashboard price) */
+const delFree=()=>CONFIG.freeOver?(lang==="ar"?`، ومجاني من ${money(CONFIG.freeOver)}`:`, free from ${money(CONFIG.freeOver)}`):"";
+const delWhere=()=>(CONFIG.fee?(lang==="ar"?`${money(CONFIG.fee)} لجميع مناطق الكويت`:`${money(CONFIG.fee)} anywhere in Kuwait`):(lang==="ar"?"مجاني لجميع مناطق الكويت":"Free anywhere in Kuwait"))+delFree();
+const delLine=()=>(CONFIG.fee?(lang==="ar"?`التوصيل ${money(CONFIG.fee)} لجميع مناطق الكويت`:`Delivery ${money(CONFIG.fee)} anywhere in Kuwait`):(lang==="ar"?"توصيل مجاني لجميع مناطق الكويت":"Free delivery anywhere in Kuwait"))+delFree();
 const money=f=>{const v=(f/1000).toFixed(3);return lang==="ar"?`${v} د.ك`:`KWD ${v}`};
 const wa=text=>`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
 const ICON={

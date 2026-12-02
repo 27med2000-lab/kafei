@@ -1,6 +1,6 @@
 import { buildOrder } from "../api/_lib.js";
 import { cleanProduct } from "../api/admin.js";
-const cat = { _delivery: { freeOverFils: 15000, feeFils: 1500 }, "xbloom-studio": { name: "xBloom Studio", price: 199000, colors: [{ id: "twilight", name: "Twilight" }, { id: "offline-blue", name: "Offline Blue", soldOut: true }] }, "sias-cattopia": { name: "SIAS", price: 4500 } };
+const cat = { _delivery: { freeOverFils: null, feeFils: 1500 }, "xbloom-studio": { name: "xBloom Studio", price: 199000, colors: [{ id: "twilight", name: "Twilight" }, { id: "offline-blue", name: "Offline Blue", soldOut: true }] }, "sias-cattopia": { name: "SIAS", price: 4500 } };
 const base = { customer: { name: "Test Buyer", phone: "66123456" }, address: { gov: "capital", area: "Shuwaikh", block: "1", street: "2", house: "3" } };
 let fail = 0; const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); if (!c) fail++; };
 let r = buildOrder({ ...base, items: [{ id: "xbloom-studio", qty: 1, color: "twilight" }] }, cat);

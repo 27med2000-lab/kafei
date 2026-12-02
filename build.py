@@ -1,6 +1,6 @@
 """Build Kafei v3: app.js (all logic), index.html (artifact page), site.html (standalone)."""
 import os, re, subprocess
-os.chdir('/home/user/kafei/v3')
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
 parts = ['js1.js', 'views.js', 'menu.js', 'js2.js', 'js3.js', 'js4.js', 'js5.js']
 js = ''.join(open('parts/' + p).read() for p in parts)
 js = js.replace('<script>\n', '', 1)
@@ -28,7 +28,7 @@ for f in os.listdir("img"): shutil.copy("img/" + f, D + "/img/" + f)
 os.makedirs(D + "/fonts", exist_ok=True)
 for f in os.listdir("fonts"):
     if f.endswith(".woff2"): shutil.copy("fonts/" + f, D + "/fonts/" + f)
-for f in ("_lib.js", "checkout.js", "status.js", "myfatoorah-webhook.js", "order-cod.js", "admin.js", "products.js", "login.js", "discount.js", "alerts.js", "pages.js", "prices.json"): shutil.copy("api/" + f, D + "/api/" + f)
+for f in ("_lib.js", "checkout.js", "status.js", "myfatoorah-webhook.js", "order-cod.js", "admin.js", "products.js", "login.js", "discount.js", "alerts.js", "settings.js", "pages.js", "prices.json"): shutil.copy("api/" + f, D + "/api/" + f)
 shutil.copy("admin.html", D + "/admin.html"); shutil.copy("privacy.html", D + "/privacy.html"); shutil.copy("terms.html", D + "/terms.html"); shutil.copy("returns.html", D + "/returns.html"); shutil.copy("404.html", D + "/404.html"); shutil.copy("admin.js", D + "/admin.js")
 shutil.copy("server.mjs", D + "/server.mjs"); shutil.copy("htaccess.txt", D + "/.htaccess")  # Apache/LiteSpeed hosts  # for Node.js hosts such as Hostinger: npm start
 open(D + "/vercel.json", "w").write('{\n  "headers": [{ "source": "/api/(.*)", "headers": [{ "key": "Cache-Control", "value": "no-store" }] }],\n  "functions": { "api/*.js": { "includeFiles": "api/prices.json" } }\n}\n')
