@@ -29,7 +29,15 @@ await check("a working live key lists the methods, and says which are missing", 
 await check("a refused key comes back as not ok with MyFatoorah's own message", async () => {
   answer = { status: 401, body: { IsSuccess: false, Message: "Unauthorized" } };
   const r = await call(admin, { token: "admin-token", body: { action: "payments_check" } });
-  assert.equal(r.body.ok, false); assert.equal(r.body.status, 401); assert.equal(r.body.message, "Unauthorized"); });
+  assert.equal(r.body.ok, false); assert.equal(r.body.status, 401); assert.equal(r.body.message, "Unauthorized");
+  assert.equal(r.body.testServerAccepts, false); assert.deepEqual(r.body.key, { length: 19, end: "-123", spaces: false, quotesOrBearer: false }); });
+await check("a test key refused on live is recognised as a test key", async () => {
+  const real = globalThis.fetch;
+  globalThis.fetch = async (url, o) => String(url).includes("apitest.myfatoorah.com")
+    ? new Response(JSON.stringify({ IsSuccess: true, Data: { PaymentMethods: [] } }), { status: 200 })
+    : String(url).includes("myfatoorah.com") ? new Response(JSON.stringify({ IsSuccess: false, Message: "The token is not valid or expired!" }), { status: 401 }) : real(url, o);
+  const r = await call(admin, { token: "admin-token", body: { action: "payments_check" } }); globalThis.fetch = real;
+  assert.equal(r.body.ok, false); assert.equal(r.body.testServerAccepts, true); assert.ok(!r.raw.includes("secret-live-key-123")); });
 
 srv.close();
 for (const [s, n] of results) console.log(s, n);
