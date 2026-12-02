@@ -4,7 +4,7 @@
 //   POST {action:"delivery", order_id, delivery_status}         -> mark an order delivered / to deliver / cancelled
 //   POST {action:"delivery_price", fee:"1.500", free_over:"10.000"|""}   -> what customers pay for delivery
 //   POST {action:"code_save", code:{code, kind, value, once, min, ends, active}} / {action:"code_delete", code} -> discount codes
-import { sbAuth, json, readBody, supa, supaOn, userFromToken, bearer, isAdmin, CATALOGUE, GOVS, CATS, productRows, forgetCatalogue, adjustStock, deliverySettings, forgetDelivery } from "./_lib.js";
+import { sbAuth, json, readBody, supa, supaOn, userFromToken, bearer, isAdmin, CATALOGUE, GOVS, CATS, productRows, forgetCatalogue, adjustStock, deliverySettings, forgetDelivery, mf, MF_BASE, METHODS } from "./_lib.js";
 
 const SAME_DAY = new Set(["capital", "hawalli"]);
 const PLACED = new Set(["paid", "cod"]);          // an order counts once it is paid online or placed for cash
@@ -153,6 +153,7 @@ export default async function handler(req, res) {
         const r = await orderAlert({ id: "TEST", method: "knet", total_fils: 9000, phone: "00000000", address: "Test only: no delivery needed", items: [{ name: "Test alert from the Kafei dashboard", qty: 1 }] });
         return json(res, 200, r);
       }
+      if (b?.action === "payments_check") return paymentsCheck(res);
       if (b?.action === "delivery_price") return saveDelivery(res, b);
       if (b?.action === "code_save") return saveCode(res, b.code || {});
       if (b?.action === "code_delete") {
@@ -293,4 +294,20 @@ async function saveDelivery(res, b) {
   if (!r.ok) return json(res, 502, { error: "save", message: r.status === 404 ? "Run 12_shop_settings.sql in Supabase first." : "The delivery price was not saved. Try again." });
   forgetDelivery();
   return json(res, 200, { saved: true });
+}
+
+// Asks MyFatoorah which payment methods this account has, with the key and server set in Hostinger.
+// Shows the owner the gateway's own answer; never returns the key.
+export async function paymentsCheck(res) {
+  const out = { server: MF_BASE.replace(/^https:\/\//, ""), live: !/apitest/i.test(MF_BASE), ok: false, status: 0, message: "", errors: [], methods: [], has: {} };
+  try {
+    const r = await mf("InitiatePayment", { InvoiceAmount: 1, CurrencyIso: "KWD" });
+    out.status = r.status; out.ok = r.ok; out.message = String(r.data?.Message || "").slice(0, 200);
+    out.errors = (Array.isArray(r.data?.ValidationErrors) ? r.data.ValidationErrors : []).slice(0, 5).map(e => `${e.Name || ""}: ${e.Error || ""}`.slice(0, 150));
+    const list = Array.isArray(r.data?.Data?.PaymentMethods) ? r.data.Data.PaymentMethods : [];
+    out.methods = list.map(m => String(m.PaymentMethodEn || m.PaymentMethodCode || "")).slice(0, 20);
+    const codes = new Set(list.map(m => String(m.PaymentMethodCode || "").toLowerCase()));
+    for (const [k, c] of Object.entries(METHODS)) out.has[k] = codes.has(c);
+  } catch (e) { out.message = e.code === "config" ? "MYFATOORAH_API_KEY is not set in Hostinger." : "Could not reach MyFatoorah: " + String(e.message || "").slice(0, 120); }
+  return json(res, 200, out);
 }
