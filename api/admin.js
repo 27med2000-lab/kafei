@@ -309,5 +309,13 @@ export async function paymentsCheck(res) {
     const codes = new Set(list.map(m => String(m.PaymentMethodCode || "").toLowerCase()));
     for (const [k, c] of Object.entries(METHODS)) out.has[k] = codes.has(c);
   } catch (e) { out.message = e.code === "config" ? "MYFATOORAH_API_KEY is not set in Hostinger." : "Could not reach MyFatoorah: " + String(e.message || "").slice(0, 120); }
+  // what the saved key looks like (never the key itself), so the owner can compare it with the portal
+  const raw = process.env.MYFATOORAH_API_KEY || "", key = raw.trim().replace(/^bearer\s+/i, "").replace(/^["']|["']$/g, "");
+  out.key = { length: key.length, end: key.length > 12 ? key.slice(-4) : "", spaces: /\s/.test(key), quotesOrBearer: key !== raw.trim() };
+  // refused on live: is it a test key? MyFatoorah's test server answers the same call
+  if (!out.ok && out.live && (out.status === 401 || out.status === 403) && key) {
+    try { const t = await fetch("https://apitest.myfatoorah.com/v2/InitiatePayment", { method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ InvoiceAmount: 1, CurrencyIso: "KWD" }) });
+      const d = await t.json().catch(() => ({})); out.testServerAccepts = t.ok && d.IsSuccess !== false; } catch { out.testServerAccepts = null; }
+  }
   return json(res, 200, out);
 }
