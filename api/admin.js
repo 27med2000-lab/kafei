@@ -2,9 +2,10 @@
 //   GET  ?days=30            -> every figure the dashboard shows, computed here from real rows only
 //   POST {action:"stock", product_id, units, low_at}            -> set stock
 //   POST {action:"delivery", order_id, delivery_status}         -> mark an order delivered / to deliver / cancelled
+//   POST {action:"pay_options", online:true|false, cod:true|false}   -> how customers can pay
 //   POST {action:"delivery_price", fee:"1.500", free_over:"10.000"|""}   -> what customers pay for delivery
 //   POST {action:"code_save", code:{code, kind, value, once, min, ends, active}} / {action:"code_delete", code} -> discount codes
-import { sbAuth, json, readBody, supa, supaOn, userFromToken, bearer, isAdmin, CATALOGUE, GOVS, CATS, productRows, forgetCatalogue, adjustStock, deliverySettings, forgetDelivery, mf, MF_BASE, METHODS } from "./_lib.js";
+import { sbAuth, json, readBody, supa, supaOn, userFromToken, bearer, isAdmin, CATALOGUE, GOVS, CATS, productRows, forgetCatalogue, adjustStock, deliverySettings, forgetDelivery, paySettings, mf, MF_BASE, METHODS } from "./_lib.js";
 
 const SAME_DAY = new Set(["capital", "hawalli"]);
 const PLACED = new Set(["paid", "cod"]);          // an order counts once it is paid online or placed for cash
@@ -132,6 +133,7 @@ export default async function handler(req, res) {
       s.catalog = rows ? rows.map(r => ({ ...r })) : null;   // every product, hidden ones too, for editing
       s.codes = await codeList();
       s.deliveryPrice = await deliverySettings();
+      s.payOptions = await paySettings();
       return json(res, 200, s);
     }
     if (req.method === "POST") {
@@ -154,6 +156,7 @@ export default async function handler(req, res) {
         return json(res, 200, r);
       }
       if (b?.action === "payments_check") return paymentsCheck(res);
+      if (b?.action === "pay_options") return savePayOptions(res, b);
       if (b?.action === "delivery_price") return saveDelivery(res, b);
       if (b?.action === "code_save") return saveCode(res, b.code || {});
       if (b?.action === "code_delete") {
@@ -318,4 +321,14 @@ export async function paymentsCheck(res) {
       const d = await t.json().catch(() => ({})); out.testServerAccepts = t.ok && d.IsSuccess !== false; } catch { out.testServerAccepts = null; }
   }
   return json(res, 200, out);
+}
+
+// How customers can pay: online (KNET, card, Apple Pay) and/or cash on delivery. At least one stays on.
+async function savePayOptions(res, b) {
+  const value = { online: b.online === true, cod: b.cod === true };
+  if (!value.online && !value.cod) return json(res, 400, { error: "pay", message: "Keep at least one way to pay switched on." });
+  const r = await supa("POST", "/rest/v1/shop_settings", { key: "payments", value, updated_at: new Date().toISOString() }, { Prefer: "resolution=merge-duplicates,return=minimal" });
+  if (!r.ok) return json(res, 502, { error: "save", message: r.status === 404 ? "Run 12_shop_settings.sql in Supabase first." : "Not saved. Try again." });
+  forgetDelivery();
+  return json(res, 200, { saved: true });
 }

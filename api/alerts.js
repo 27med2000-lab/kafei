@@ -16,7 +16,7 @@ const METHOD = { knet: "KNET", card: "card", apple: "Apple Pay", cod: "cash" };
 
 export function alertText(o) {
   const items = (o.items || []).map(i => `• ${i.qty} × ${i.name}`).join("\n");
-  return [`New paid order ${o.id}: ${kwd(o.total_fils)} by ${METHOD[o.method] || o.method || "card"}`,
+  return [o.status === "cod" ? `New cash-on-delivery order ${o.id}: collect ${kwd(o.total_fils)} at the door` : `New paid order ${o.id}: ${kwd(o.total_fils)} by ${METHOD[o.method] || o.method || "card"}`,
     items,
     o.discount_code ? `Code ${o.discount_code}: -${kwd(o.discount_fils)}` : "",
     `Phone: +965 ${o.phone || "?"}`,
