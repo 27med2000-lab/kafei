@@ -2,8 +2,9 @@
 //   GET  ?days=30            -> every figure the dashboard shows, computed here from real rows only
 //   POST {action:"stock", product_id, units, low_at}            -> set stock
 //   POST {action:"delivery", order_id, delivery_status}         -> mark an order delivered / to deliver / cancelled
+//   POST {action:"delivery_price", fee:"1.500", free_over:"10.000"|""}   -> what customers pay for delivery
 //   POST {action:"code_save", code:{code, kind, value, once, min, ends, active}} / {action:"code_delete", code} -> discount codes
-import { sbAuth, json, readBody, supa, supaOn, userFromToken, bearer, isAdmin, CATALOGUE, GOVS, CATS, productRows, forgetCatalogue, adjustStock } from "./_lib.js";
+import { sbAuth, json, readBody, supa, supaOn, userFromToken, bearer, isAdmin, CATALOGUE, GOVS, CATS, productRows, forgetCatalogue, adjustStock, deliverySettings, forgetDelivery } from "./_lib.js";
 
 const SAME_DAY = new Set(["capital", "hawalli"]);
 const PLACED = new Set(["paid", "cod"]);          // an order counts once it is paid online or placed for cash
@@ -130,6 +131,7 @@ export default async function handler(req, res) {
       const s = summarise([...history.map(h => ({ ...h, _h: true })), ...orders], stockRows, ups, Date.now(), days);
       s.catalog = rows ? rows.map(r => ({ ...r })) : null;   // every product, hidden ones too, for editing
       s.codes = await codeList();
+      s.deliveryPrice = await deliverySettings();
       return json(res, 200, s);
     }
     if (req.method === "POST") {
@@ -151,6 +153,7 @@ export default async function handler(req, res) {
         const r = await orderAlert({ id: "TEST", method: "knet", total_fils: 9000, phone: "00000000", address: "Test only: no delivery needed", items: [{ name: "Test alert from the Kafei dashboard", qty: 1 }] });
         return json(res, 200, r);
       }
+      if (b?.action === "delivery_price") return saveDelivery(res, b);
       if (b?.action === "code_save") return saveCode(res, b.code || {});
       if (b?.action === "code_delete") {
         const c = String(b.code || "").toUpperCase();
@@ -273,4 +276,21 @@ async function savePhoto(res, b) {
   const r = await fetch(`${base}/storage/v1/object/product-photos/${name}`, { method: "POST", headers: { ...sbAuth(key), "Content-Type": m[1], "x-upsert": "false", "Cache-Control": "31536000" }, body: bytes });
   if (!r.ok) { console.error("photo upload failed", r.status, await r.text().catch(() => "")); return json(res, 502, { error: "photo", message: "The photo was not uploaded. Try again." }); }
   return json(res, 200, { url: `${base}/storage/v1/object/public/product-photos/${name}` });
+}
+
+// The delivery price, typed in KWD ("1.500"); an empty free-delivery limit means delivery is always charged.
+const kwdToFils = v => { const t = String(v ?? "").trim(); if (!t) return null; if (!/^\d{1,4}(\.\d{1,3})?$/.test(t)) return NaN; return Math.round(Number(t) * 1000); };
+export function cleanDelivery(b) {
+  const fee = kwdToFils(b.fee), free = kwdToFils(b.free_over);
+  if (fee === null || Number.isNaN(fee) || fee > 20000) return { error: "Enter the delivery price in KWD, for example 1.500 (0 means free delivery)." };
+  if (Number.isNaN(free) || (free !== null && (free < 1000 || free > 1000000))) return { error: "Free delivery limit: an amount in KWD like 10.000, or leave it empty." };
+  return { value: { fee_fils: fee, free_over_fils: free } };
+}
+async function saveDelivery(res, b) {
+  const d = cleanDelivery(b || {});
+  if (d.error) return json(res, 400, { error: "delivery", message: d.error });
+  const r = await supa("POST", "/rest/v1/shop_settings", { key: "delivery", value: d.value, updated_at: new Date().toISOString() }, { Prefer: "resolution=merge-duplicates,return=minimal" });
+  if (!r.ok) return json(res, 502, { error: "save", message: r.status === 404 ? "Run 12_shop_settings.sql in Supabase first." : "The delivery price was not saved. Try again." });
+  forgetDelivery();
+  return json(res, 200, { saved: true });
 }
