@@ -23,7 +23,7 @@ Post 01 first and 06 last. Instagram puts the newest post first, so the grid end
 
 Post them as single images, not a carousel. Don't post anything else in between, or the checkerboard breaks.
 Suggested pace: 2 a day over 3 days (for example 01+02, 03+04, 05+06), or 1 a day for 6 days.
-[check] Post 02 uses hero-pourover.jpg from the website. Fine if it's yours to use; it shows no product we sell.
+Post 02 uses hero-pourover.jpg from the website (owner confirmed OK to use, 3 Dec 2026).
 
 ---
 
