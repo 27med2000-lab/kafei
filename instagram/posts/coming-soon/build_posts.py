@@ -49,3 +49,26 @@ out=pathlib.Path(R+'/instagram/posts/coming-soon')
 for name,body in posts.items():
     (pathlib.Path(SP)/f'{name}.html').write_text(f'<!doctype html><meta charset="utf-8"><style>{css}</style>{body}')
 print('ok')
+
+# --- SIAS tease: slides 2 and 3 of the Coming-soon carousel ---
+IMG='file://'+R+'/deploy/img/'
+def bag(n, w, x, y, rot=0, z=1):
+    return f'<img src="{IMG}sias-{n}.webp" style="position:absolute;width:{w}px;left:{x}px;top:{y}px;transform:rotate({rot}deg);z-index:{z};filter:drop-shadow(0 24px 30px rgba(41,34,30,.28))">'
+tease={
+'3-coming-soon-slide2':f'''<div class="post light">{logo(False)}<div class="tag">The beans<br>البن</div>
+<h1 style="font-size:112px;margin-top:110px">Coffee that<br>tastes like <span style="color:{CREMA}">grape.</span></h1>
+<p style="font:600 46px 'Bricolage Grotesque';margin-top:30px;letter-spacing:-.01em">Peach. Bubble gum. Blueberry.</p>
+<p class="ar" style="font-size:44px;font-weight:500;margin-top:22px;text-align:right">قهوة طعمها عنب. خوخ. علكة. توت أزرق.</p>
+<p style="font:500 26px 'IBM Plex Sans Arabic';letter-spacing:.12em;text-transform:uppercase;margin-top:26px;opacity:.7">No syrup · بدون سيرب</p>
+{bag('peachy-pop',470,40,880,-12,1)}{bag('kyoho-field',500,300,830,0,3)}{bag('bubble-gum',470,580,880,12,2)}
+</div>''',
+'3-coming-soon-slide3':f'''<div class="post dark">{logo(True)}<div class="tag">SIAS · Thailand<br>تايلند</div>
+<h1 style="font-size:150px;margin-top:90px">7 beans.</h1>
+<p style="font:600 50px/1.15 'Bricolage Grotesque';margin-top:24px;color:{CREMA}">From toffee to grape.<br>Coming to Kafei.</p>
+<p class="ar" style="font-size:42px;font-weight:500;margin-top:24px;text-align:right">7 أنواع بن من SIAS. قريباً على كفي.</p>
+{bag('toffee-cake',300,-15,840,-12,1)}{bag('milky-cat',300,120,800,-8,2)}{bag('barry-boo',300,255,775,-4,3)}{bag('cattopia',300,390,765,0,4)}{bag('kyoho-field',300,525,775,4,3)}{bag('peachy-pop',300,660,800,8,2)}{bag('bubble-gum',300,795,840,12,1)}
+<div class="foot" style="z-index:9"><span></span><span>Turn on notifications · فعّل التنبيهات</span></div></div>''',
+}
+for name,body in tease.items():
+    (pathlib.Path(SP)/f'{name}.html').write_text(f'<!doctype html><meta charset="utf-8"><style>{css}</style>{body}')
+print('tease ok')

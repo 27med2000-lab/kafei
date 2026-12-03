@@ -44,18 +44,25 @@ A short list of coffee gear and specialty beans, picked for home. Coming soon.
 #homebrew #v60 #specialtycoffee #قهوة_مختصة #الكويت
 ```
 
-## Post 3: coming soon
+## Post 3: coming soon + SIAS tease (carousel, 3 slides)
+
+Upload these together as one carousel, in this order: post-3-coming-soon.png, post-3-coming-soon-slide2.png, post-3-coming-soon-slide3.png.
+The first slide is the grid cover, so the row still lines up.
 
 ```
 Coming soon.
 
 Coffee gear and specialty beans, for home. Kuwait.
 
+Swipe for a first look: 7 SIAS beans from Thailand. Some taste like grape, peach or bubble gum, with no syrup.
+
 Turn on post notifications so you see the day we open. Questions? Message us on WhatsApp (link in bio).
 
 قريباً.
 
 عدة قهوة وبن مختص، للبيت. بالكويت.
+
+اسحب وشوف: 7 أنواع بن من SIAS من تايلند. بعضها طعمه عنب أو خوخ أو علكة، بدون سيرب.
 
 فعّل التنبيهات عشان تعرف يوم نفتح. عندك سؤال؟ راسلنا واتساب (الرابط بالبايو) ☕
 
