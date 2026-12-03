@@ -72,8 +72,8 @@ f'''<h1 style="font-size:150px;margin-top:90px">7 beans.</h1>
  [-10,125,260,395,530,665,800],[830,790,765,755,765,790,830],[-12,-8,-4,0,4,8,12],[1,2,3,4,3,2,1]))),
 '05-ask-us': post(False,'Ask us<br>اسألنا','05','WhatsApp · DM',f'''
 <div style="margin-top:150px">{bubble(False)}</div>
-<h1 style="font-size:100px;margin-top:70px">Not sure what suits your counter? <span style="color:{CREMA}">Ask us.</span></h1>
-<p class="ar" style="font-size:44px;margin-top:36px">محتار شنو يناسب مطبخك؟ اسألنا.</p>'''),
+<h1 style="font-size:100px;margin-top:70px">Not sure what suits your coffee corner? <span style="color:{CREMA}">Ask us.</span></h1>
+<p class="ar" style="font-size:44px;margin-top:36px">محتار شنو يناسب ركن القهوة عندك؟ اسألنا.</p>'''),
 '06-coming-soon': post(True,'Kuwait<br>الكويت','06','kafeikw.com · @kafei_kw',f'''
 <h1 style="font-size:210px;margin-top:230px">Coming<br><span style="color:{CREMA}">soon.</span></h1>
 <p class="ar" style="font-size:120px;font-weight:700;margin-top:30px;color:{CREMA}">قريباً</p>

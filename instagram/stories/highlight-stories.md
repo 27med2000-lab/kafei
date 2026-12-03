@@ -61,7 +61,7 @@ Note: Barry Boo uses chaptalization, where sugar is added during fermentation. T
 
 | # | Visual | EN text | AR text |
 |---|---|---|---|
-| 1 | A kitchen counter with a machine | Not sure which one suits your counter? | محتار أي وحدة تناسب مطبخك؟ |
+| 1 | A kitchen counter with a machine | Not sure what suits your coffee corner? | محتار شنو يناسب ركن القهوة عندك؟ |
 | 2 | Plain cream | Tell us what you drink and how much space you have. We'll tell you honestly, even if it's the cheaper one. | قول لنا شنو تشرب وكم المساحة عندك. وبنقولك بصراحة، حتى لو الأرخص. |
 | 3 | Plain cream | Message us on WhatsApp or DM. | راسلنا واتساب أو بالخاص. |
 

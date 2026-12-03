@@ -90,13 +90,13 @@ Coming to Kafei.
 ## 05: Ask us
 
 ```
-Not sure what suits your counter?
+Not sure what suits your coffee corner?
 
 Tell us what you drink and how much space you have. We'll tell you honestly, even if it's the cheaper one.
 
 Message us on WhatsApp (link in bio) or send us a DM.
 
-محتار شنو يناسب مطبخك؟
+محتار شنو يناسب ركن القهوة عندك؟
 
 قول لنا شنو تشرب وكم المساحة عندك، وبنقولك بصراحة، حتى لو الأرخص.
 
