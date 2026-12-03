@@ -1,4 +1,4 @@
-# Tease reel: "Kafei = enough" (16.5 s, 1080×1920)
+# Tease reel: "Kafei = enough" (19.7 s, 1080×1920)
 
 File: kafei-tease-reel.mp4. Cover: cover.jpg (the last frame).
 It has a silent sound track: add music in Instagram (see below).
@@ -9,9 +9,9 @@ It has a silent sound track: add music in Instagram (see below).
 | 0.0–2.4 | "In the Gulf…" / بالخليج… |
 | 2.4–5.8 | The logo finjan shakes, then "…you shake your finjan when you've had enough." / …تهز الفنجان إذا كفاك. |
 | 5.8–8.2 | "That shake is our name." with كفي in large type, then "Kafei" |
-| 8.2–11.2 | "Coffee that tastes like grape." / قهوة طعمها عنب. The Peachy Pop, Kyoho Field and Bubble Gum bags rise in |
-| 11.2–13.6 | The V60 pour photo (slow zoom), then "Café coffee, at home." / قهوة الكوفي، في بيتك. |
-| 13.6–16.5 | "Coming soon." / قريباً, then @kafei_kw · kafeikw.com |
+| 8.2–14.4 | A carousel of all 7 SIAS bags sliding past. The headline changes with each one: "Coffee that tastes like caramel. / chocolate. / plum. / peach. / strawberry. / grape. / blueberry." The Arabic changes the same way (قهوة طعمها كراميل… توت أزرق), with the bean's name under the centre bag: Toffee Cake, Milky Cat, Barry Boo, Peachy Pop, Bubble Gum, Kyoho Field, Cattopia |
+| 14.4–16.8 | The V60 pour photo (slow zoom), then "Café coffee, at home." / قهوة الكوفي، في بيتك. |
+| 16.8–19.7 | "Coming soon." / قريباً, then @kafei_kw · kafeikw.com |
 
 ## Audio
 Use a calm, warm trending track from Instagram's music library (oud-lofi or soft acoustic suits the look). Match the beat to the finjan shake at about 2.8 s.
