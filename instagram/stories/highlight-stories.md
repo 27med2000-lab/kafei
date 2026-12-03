@@ -25,7 +25,7 @@ Frame 4 sticker: a link sticker to kafeikw.com/?utm_source=instagram&utm_medium=
 | # | Visual | EN text | AR text |
 |---|---|---|---|
 | 1 | hero-pourover.jpg | New stock is on its way. | البضاعة الجديدة بالطريق. |
-| 2 | xbloom-twilight.webp, kuvani.webp, gevi.webp side by side | The gear: xBloom Studio, Kuvani Maestro, Kuvani × Gevi V60. | العدة: xBloom Studio، و Kuvani Maestro، و Kuvani × Gevi V60. |
+| 2 | Plain espresso-brown background (no machine photo, so no product brand appears) | The gear: pour-over, espresso, grinders and tools. A short list. | العدة: تقطير، إسبريسو، مطاحن وأدوات. قائمة قصيرة. |
 | 3 | sias.webp | The beans: 7 SIAS roasts from Thailand. | البن: 7 أنواع من SIAS من تايلند. |
 | 4 | Plain cream | Want to know what's arriving and when? Ask us. | تبي تعرف شنو جاي ومتى؟ اسألنا. |
 
