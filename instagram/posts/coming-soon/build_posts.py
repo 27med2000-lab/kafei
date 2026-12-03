@@ -18,6 +18,12 @@ def finjan(dark):
 <path fill="none" stroke="{CREMA}" stroke-width="14" stroke-linecap="round" d="M445 930 H635"/></g>
 <path fill="none" stroke="{CREMA}" stroke-width="14" stroke-linecap="round" d="M352 900 Q330 975 352 1050"/>
 <path fill="none" stroke="{CREMA}" stroke-width="14" stroke-linecap="round" d="M728 900 Q750 975 728 1050"/></svg>'''
+def mark(dark):
+    # the real logo mark (finjan) at large size, with crema shake marks either side
+    m=lm.replace('class="lm"','class="bigmark"')
+    if dark: m=m.replace('#1D1209',CREAM)
+    arc=lambda d: f'<svg class="arc" viewBox="0 0 40 160"><path fill="none" stroke="{CREMA}" stroke-width="12" stroke-linecap="round" d="{d}"/></svg>'
+    return f'<div class="markrow">{arc("M30 10 Q8 80 30 150")}{m}{arc("M10 10 Q32 80 10 150")}</div>'
 def bubble(dark):
     c=CREAM if dark else INK
     return f'''<svg class="fj" viewBox="330 780 420 370"><path fill="none" stroke="{c}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" d="M420 815 H660 Q710 815 710 865 V1005 Q710 1055 660 1055 H520 L450 1115 V1055 H420 Q370 1055 370 1005 V865 Q370 815 420 815 Z"/>
@@ -37,6 +43,7 @@ h1{{font-family:'Bricolage Grotesque';font-weight:700;letter-spacing:-.035em;lin
 .foot{{position:absolute;left:72px;right:72px;bottom:64px;display:flex;justify-content:space-between;align-items:center;font:500 24px 'IBM Plex Sans Arabic';letter-spacing:.06em;z-index:20}}
 .foot .n{{display:flex;align-items:center;gap:18px}} .foot .n i{{display:block;width:70px;height:2px;background:currentColor;opacity:.5}}
 .fj{{width:360px;height:auto}}
+.markrow{{display:flex;align-items:center;gap:26px}} .bigmark{{width:300px;height:300px}} .arc{{width:30px;height:120px}}
 '''
 def post(dark,tag,num,right,body):
     return f'<div class="post {"dark" if dark else "light"}">{logo(dark)}<div class="tag">{tag}</div>{body}<div class="foot"><span class="n">{num} <i></i></span><span>{right}</span></div></div>'
@@ -44,8 +51,8 @@ def post(dark,tag,num,right,body):
 # Checkerboard: 01 light, 02 dark, 03 light, 04 dark, 05 light, 06 dark.
 posts={
 '01-name': post(False,'The name<br>الاسم','01','That shake is our name. كفي',f'''
-<div style="margin-top:150px">{finjan(False)}</div>
-<h1 style="font-size:92px;margin-top:70px">In the Gulf, you shake your finjan when you’ve had&nbsp;<span style="color:{CREMA}">enough.</span></h1>
+<div style="margin-top:110px">{mark(False)}</div>
+<h1 style="font-size:92px;margin-top:50px">In the Gulf, you shake your finjan when you’ve had&nbsp;<span style="color:{CREMA}">enough.</span></h1>
 <p class="ar" style="font-size:44px;margin-top:40px">بالخليج، إذا كفاك تهز الفنجان.</p>'''),
 '02-at-home': post(True,'Specialty coffee<br>قهوة مختصة','02','Gear &amp; beans · عدة وبن',f'''
 <div style="margin:56px -72px 0;height:640px;background:url({IMG}hero-pourover.jpg) 50% 45%/cover"></div>
