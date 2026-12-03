@@ -11,10 +11,24 @@
         "source": "github",
         "repo": "Jakeschincariol/instagram-agent-skill"
       }
+    },
+    "superpowers-dev": {
+      "source": {
+        "source": "github",
+        "repo": "obra/superpowers"
+      }
+    },
+    "mattpocock": {
+      "source": {
+        "source": "github",
+        "repo": "mattpocock/skills"
+      }
     }
   },
   "enabledPlugins": {
     "hyperframes@hyperframes": true,
-    "instagram-agent@instagram-agent-skill": true
+    "instagram-agent@instagram-agent-skill": true,
+    "superpowers@superpowers-dev": true,
+    "mattpocock-skills@mattpocock": true
   }
 }
