@@ -9,6 +9,7 @@ document.addEventListener("click",e=>{
   if(e.target.closest("#cartBtn")){ openDrawer(); return; }
   if(e.target.closest("#drawerClose")||e.target.id==="scrim"||e.target.closest("[data-close]")){ closeDrawer(); return; }
   if(e.target.closest("#langBtn")){ lang=lang==="ar"?"en":"ar"; store.set("kafei-lang",lang); applyLang(); pendingFocus=false; render(); replay($("#main"),"lang-in"); return; }
+  if(e.target.closest("#promoCode")){ const c=CONFIG.promo, ok=()=>toast(t("promo_copied",c)); try{ navigator.clipboard.writeText(c).then(ok,()=>toast(c)); }catch(err){ toast(c); } return; }
   if(e.target.closest("#copyPhone")){ try{ navigator.clipboard.writeText(CONFIG.phoneDisplay).then(()=>toast(t("copied")),selectPhone); }catch(err){ selectPhone(); } return; }
   const fl=e.target.closest("[data-focus]"); if(fl){ e.preventDefault(); const el=document.getElementById(fl.dataset.focus); el&&el.focus(); }
 });

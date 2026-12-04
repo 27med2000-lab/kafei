@@ -7,7 +7,8 @@ const CONFIG = {
   whatsapp: "96566908822",
   phoneVerified: true,
   freeOver: null, fee: 1500,     // fils
-  pay: { online: true, cod: false },   // how customers can pay; /api/settings brings the owner's choice
+  pay: { online: true, cod: false },
+  promo: "KAFEI10",   // the launch-offer bar at the top of every page; "" hides it   // how customers can pay; /api/settings brings the owner's choice
   // Visitor tracking. Paste the IDs to switch it on: Google Analytics "G-..." and the Meta pixel number.
   // Nothing loads until a visitor presses "Accept" on the cookie bar. Empty = no bar and no tracking.
   analytics: { ga4: "G-HXR99YQW73", metaPixel: "924273450680201" },
@@ -22,18 +23,6 @@ const CONFIG = {
 
 /* ===== real stock only. Set price in fils (e.g. 389000 = KWD 389.000) once known. ===== */
 const P = [
- {id:"xbloom-studio", brand:"xBloom", cat:"pourover-machines", motif:"eyes", band:"espresso", img:"img/xbloom-twilight.webp", fit:"contain", price:199000,
-  facts:[["In one machine","في ماكينة واحدة","Grinder, brewer and scale","مطحنة وجهاز تقطير وميزان"],
-   ["Colours","الألوان","Twilight, Moonlight White, Midnight Black, Offline Blue","توايلايت، أبيض مونلايت، أسود ميدنايت، أزرق أوفلاين"],
-   ["Delivery","التوصيل","Free. Same day in the Capital and Hawalli when you order before 2 pm","مجاني. في نفس اليوم للعاصمة وحولي عند الطلب قبل 2 ظهرًا"]],
-  colors:[{id:"twilight",name:{en:"Twilight",ar:"توايلايت"},hex:"#E9E7E3",trim:"#3A3A3C",img:"img/xbloom-twilight.webp",details:["img/xbloom-twilight-d1.webp","img/xbloom-twilight-d2.webp"]},
-   {id:"moonlight-white",name:{en:"Moonlight White",ar:"أبيض مونلايت"},hex:"#F4F3F0",img:"img/xbloom-white.webp",details:["img/xbloom-white-d1.webp","img/xbloom-white-d2.webp"]},
-   {id:"midnight-black",name:{en:"Midnight Black",ar:"أسود ميدنايت"},hex:"#2E2E30",img:"img/xbloom-black.webp",details:["img/xbloom-black-d1.webp","img/xbloom-black-d2.webp"]},
-   {id:"offline-blue",name:{en:"Offline Blue",ar:"أزرق أوفلاين"},hex:"#2F5FC4",img:"img/xbloom-blue.webp",details:["img/xbloom-blue-d1.webp","img/xbloom-blue-d2.webp"]}],
-  name:{en:"xBloom Studio",ar:"إكس بلوم ستوديو"}, kind:{en:"Pour-over machine",ar:"ماكينة تقطير"},
-  what:{en:"Pour-over that grinds, weighs and pours for you.",ar:"قهوة مقطرة تطحن وتزن وتصب عنك."},
-  desc:{en:"Load the beans, choose a recipe and press start. The machine grinds, doses and pours in stages, so the cup comes out the way the recipe was written.",ar:"ضع البن واختر الوصفة واضغط تشغيل. الماكينة تطحن وتزن وتصب على مراحل، فيخرج الكوب كما كُتبت وصفته."}},
-
 ];
 const byId = Object.fromEntries(P.map(p=>[p.id,p]));
 /* colours: a product may list colours; each cart line then carries one */
@@ -66,7 +55,7 @@ en:{menu:"Menu",skip:"Skip to content",nav_home:"Home",nav_shop:"Shop",nav_deliv
   shop_esp:"Espresso machines", shop_po:"Pour-over machines",
   deliv_more:"Delivery details", deliv_page_h:"Delivery",
   fx_same:"Same day", fx_fee:"Delivery fee", fx_pay:"Payment", fx_fee_v:()=>delWhere()+".", fx_pay_v:"KNET, card or Apple Pay.", fx_same_v:"Order before 2 pm and it reaches the Capital and Hawalli the same day.",
-  how_h:"How ordering works", st1:"Choose a product and tap Ask for price, or add it to your cart.", st2:"We reply on WhatsApp with the price and the delivery time.", st3:"Pay by KNET, card or Apple Pay.",
+  how_h:"How ordering works", st1:"Add what you want to your cart.", st2:()=>`At checkout, enter your address and ${[CONFIG.pay.online!==false&&"pay by KNET, card or Apple Pay",CONFIG.pay.cod&&"pay cash on delivery"].filter(Boolean).join(", or ")||"pay by KNET, card or Apple Pay"}.`, st3:"We send delivery updates by WhatsApp and bring it to your door.",
   far_h:"Outside the Capital and Hawalli?", far_p:"Message us and we'll tell you the delivery day for your area.", far_wa:"Hello Kafei, when can you deliver to my area?",
   about_h:"About us", about_lead:"Kafei sells a short list of coffee machines and beans in Kuwait, in Arabic and English.",
   name_h:"The name", name_p1:"كفي means enough. Say it with a shadda, كفّي, and it means my palm.", name_p2:"We liked both: a cup that is exactly enough, held in your hand.",
@@ -84,7 +73,18 @@ en:{menu:"Menu",skip:"Skip to content",nav_home:"Home",nav_shop:"Shop",nav_deliv
   deliv_big:"Order before 2 pm and it reaches the Capital and Hawalli the same day.",
   d2:()=>delLine(), d3:"Pay with KNET, card or Apple Pay",
   ask_h:"Ask us first", ask_p:"Not sure which machine suits your counter or your coffee? Send us a message and we'll help you choose.",
-  wa_open:"Message on WhatsApp", copy:"Copy number", copied:"Number copied", copy_fail:"Select the number to copy it",
+  
+  nav_faq:"Questions", faq_h:"Questions", faq_lead:"What people ask us most. Anything else, ask us on WhatsApp.",
+  fq_del:"How much is delivery, and when will it arrive?", fa_del:d=>`${d}. Order before 2 pm and it reaches the Capital and Hawalli the same day. Somewhere else in Kuwait? Message us and we'll tell you the day for your area.`,
+  fq_pay:"How can I pay?", fa_pay:()=>[CONFIG.pay.online!==false&&"KNET, Visa or Mastercard, or Apple Pay. You pay on MyFatoorah's secure page, so we never see your card details.",CONFIG.pay.cod&&"You can also pay cash on delivery."].filter(Boolean).join(" ")||"KNET, Visa or Mastercard, or Apple Pay.",
+  fq_code:"Is there a discount code?", fa_code:c=>`Yes. Use ${c} at checkout for 10% off the items in your first order. It doesn't cover delivery, and works once per customer.`,
+  fq_track:"How will I know my order is on its way?", fa_track:"We send delivery updates by WhatsApp to the mobile number you give at checkout.",
+  fq_return:"Can I return or exchange something?", fa_return:"Yes, within 14 days of delivery, if it's unused, in its original packaging and has all its parts. Coffee beans and drip bags can't be returned once delivered, unless we sent the wrong item or it arrived damaged. If you return something because you changed your mind, the delivery fee isn't refunded.",
+  fq_damaged:"What if my order arrives damaged or wrong?", fa_damaged:"Tell us within 48 hours of delivery and send a photo. We collect it at no cost and send a replacement, or refund you in full, delivery included. This covers coffee too.",
+  fq_which:"I'm not sure which one to buy.", fa_which:"Tell us what you drink and how much space you have on your counter. We'll tell you honestly, even if it's the cheaper one.",
+  fq_contact:"How do I reach you?", fa_contact:p=>`WhatsApp <bdi dir="ltr" class="num">${p}</bdi>, or email <a href="mailto:info@kafeikw.com">info@kafeikw.com</a>.`,
+  faq_returns_link:"Read the full returns policy",
+  promo_t:"Launch offer: 10% off your first order with code", promo_copied:c=>`Code ${c} copied. Paste it at checkout.`, promo_copy:c=>`Copy code ${c}`, wa_open:"Message on WhatsApp", copy:"Copy number", copied:"Number copied", copy_fail:"Select the number to copy it",
   shop_h:"Shop", home:"Home",
   f_about:"كفي means enough. With a shadda, كفّي, it means my palm: a cup that is exactly enough, held in your hand.",
   f_shop:"Shop", f_help:"Help", f_imprint:"Kafei, Kuwait. Prices in Kuwaiti dinar.", f_credits:"Brewing footage:",
@@ -111,7 +111,7 @@ ar:{menu:"القائمة",skip:"انتقل إلى المحتوى",nav_home:"ال
   shop_esp:"مكائن الإسبريسو", shop_po:"مكائن التقطير",
   deliv_more:"تفاصيل التوصيل", deliv_page_h:"التوصيل",
   fx_same:"في نفس اليوم", fx_fee:"رسوم التوصيل", fx_pay:"الدفع", fx_fee_v:()=>delWhere()+".", fx_pay_v:"كي نت، بطاقة أو Apple Pay.", fx_same_v:"اطلب قبل الساعة 2 ظهرًا ويصلك في العاصمة وحولي في اليوم نفسه.",
-  how_h:"كيف تطلب", st1:"اختر المنتج واضغط «اسأل عن السعر»، أو أضفه إلى السلة.", st2:"نرد عليك عبر واتساب بالسعر وموعد التوصيل.", st3:"ادفع بالكي نت أو البطاقة أو Apple Pay.",
+  how_h:"كيف تطلب", st1:"أضف اللي تبيه إلى السلة.", st2:()=>`عند إتمام الطلب، اكتب عنوانك و${[CONFIG.pay.online!==false&&"ادفع بالكي نت أو البطاقة أو Apple Pay",CONFIG.pay.cod&&"ادفع كاش عند الاستلام"].filter(Boolean).join("، أو ")||"ادفع بالكي نت أو البطاقة أو Apple Pay"}.`, st3:"نرسل لك تحديثات التوصيل عبر واتساب ونوصله لين باب بيتك.",
   far_h:"خارج العاصمة وحولي؟", far_p:"راسلنا ونخبرك بيوم التوصيل لمنطقتك.", far_wa:"مرحبًا كفي، متى يمكن التوصيل لمنطقتي؟",
   about_h:"من نحن", about_lead:"كفي متجر يبيع قائمة قصيرة من مكائن القهوة والبن في الكويت، بالعربية والإنجليزية.",
   name_h:"الاسم", name_p1:"كفي تعني: يكفي. وبالشدّة، كفّي، تعني راحة يدي.", name_p2:"أحببنا المعنيين: كوب يكفي تمامًا، تحمله في يدك.",
@@ -129,7 +129,18 @@ ar:{menu:"القائمة",skip:"انتقل إلى المحتوى",nav_home:"ال
   deliv_big:"اطلب قبل الساعة 2 ظهرًا ويصلك في العاصمة وحولي في اليوم نفسه.",
   d2:()=>delLine(), d3:"ادفع بالكي نت أو البطاقة أو Apple Pay",
   ask_h:"اسألنا أولًا", ask_p:"محتار أي ماكينة تناسب مطبخك أو قهوتك؟ راسلنا ونساعدك في الاختيار.",
-  wa_open:"راسلنا عبر واتساب", copy:"انسخ الرقم", copied:"تم نسخ الرقم", copy_fail:"حدّد الرقم لنسخه",
+  
+  nav_faq:"الأسئلة", faq_h:"أسئلة شائعة", faq_lead:"أكثر الأسئلة اللي توصلنا. عندك سؤال ثاني؟ اسألنا على واتساب.",
+  fq_del:"كم التوصيل، ومتى يوصل طلبي؟", fa_del:d=>`${d}. اطلب قبل 2 الظهر ويوصلك بنفس اليوم في العاصمة وحولي. في منطقة ثانية بالكويت؟ راسلنا ونقولك يوم التوصيل لمنطقتك.`,
+  fq_pay:"شلون أدفع؟", fa_pay:()=>[CONFIG.pay.online!==false&&"كي نت، فيزا أو ماستركارد، أو Apple Pay. الدفع يكون على صفحة ماي فاتورة الآمنة، فإحنا ما نشوف بيانات بطاقتك.",CONFIG.pay.cod&&"وتقدر بعد تدفع كاش عند الاستلام."].filter(Boolean).join(" ")||"كي نت، فيزا أو ماستركارد، أو Apple Pay.",
+  fq_code:"فيه كود خصم؟", fa_code:c=>`إي. استخدم <bdi dir="ltr">${c}</bdi> عند إتمام الطلب وتحصل خصم 10% على المنتجات في أول طلب. ما يشمل التوصيل، ويُستخدم مرة وحدة لكل عميل.`,
+  fq_track:"شلون أعرف إن طلبي بالطريق؟", fa_track:"نرسل لك تحديثات التوصيل عبر واتساب على الرقم اللي تكتبه عند الطلب.",
+  fq_return:"أقدر أرجّع أو أبدّل؟", fa_return:"إي، خلال 14 يوم من التوصيل، إذا المنتج غير مستخدم وبتغليفه الأصلي ومعه كل قطعه. البن وأكياس القهوة المقطرة ما تنرجع بعد التوصيل، إلا إذا أرسلنا لك منتج غلط أو وصلك تالف. وإذا رجّعت شي لأنك غيّرت رايك، رسوم التوصيل ما تنرد.",
+  fq_damaged:"وإذا وصلني الطلب تالف أو غلط؟", fa_damaged:"بلّغنا خلال 48 ساعة من التوصيل مع صورة. نستلمه منك مجانًا ونرسل لك بديل، أو نرجع لك المبلغ كامل مع التوصيل. ويشمل هذا القهوة بعد.",
+  fq_which:"محتار شنو أشتري.", fa_which:"قول لنا شنو تشرب وكم المساحة عندك في المطبخ، وبنقولك بصراحة، حتى لو الأرخص.",
+  fq_contact:"شلون أتواصل معاكم؟", fa_contact:p=>`واتساب <bdi dir="ltr" class="num">${p}</bdi>، أو إيميل <a href="mailto:info@kafeikw.com">info@kafeikw.com</a>.`,
+  faq_returns_link:"اقرأ سياسة الإرجاع كاملة",
+  promo_t:"عرض الافتتاح: خصم 10% على أول طلب بالكود", promo_copied:c=>`تم نسخ الكود ${c}. الصقه عند إتمام الطلب.`, promo_copy:c=>`انسخ الكود ${c}`, wa_open:"راسلنا عبر واتساب", copy:"انسخ الرقم", copied:"تم نسخ الرقم", copy_fail:"حدّد الرقم لنسخه",
   shop_h:"المتجر", home:"الرئيسية",
   f_about:"كفي تعني: يكفي. وبالشدّة، كفّي، تعني راحة يدي: كوب يكفي تمامًا، تحمله في يدك.",
   f_shop:"المتجر", f_help:"المساعدة", f_imprint:"كفي، الكويت. الأسعار بالدينار الكويتي.", f_credits:"لقطات التحضير:",
@@ -155,7 +166,7 @@ let lang=store.get("kafei-lang",(navigator.language||"en").toLowerCase().startsW
 const cartSaved=store.get("kafei-cart2",[]);
 const okLine=l=>{const p=byId[l.id]; if(!p||p.price==null||p.out) return false; const c=colorOf(p,l.color); return p.colors&&p.colors.length?!!(c&&!c.out):!l.color;};
 let cart=cartSaved.filter(okLine);
-let lastOrder=null, openId=P[0].id, pendingFocus=false;
+let lastOrder=null, openId=P[0]?P[0].id:null, pendingFocus=false;
 const reduce=matchMedia("(prefers-reduced-motion: reduce)");
 const t=(k,...a)=>{const v=T[lang][k]??T.en[k];return typeof v==="function"?v(...a):v??k};
 const L=o=>o==null?"":(typeof o==="string"?o:o[lang]??o.en);

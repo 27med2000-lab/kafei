@@ -110,6 +110,18 @@ function viewDelivery(){
   <section class="sec wrap split" aria-labelledby="howH"><h2 id="howH" data-rise>${t("how_h")}</h2><ol class="steps"><li>${t("st1")}</li><li>${t("st2")}</li><li>${t("st3")}</li></ol></section>
   <section class="wrap split" aria-labelledby="farH"><h2 id="farH" data-rise>${t("far_h")}</h2><div><p>${t("far_p")}</p><p style="margin-top:24px"><a class="btn" href="${wa(t("far_wa"))}" target="_blank" rel="noopener">${ICON.wa}<span>${t("wa_open")}</span></a></p></div></section>`;
 }
+/* questions people ask before buying: facts only, from the delivery settings, payment choice and returns policy */
+function viewFaq(){
+  const qa=[
+    ["fq_del",()=>t("fa_del",delLine())],["fq_pay",()=>t("fa_pay")],
+    ...(CONFIG.promo?[["fq_code",()=>t("fa_code",CONFIG.promo)]]:[]),
+    ["fq_track",()=>t("fa_track")],["fq_return",()=>t("fa_return")],["fq_damaged",()=>t("fa_damaged")],
+    ["fq_which",()=>t("fa_which")],["fq_contact",()=>t("fa_contact",CONFIG.phoneDisplay)]];
+  return `<div class="wrap page-head">${crumbs([["home",t("home")],["",t("faq_h")]])}<h1 data-rise>${t("faq_h")}</h1><p class="lead">${t("faq_lead")}</p></div>
+  <div class="wrap faq">${qa.map(([q,a],i)=>`<details${i===0?" open":""}><summary>${t(q)}</summary><p>${a()}</p></details>`).join("")}
+  <p class="faq-more"><a class="textlink" href="/returns">${t("faq_returns_link")}</a></p>
+  <p style="margin-top:24px"><a class="btn" href="${wa(t("wa_hello"))}" target="_blank" rel="noopener">${ICON.wa}<span>${t("wa_open")}</span></a></p></div>`;
+}
 function viewAbout(){
   return `<div class="wrap page-head">${crumbs([["home",t("home")],["",t("about_h")]])}<h1 data-rise>${t("about_h")}</h1><p class="lead">${t("about_lead")}</p></div>
   <section class="wrap split" aria-labelledby="nameH"><div><h2 id="nameH" data-rise>${t("name_h")}</h2><p class="big-ar" lang="ar">كفي</p></div><div style="padding-top:12px"><p>${t("name_p1")}</p><p>${t("name_p2")}</p></div></section>
@@ -117,10 +129,10 @@ function viewAbout(){
     <ul class="brands">${P.map(p=>`<li><a href="#p-${p.id}"><b>${esc(L(p.name))}</b><span>${esc(L(p.kind))}</span></a></li>`).join("")}</ul></section>
   <section class="wrap split" aria-labelledby="askH"><h2 id="askH" data-rise>${t("ask_h")}</h2><div><p>${t("ask_p")}</p><p style="margin-top:24px"><a class="btn" href="${wa(t("wa_hello"))}" target="_blank" rel="noopener">${ICON.wa}<span>${t("wa_open")}</span></a></p></div></section>`;
 }
-/* ===== addresses: every page has a real one (/shop, /shop/grinders/manual, /p/xbloom-studio, /account).
-   Inside the code a page is still named by a short key ("shop", "shop-grinders-manual", "p-xbloom-studio"); these turn one into the other.
+/* ===== addresses: every page has a real one (/shop, /shop/grinders/manual, /p/sias-milky-cat, /account).
+   Inside the code a page is still named by a short key ("shop", "shop-grinders-manual", "p-sias-milky-cat"); these turn one into the other.
    Old links with #keys (kafeikw.com/#shop) are moved to the real address on arrival. */
-const ROUTE_KEY=/^(home|shop|shop-[a-z0-9-]+|p-[a-z0-9-]+|brand-[a-z0-9-]+|delivery|about|checkout|order|paid|account)$/;
+const ROUTE_KEY=/^(home|shop|shop-[a-z0-9-]+|p-[a-z0-9-]+|brand-[a-z0-9-]+|delivery|about|faq|checkout|order|paid|account)$/;
 function keyToPath(k){
   if(!k||k==="home") return "/";
   if(k.startsWith("shop-")){ const rest=k.slice(5), c=CATS.find(x=>rest===x.id||rest.startsWith(x.id+"-")); return "/shop/"+(c?c.id+(rest.length>c.id.length?"/"+rest.slice(c.id.length+1):""):rest); }
@@ -449,7 +461,7 @@ function renderFooter(){
   $("#footer").innerHTML=`<div class="wrap"><div class="name"><p class="word" lang="ar">كفي</p>${FINJAN("finjan")}<p class="custom">${t("lead")}</p></div>
   <p class="brand">${t("brand")}</p>
   <nav aria-labelledby="fShop"><h2 id="fShop">${t("f_shop")}</h2><ul><li><a href="#shop">${t("all_products")}</a></li>${CATS.filter(c=>inCat(c).length).map(c=>`<li><a href="#shop-${c.id}">${esc(L(c.name))}</a></li>`).join("")}</ul></nav>
-  <nav aria-labelledby="fHelp"><h2 id="fHelp">${t("f_help")}</h2><ul><li><a href="#delivery">${t("nav_delivery")}</a></li><li><a href="#about">${t("nav_about")}</a></li><li><a href="/returns">${lang==="ar"?"الإرجاع والاستبدال":"Returns and exchanges"}</a></li><li><a href="/terms">${lang==="ar"?"شروط البيع":"Terms of sale"}</a></li><li><a href="/privacy">${lang==="ar"?"سياسة الخصوصية":"Privacy policy"}</a></li>${trkOn?`<li><a href="/privacy" data-cookies>${lang==="ar"?"إعدادات ملفات تعريف الارتباط":"Cookie settings"}</a></li>`:""}<li><a href="${wa(t("wa_hello"))}" target="_blank" rel="noopener">${t("ask_wa_short")} <bdi dir="ltr" class="num">${CONFIG.phoneDisplay}</bdi></a></li></ul></nav>
+  <nav aria-labelledby="fHelp"><h2 id="fHelp">${t("f_help")}</h2><ul><li><a href="#delivery">${t("nav_delivery")}</a></li><li><a href="#about">${t("nav_about")}</a></li><li><a href="#faq">${t("nav_faq")}</a></li><li><a href="/returns">${lang==="ar"?"الإرجاع والاستبدال":"Returns and exchanges"}</a></li><li><a href="/terms">${lang==="ar"?"شروط البيع":"Terms of sale"}</a></li><li><a href="/privacy">${lang==="ar"?"سياسة الخصوصية":"Privacy policy"}</a></li>${trkOn?`<li><a href="/privacy" data-cookies>${lang==="ar"?"إعدادات ملفات تعريف الارتباط":"Cookie settings"}</a></li>`:""}<li><a href="${wa(t("wa_hello"))}" target="_blank" rel="noopener">${t("ask_wa_short")} <bdi dir="ltr" class="num">${CONFIG.phoneDisplay}</bdi></a></li></ul></nav>
   <nav aria-labelledby="fSocial"><h2 id="fSocial">${lang==="ar"?"تابعنا":"Follow us"}</h2><ul>${socialLinks("soc")}</ul></nav>
   <p class="imprint">${t("f_imprint")}</p></div>`;
 }
@@ -534,7 +546,7 @@ function curtain(dir){ return new Promise(res=>{ const c=$("#curtain"), f=$("#cu
 
 /* ===== router ===== */
 let firstRender=true, rendering=false, queued=false, quietSwap=false;
-const ROUTES=["home","shop","delivery","about","checkout","order"];
+const ROUTES=["home","shop","delivery","about","faq","checkout","order"];
 function route(){
   const h=curKey(), anchor=location.hash.slice(1);
   if(h==="home") return {html:viewHome(),nav:"",target:anchor==="stock"?"stock":null};
@@ -545,6 +557,7 @@ function route(){
   if(h.startsWith("brand-")){ const b=brandById(h.slice(6)); if(b) return {html:viewBrand(b),nav:"shop"}; }
   if(h==="delivery") return {html:viewDelivery(),nav:"delivery"};
   if(h==="about") return {html:viewAbout(),nav:"about"};
+  if(h==="faq") return {html:viewFaq(),nav:"faq"};
   if(h==="checkout") return {html:viewCheckout(),nav:""};
   if(h==="order") return {html:viewOrder(),nav:"shop"};
   if(h==="paid") return {html:viewPaid(),nav:""};
@@ -611,6 +624,7 @@ function applyLang(){
   const r=document.documentElement; r.lang=lang; r.dir=lang==="ar"?"rtl":"ltr";
   $("#langBtn").innerHTML=`<span class="full">${t("lang")}</span><span class="short" aria-hidden="true">${lang==="ar"?"EN":"ع"}</span>`; $("#langBtn").setAttribute("lang",lang==="ar"?"en":"ar"); $("#langBtn").setAttribute("aria-label",t("lang"));
   $$("[data-t]").forEach(e=>e.textContent=t(e.dataset.t)); $("#skip").textContent=t("skip");
+  const pr=$("#promo"); if(pr){ pr.hidden=!CONFIG.promo; const pb=$("#promoCode"); if(CONFIG.promo){ pb.textContent=CONFIG.promo; pb.setAttribute("aria-label",t("promo_copy",CONFIG.promo)); } }
   renderFooter(); updateCount(); consentBar();
 }
 

@@ -1,4 +1,4 @@
-// The shop's own page addresses (/shop, /shop/grinders/manual, /p/xbloom-studio, /about ...).
+// The shop's own page addresses (/shop, /shop/grinders/manual, /p/sias-milky-cat, /about ...).
 // Every one is the same app page, sent with its own title, description and canonical link, so search engines
 // and share previews see the right page before any script runs. Unknown addresses get the 404 page.
 // Also builds /sitemap.xml from the products that are live.
@@ -56,6 +56,7 @@ async function describe(pathname) {
   const dl = await deliverySettings(), k3 = f => "KWD " + (f / 1000).toFixed(3);
   const fixed = { delivery: ["Delivery", `Delivery across Kuwait: same day in the Capital and Hawalli when you order before 2 pm. ${dl.feeFils ? `Delivery is ${k3(dl.feeFils)}` : "Delivery is free"}${dl.freeOverFils ? `, free from ${k3(dl.freeOverFils)}` : ""}.`],
     about: ["About us", "Kafei is a small coffee-gear shop in Kuwait. In the Gulf you shake your finjan when you've had enough; that little shake is our name."],
+    faq: ["Questions", "Answers about delivery, payment, the KAFEI10 launch code, returns and how to reach Kafei in Kuwait."],
     account: ["Your account", "Sign in to Kafei to see your orders and saved address.", true], checkout: ["Checkout", "", true], order: ["Order sent", "", true], paid: ["Payment", "", true] };
   if (s.length === 1 && fixed[s[0]]) { const [title, desc, noindex] = fixed[s[0]]; return { title, desc: desc || DELIVERY, noindex }; }
   return null;
@@ -64,7 +65,7 @@ async function describe(pathname) {
 // {status, body, type} for a shop page or the sitemap; null to let the server look for a file
 export async function appPage(pathname) {
   if (pathname === "/sitemap.xml") {
-    const urls = ["/", "/shop", "/delivery", "/about", "/privacy", "/terms", "/returns"];
+    const urls = ["/", "/shop", "/delivery", "/about", "/faq", "/privacy", "/terms", "/returns"];
     const ps = await products().catch(() => []);
     for (const c of new Set(ps.map(x => x.cat).filter(c => CATS[c]))) urls.push("/shop/" + c);
     for (const x of ps) urls.push("/p/" + x.id);

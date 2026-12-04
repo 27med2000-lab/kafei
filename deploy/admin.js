@@ -32,7 +32,7 @@ testa: "Send test alert", testa_s: "Sends a sample order alert to your WhatsApp 
       stock_h: "Stock", stock_s: "Units on the shelf. They go down by themselves with every paid or cash order, and come back if you cancel one. At 0 the shop shows it as sold out. Leave a box empty to not count that item.", out: "Sold out", th_left: "Units left", th_low: "Flag at", save: "Save", saved: "Stock saved", low: "Low", ok: "In stock", unset: "Not set",
       prods_h: "Products", prods_s: "What the shop shows. New products appear on the shop within a minute.", newp: "New product", edit: "Edit", hide: "Hide", show: "Show",
       visible: "On the shop", hidden: "Hidden", ask: "Ask for price", no_cat: "Connect Supabase and run 003_products.sql to manage products here.",
-      f_brand: "Brand", f_brand_h: "For example xBloom or Timemore. Products with the same brand are grouped in Shop by brand.", f_name_en: "Name in English", f_name_ar: "Name in Arabic", f_cat: "Category", f_sub: "Type", f_kind_en: "Short label in English", f_kind_ar: "Short label in Arabic",
+      f_brand: "Brand", f_brand_h: "For example SIAS or Timemore. Products with the same brand are grouped in Shop by brand.", f_name_en: "Name in English", f_name_ar: "Name in Arabic", f_cat: "Category", f_sub: "Type", f_kind_en: "Short label in English", f_kind_ar: "Short label in Arabic",
       f_what_en: "One line in English", f_what_ar: "One line in Arabic", f_desc_en: "Description in English", f_desc_ar: "Description in Arabic",
       f_price: "Price in KWD", f_price_h: "Leave empty to show Ask for price.", f_units: "Units in stock", f_units_colors: "This product has colours: set the units for each colour in the Stock panel.", f_low: "Flag low at", f_photo: "Photo", f_photo_h: "JPG, PNG or WebP. It is resized before upload.",
       f_fit: "The photo has a plain or see-through background (show the whole product)", f_vis: "Show on the shop", f_colors: "Colours", f_colors_h: "Untick a colour when it runs out. Customers can still see it, struck through, but can't order it.", c_in: "In stock", f_sort: "Order on the shop", f_sort_h: "Lower numbers come first.",
@@ -70,7 +70,7 @@ testa: "إرسال تنبيه تجريبي", testa_s: "يرسل تنبيه طل�
       stock_h: "المخزون", stock_s: "الكميات المتوفرة. تنقص تلقائيًا مع كل طلب مدفوع أو نقدي، وتعود إذا ألغيت الطلب. عند الصفر يظهر المنتج في المتجر كنافد. اترك الخانة فارغة إذا لا تريد عدّه.", out: "نفد", th_left: "المتبقي", th_low: "تنبيه عند", save: "احفظ", saved: "تم حفظ المخزون", low: "منخفض", ok: "متوفر", unset: "غير محدد",
       prods_h: "المنتجات", prods_s: "ما يعرضه المتجر. تظهر المنتجات الجديدة في المتجر خلال دقيقة.", newp: "منتج جديد", edit: "تعديل", hide: "إخفاء", show: "إظهار",
       visible: "في المتجر", hidden: "مخفي", ask: "اسأل عن السعر", no_cat: "اربط Supabase وشغّل 003_products.sql لإدارة المنتجات هنا.",
-      f_brand: "الماركة", f_brand_h: "مثل xBloom أو Timemore. المنتجات بنفس الماركة تظهر معًا في «تسوّق حسب الماركة».", f_name_en: "الاسم بالإنجليزية", f_name_ar: "الاسم بالعربية", f_cat: "القسم", f_sub: "النوع", f_kind_en: "وصف قصير بالإنجليزية", f_kind_ar: "وصف قصير بالعربية",
+      f_brand: "الماركة", f_brand_h: "مثل SIAS أو Timemore. المنتجات بنفس الماركة تظهر معًا في «تسوّق حسب الماركة».", f_name_en: "الاسم بالإنجليزية", f_name_ar: "الاسم بالعربية", f_cat: "القسم", f_sub: "النوع", f_kind_en: "وصف قصير بالإنجليزية", f_kind_ar: "وصف قصير بالعربية",
       f_what_en: "سطر واحد بالإنجليزية", f_what_ar: "سطر واحد بالعربية", f_desc_en: "الوصف بالإنجليزية", f_desc_ar: "الوصف بالعربية",
       f_price: "السعر بالدينار", f_price_h: "اتركه فارغًا ليظهر «اسأل عن السعر».", f_units_colors: "لهذا المنتج ألوان: حدّد الكمية لكل لون في قسم المخزون.", f_units: "الكمية المتوفرة", f_low: "تنبيه عند", f_photo: "الصورة", f_photo_h: "JPG أو PNG أو WebP. يُصغَّر حجمها قبل الرفع.",
       f_fit: "خلفية الصورة سادة أو شفافة (اعرض المنتج كاملًا)", f_vis: "اعرضه في المتجر", f_colors: "الألوان", f_colors_h: "أزل العلامة عن اللون حين ينفد. يبقى ظاهرًا للعملاء مشطوبًا، لكن لا يمكن طلبه.", c_in: "متوفر", f_sort: "الترتيب في المتجر", f_sort_h: "الأرقام الأصغر تظهر أولًا.",
@@ -100,8 +100,7 @@ testa: "إرسال تنبيه تجريبي", testa_s: "يرسل تنبيه طل�
   };
   const ALLCATS = { "espresso-machines": [], "pourover-machines": [], beans: ["filter", "espresso"], "pourover-accessories": [], "espresso-accessories": [], cups: [], tumblers: [], grinders: ["manual", "electric"] };
   const catName = c => t("c_" + c.replace(/-/g, "_"));
-  const BUILTIN = [{ id: "kuvani-maestro", cat: "espresso-machines", name_en: "Kuvani Maestro", name_ar: "كوفاني مايسترو", visible: false }, { id: "xbloom-studio", cat: "pourover-machines", name_en: "xBloom Studio", name_ar: "إكس بلوم ستوديو", visible: true },
-    { id: "kuvani-gevi-v60", cat: "pourover-machines", name_en: "Kuvani × Gevi V60", name_ar: "كوفاني × جيفي V60", visible: false }, { id: "sias-cattopia", cat: "beans", sub: "filter", name_en: "SIAS Cattopia Blend", name_ar: "سياس كاتوبيا بلند", visible: false }];
+  const BUILTIN = [{ id: "sias-cattopia", cat: "beans", sub: "filter", name_en: "SIAS Cattopia Blend", name_ar: "سياس كاتوبيا بلند", visible: false }];
   const catalog = () => (data && data.catalog) || BUILTIN;
   const pname = p => { const c = catalog().find(x => x.id === p.id); return c ? (lang === "ar" ? c.name_ar : c.name_en) : (lang === "ar" && p.name_ar ? p.name_ar : p.name); };
   const emptyCats = () => { const live = catalog().filter(p => p.visible !== false); const out = [];

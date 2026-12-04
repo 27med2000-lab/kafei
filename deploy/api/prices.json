@@ -3,29 +3,5 @@
   "_delivery": {
     "freeOverFils": null,
     "feeFils": 1500
-  },
-  "xbloom-studio": {
-    "name": "xBloom Studio",
-    "price": 199000,
-    "colors": [
-      {
-        "id": "twilight",
-        "name": "Twilight"
-      },
-      {
-        "id": "moonlight-white",
-        "name": "Moonlight White"
-      },
-      {
-        "id": "midnight-black",
-        "name": "Midnight Black"
-      },
-      {
-        "id": "offline-blue",
-        "name": "Offline Blue"
-      }
-    ],
-    "img": "img/xbloom-twilight.webp",
-    "brand": "xBloom"
   }
 }
