@@ -24,16 +24,18 @@ Or use a real pour or grinder sound you record yourself.
 
 ## Caption
 ```
-In the Gulf, you shake your finjan when you've had enough. That shake is our name.
+In the Gulf, you shake your finjan when you've had enough. That little shake is our name.
 
-Coffee gear and specialty beans for home. Coming soon to Kuwait.
+Coffee gear and 7 SIAS specialty beans, from caramel and chocolate to grape and blueberry. Coming soon to Kuwait.
 
+Which flavour would you try first? Tell us in the comments 👇
 Follow @kafei_kw so you see the day we open.
 
-بالخليج، إذا كفاك من القهوة تهز الفنجان. هالهزة هي اسمنا.
+بالخليج، إذا كفاك من القهوة تهز الفنجان. هالهزة الصغيرة هي اسمنا.
 
-عدة قهوة وبن مختص للبيت. قريباً بالكويت.
+عدة قهوة و7 أنواع بن مختص من SIAS، من الكراميل والشوكولاتة إلى العنب والتوت الأزرق. قريباً بالكويت.
 
+أي نكهة بتجربها أول؟ قول لنا بالتعليقات
 تابعونا عشان تعرفون يوم نفتح ☕
 
 #specialtycoffee #kuwaitcoffee #قهوة_مختصة #الكويت #comingsoon
