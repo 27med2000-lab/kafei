@@ -6,7 +6,8 @@ const CONFIG = {
   whatsapp: "96566908822",
   phoneVerified: true,
   freeOver: null, fee: 1500,     // fils
-  pay: { online: true, cod: false },   // how customers can pay; /api/settings brings the owner's choice
+  pay: { online: true, cod: false },
+  promo: "KAFEI10",   // the launch-offer bar at the top of every page; "" hides it   // how customers can pay; /api/settings brings the owner's choice
   // Visitor tracking. Paste the IDs to switch it on: Google Analytics "G-..." and the Meta pixel number.
   // Nothing loads until a visitor presses "Accept" on the cookie bar. Empty = no bar and no tracking.
   analytics: { ga4: "G-HXR99YQW73", metaPixel: "924273450680201" },
@@ -21,18 +22,6 @@ const CONFIG = {
 
 /* ===== real stock only. Set price in fils (e.g. 389000 = KWD 389.000) once known. ===== */
 const P = [
- {id:"xbloom-studio", brand:"xBloom", cat:"pourover-machines", motif:"eyes", band:"espresso", img:"img/xbloom-twilight.webp", fit:"contain", price:199000,
-  facts:[["In one machine","في ماكينة واحدة","Grinder, brewer and scale","مطحنة وجهاز تقطير وميزان"],
-   ["Colours","الألوان","Twilight, Moonlight White, Midnight Black, Offline Blue","توايلايت، أبيض مونلايت، أسود ميدنايت، أزرق أوفلاين"],
-   ["Delivery","التوصيل","Free. Same day in the Capital and Hawalli when you order before 2 pm","مجاني. في نفس اليوم للعاصمة وحولي عند الطلب قبل 2 ظهرًا"]],
-  colors:[{id:"twilight",name:{en:"Twilight",ar:"توايلايت"},hex:"#E9E7E3",trim:"#3A3A3C",img:"img/xbloom-twilight.webp",details:["img/xbloom-twilight-d1.webp","img/xbloom-twilight-d2.webp"]},
-   {id:"moonlight-white",name:{en:"Moonlight White",ar:"أبيض مونلايت"},hex:"#F4F3F0",img:"img/xbloom-white.webp",details:["img/xbloom-white-d1.webp","img/xbloom-white-d2.webp"]},
-   {id:"midnight-black",name:{en:"Midnight Black",ar:"أسود ميدنايت"},hex:"#2E2E30",img:"img/xbloom-black.webp",details:["img/xbloom-black-d1.webp","img/xbloom-black-d2.webp"]},
-   {id:"offline-blue",name:{en:"Offline Blue",ar:"أزرق أوفلاين"},hex:"#2F5FC4",img:"img/xbloom-blue.webp",details:["img/xbloom-blue-d1.webp","img/xbloom-blue-d2.webp"]}],
-  name:{en:"xBloom Studio",ar:"إكس بلوم ستوديو"}, kind:{en:"Pour-over machine",ar:"ماكينة تقطير"},
-  what:{en:"Pour-over that grinds, weighs and pours for you.",ar:"قهوة مقطرة تطحن وتزن وتصب عنك."},
-  desc:{en:"Load the beans, choose a recipe and press start. The machine grinds, doses and pours in stages, so the cup comes out the way the recipe was written.",ar:"ضع البن واختر الوصفة واضغط تشغيل. الماكينة تطحن وتزن وتصب على مراحل، فيخرج الكوب كما كُتبت وصفته."}},
-
 ];
 const byId = Object.fromEntries(P.map(p=>[p.id,p]));
 /* colours: a product may list colours; each cart line then carries one */
@@ -65,7 +54,7 @@ en:{menu:"Menu",skip:"Skip to content",nav_home:"Home",nav_shop:"Shop",nav_deliv
   shop_esp:"Espresso machines", shop_po:"Pour-over machines",
   deliv_more:"Delivery details", deliv_page_h:"Delivery",
   fx_same:"Same day", fx_fee:"Delivery fee", fx_pay:"Payment", fx_fee_v:()=>delWhere()+".", fx_pay_v:"KNET, card or Apple Pay.", fx_same_v:"Order before 2 pm and it reaches the Capital and Hawalli the same day.",
-  how_h:"How ordering works", st1:"Choose a product and tap Ask for price, or add it to your cart.", st2:"We reply on WhatsApp with the price and the delivery time.", st3:"Pay by KNET, card or Apple Pay.",
+  how_h:"How ordering works", st1:"Add what you want to your cart.", st2:()=>`At checkout, enter your address and ${[CONFIG.pay.online!==false&&"pay by KNET, card or Apple Pay",CONFIG.pay.cod&&"pay cash on delivery"].filter(Boolean).join(", or ")||"pay by KNET, card or Apple Pay"}.`, st3:"We send delivery updates by WhatsApp and bring it to your door.",
   far_h:"Outside the Capital and Hawalli?", far_p:"Message us and we'll tell you the delivery day for your area.", far_wa:"Hello Kafei, when can you deliver to my area?",
   about_h:"About us", about_lead:"Kafei sells a short list of coffee machines and beans in Kuwait, in Arabic and English.",
   name_h:"The name", name_p1:"كفي means enough. Say it with a shadda, كفّي, and it means my palm.", name_p2:"We liked both: a cup that is exactly enough, held in your hand.",
@@ -83,7 +72,18 @@ en:{menu:"Menu",skip:"Skip to content",nav_home:"Home",nav_shop:"Shop",nav_deliv
   deliv_big:"Order before 2 pm and it reaches the Capital and Hawalli the same day.",
   d2:()=>delLine(), d3:"Pay with KNET, card or Apple Pay",
   ask_h:"Ask us first", ask_p:"Not sure which machine suits your counter or your coffee? Send us a message and we'll help you choose.",
-  wa_open:"Message on WhatsApp", copy:"Copy number", copied:"Number copied", copy_fail:"Select the number to copy it",
+  
+  nav_faq:"Questions", faq_h:"Questions", faq_lead:"What people ask us most. Anything else, ask us on WhatsApp.",
+  fq_del:"How much is delivery, and when will it arrive?", fa_del:d=>`${d}. Order before 2 pm and it reaches the Capital and Hawalli the same day. Somewhere else in Kuwait? Message us and we'll tell you the day for your area.`,
+  fq_pay:"How can I pay?", fa_pay:()=>[CONFIG.pay.online!==false&&"KNET, Visa or Mastercard, or Apple Pay. You pay on MyFatoorah's secure page, so we never see your card details.",CONFIG.pay.cod&&"You can also pay cash on delivery."].filter(Boolean).join(" ")||"KNET, Visa or Mastercard, or Apple Pay.",
+  fq_code:"Is there a discount code?", fa_code:c=>`Yes. Use ${c} at checkout for 10% off the items in your first order. It doesn't cover delivery, and works once per customer.`,
+  fq_track:"How will I know my order is on its way?", fa_track:"We send delivery updates by WhatsApp to the mobile number you give at checkout.",
+  fq_return:"Can I return or exchange something?", fa_return:"Yes, within 14 days of delivery, if it's unused, in its original packaging and has all its parts. Coffee beans and drip bags can't be returned once delivered, unless we sent the wrong item or it arrived damaged. If you return something because you changed your mind, the delivery fee isn't refunded.",
+  fq_damaged:"What if my order arrives damaged or wrong?", fa_damaged:"Tell us within 48 hours of delivery and send a photo. We collect it at no cost and send a replacement, or refund you in full, delivery included. This covers coffee too.",
+  fq_which:"I'm not sure which one to buy.", fa_which:"Tell us what you drink and how much space you have on your counter. We'll tell you honestly, even if it's the cheaper one.",
+  fq_contact:"How do I reach you?", fa_contact:p=>`WhatsApp <bdi dir="ltr" class="num">${p}</bdi>, or email <a href="mailto:info@kafeikw.com">info@kafeikw.com</a>.`,
+  faq_returns_link:"Read the full returns policy",
+  promo_t:"Launch offer: 10% off your first order with code", promo_copied:c=>`Code ${c} copied. Paste it at checkout.`, promo_copy:c=>`Copy code ${c}`, wa_open:"Message on WhatsApp", copy:"Copy number", copied:"Number copied", copy_fail:"Select the number to copy it",
   shop_h:"Shop", home:"Home",
   f_about:"كفي means enough. With a shadda, كفّي, it means my palm: a cup that is exactly enough, held in your hand.",
   f_shop:"Shop", f_help:"Help", f_imprint:"Kafei, Kuwait. Prices in Kuwaiti dinar.", f_credits:"Brewing footage:",
@@ -110,7 +110,7 @@ ar:{menu:"القائمة",skip:"انتقل إلى المحتوى",nav_home:"ال
   shop_esp:"مكائن الإسبريسو", shop_po:"مكائن التقطير",
   deliv_more:"تفاصيل التوصيل", deliv_page_h:"التوصيل",
   fx_same:"في نفس اليوم", fx_fee:"رسوم التوصيل", fx_pay:"الدفع", fx_fee_v:()=>delWhere()+".", fx_pay_v:"كي نت، بطاقة أو Apple Pay.", fx_same_v:"اطلب قبل الساعة 2 ظهرًا ويصلك في العاصمة وحولي في اليوم نفسه.",
-  how_h:"كيف تطلب", st1:"اختر المنتج واضغط «اسأل عن السعر»، أو أضفه إلى السلة.", st2:"نرد عليك عبر واتساب بالسعر وموعد التوصيل.", st3:"ادفع بالكي نت أو البطاقة أو Apple Pay.",
+  how_h:"كيف تطلب", st1:"أضف اللي تبيه إلى السلة.", st2:()=>`عند إتمام الطلب، اكتب عنوانك و${[CONFIG.pay.online!==false&&"ادفع بالكي نت أو البطاقة أو Apple Pay",CONFIG.pay.cod&&"ادفع كاش عند الاستلام"].filter(Boolean).join("، أو ")||"ادفع بالكي نت أو البطاقة أو Apple Pay"}.`, st3:"نرسل لك تحديثات التوصيل عبر واتساب ونوصله لين باب بيتك.",
   far_h:"خارج العاصمة وحولي؟", far_p:"راسلنا ونخبرك بيوم التوصيل لمنطقتك.", far_wa:"مرحبًا كفي، متى يمكن التوصيل لمنطقتي؟",
   about_h:"من نحن", about_lead:"كفي متجر يبيع قائمة قصيرة من مكائن القهوة والبن في الكويت، بالعربية والإنجليزية.",
   name_h:"الاسم", name_p1:"كفي تعني: يكفي. وبالشدّة، كفّي، تعني راحة يدي.", name_p2:"أحببنا المعنيين: كوب يكفي تمامًا، تحمله في يدك.",
@@ -128,7 +128,18 @@ ar:{menu:"القائمة",skip:"انتقل إلى المحتوى",nav_home:"ال
   deliv_big:"اطلب قبل الساعة 2 ظهرًا ويصلك في العاصمة وحولي في اليوم نفسه.",
   d2:()=>delLine(), d3:"ادفع بالكي نت أو البطاقة أو Apple Pay",
   ask_h:"اسألنا أولًا", ask_p:"محتار أي ماكينة تناسب مطبخك أو قهوتك؟ راسلنا ونساعدك في الاختيار.",
-  wa_open:"راسلنا عبر واتساب", copy:"انسخ الرقم", copied:"تم نسخ الرقم", copy_fail:"حدّد الرقم لنسخه",
+  
+  nav_faq:"الأسئلة", faq_h:"أسئلة شائعة", faq_lead:"أكثر الأسئلة اللي توصلنا. عندك سؤال ثاني؟ اسألنا على واتساب.",
+  fq_del:"كم التوصيل، ومتى يوصل طلبي؟", fa_del:d=>`${d}. اطلب قبل 2 الظهر ويوصلك بنفس اليوم في العاصمة وحولي. في منطقة ثانية بالكويت؟ راسلنا ونقولك يوم التوصيل لمنطقتك.`,
+  fq_pay:"شلون أدفع؟", fa_pay:()=>[CONFIG.pay.online!==false&&"كي نت، فيزا أو ماستركارد، أو Apple Pay. الدفع يكون على صفحة ماي فاتورة الآمنة، فإحنا ما نشوف بيانات بطاقتك.",CONFIG.pay.cod&&"وتقدر بعد تدفع كاش عند الاستلام."].filter(Boolean).join(" ")||"كي نت، فيزا أو ماستركارد، أو Apple Pay.",
+  fq_code:"فيه كود خصم؟", fa_code:c=>`إي. استخدم <bdi dir="ltr">${c}</bdi> عند إتمام الطلب وتحصل خصم 10% على المنتجات في أول طلب. ما يشمل التوصيل، ويُستخدم مرة وحدة لكل عميل.`,
+  fq_track:"شلون أعرف إن طلبي بالطريق؟", fa_track:"نرسل لك تحديثات التوصيل عبر واتساب على الرقم اللي تكتبه عند الطلب.",
+  fq_return:"أقدر أرجّع أو أبدّل؟", fa_return:"إي، خلال 14 يوم من التوصيل، إذا المنتج غير مستخدم وبتغليفه الأصلي ومعه كل قطعه. البن وأكياس القهوة المقطرة ما تنرجع بعد التوصيل، إلا إذا أرسلنا لك منتج غلط أو وصلك تالف. وإذا رجّعت شي لأنك غيّرت رايك، رسوم التوصيل ما تنرد.",
+  fq_damaged:"وإذا وصلني الطلب تالف أو غلط؟", fa_damaged:"بلّغنا خلال 48 ساعة من التوصيل مع صورة. نستلمه منك مجانًا ونرسل لك بديل، أو نرجع لك المبلغ كامل مع التوصيل. ويشمل هذا القهوة بعد.",
+  fq_which:"محتار شنو أشتري.", fa_which:"قول لنا شنو تشرب وكم المساحة عندك في المطبخ، وبنقولك بصراحة، حتى لو الأرخص.",
+  fq_contact:"شلون أتواصل معاكم؟", fa_contact:p=>`واتساب <bdi dir="ltr" class="num">${p}</bdi>، أو إيميل <a href="mailto:info@kafeikw.com">info@kafeikw.com</a>.`,
+  faq_returns_link:"اقرأ سياسة الإرجاع كاملة",
+  promo_t:"عرض الافتتاح: خصم 10% على أول طلب بالكود", promo_copied:c=>`تم نسخ الكود ${c}. الصقه عند إتمام الطلب.`, promo_copy:c=>`انسخ الكود ${c}`, wa_open:"راسلنا عبر واتساب", copy:"انسخ الرقم", copied:"تم نسخ الرقم", copy_fail:"حدّد الرقم لنسخه",
   shop_h:"المتجر", home:"الرئيسية",
   f_about:"كفي تعني: يكفي. وبالشدّة، كفّي، تعني راحة يدي: كوب يكفي تمامًا، تحمله في يدك.",
   f_shop:"المتجر", f_help:"المساعدة", f_imprint:"كفي، الكويت. الأسعار بالدينار الكويتي.", f_credits:"لقطات التحضير:",
@@ -154,7 +165,7 @@ let lang=store.get("kafei-lang",(navigator.language||"en").toLowerCase().startsW
 const cartSaved=store.get("kafei-cart2",[]);
 const okLine=l=>{const p=byId[l.id]; if(!p||p.price==null||p.out) return false; const c=colorOf(p,l.color); return p.colors&&p.colors.length?!!(c&&!c.out):!l.color;};
 let cart=cartSaved.filter(okLine);
-let lastOrder=null, openId=P[0].id, pendingFocus=false;
+let lastOrder=null, openId=P[0]?P[0].id:null, pendingFocus=false;
 const reduce=matchMedia("(prefers-reduced-motion: reduce)");
 const t=(k,...a)=>{const v=T[lang][k]??T.en[k];return typeof v==="function"?v(...a):v??k};
 const L=o=>o==null?"":(typeof o==="string"?o:o[lang]??o.en);
@@ -287,6 +298,18 @@ function viewDelivery(){
   <section class="sec wrap split" aria-labelledby="howH"><h2 id="howH" data-rise>${t("how_h")}</h2><ol class="steps"><li>${t("st1")}</li><li>${t("st2")}</li><li>${t("st3")}</li></ol></section>
   <section class="wrap split" aria-labelledby="farH"><h2 id="farH" data-rise>${t("far_h")}</h2><div><p>${t("far_p")}</p><p style="margin-top:24px"><a class="btn" href="${wa(t("far_wa"))}" target="_blank" rel="noopener">${ICON.wa}<span>${t("wa_open")}</span></a></p></div></section>`;
 }
+/* questions people ask before buying: facts only, from the delivery settings, payment choice and returns policy */
+function viewFaq(){
+  const qa=[
+    ["fq_del",()=>t("fa_del",delLine())],["fq_pay",()=>t("fa_pay")],
+    ...(CONFIG.promo?[["fq_code",()=>t("fa_code",CONFIG.promo)]]:[]),
+    ["fq_track",()=>t("fa_track")],["fq_return",()=>t("fa_return")],["fq_damaged",()=>t("fa_damaged")],
+    ["fq_which",()=>t("fa_which")],["fq_contact",()=>t("fa_contact",CONFIG.phoneDisplay)]];
+  return `<div class="wrap page-head">${crumbs([["home",t("home")],["",t("faq_h")]])}<h1 data-rise>${t("faq_h")}</h1><p class="lead">${t("faq_lead")}</p></div>
+  <div class="wrap faq">${qa.map(([q,a],i)=>`<details${i===0?" open":""}><summary>${t(q)}</summary><p>${a()}</p></details>`).join("")}
+  <p class="faq-more"><a class="textlink" href="/returns">${t("faq_returns_link")}</a></p>
+  <p style="margin-top:24px"><a class="btn" href="${wa(t("wa_hello"))}" target="_blank" rel="noopener">${ICON.wa}<span>${t("wa_open")}</span></a></p></div>`;
+}
 function viewAbout(){
   return `<div class="wrap page-head">${crumbs([["home",t("home")],["",t("about_h")]])}<h1 data-rise>${t("about_h")}</h1><p class="lead">${t("about_lead")}</p></div>
   <section class="wrap split" aria-labelledby="nameH"><div><h2 id="nameH" data-rise>${t("name_h")}</h2><p class="big-ar" lang="ar">كفي</p></div><div style="padding-top:12px"><p>${t("name_p1")}</p><p>${t("name_p2")}</p></div></section>
@@ -294,10 +317,10 @@ function viewAbout(){
     <ul class="brands">${P.map(p=>`<li><a href="#p-${p.id}"><b>${esc(L(p.name))}</b><span>${esc(L(p.kind))}</span></a></li>`).join("")}</ul></section>
   <section class="wrap split" aria-labelledby="askH"><h2 id="askH" data-rise>${t("ask_h")}</h2><div><p>${t("ask_p")}</p><p style="margin-top:24px"><a class="btn" href="${wa(t("wa_hello"))}" target="_blank" rel="noopener">${ICON.wa}<span>${t("wa_open")}</span></a></p></div></section>`;
 }
-/* ===== addresses: every page has a real one (/shop, /shop/grinders/manual, /p/xbloom-studio, /account).
-   Inside the code a page is still named by a short key ("shop", "shop-grinders-manual", "p-xbloom-studio"); these turn one into the other.
+/* ===== addresses: every page has a real one (/shop, /shop/grinders/manual, /p/sias-milky-cat, /account).
+   Inside the code a page is still named by a short key ("shop", "shop-grinders-manual", "p-sias-milky-cat"); these turn one into the other.
    Old links with #keys (kafeikw.com/#shop) are moved to the real address on arrival. */
-const ROUTE_KEY=/^(home|shop|shop-[a-z0-9-]+|p-[a-z0-9-]+|brand-[a-z0-9-]+|delivery|about|checkout|order|paid|account)$/;
+const ROUTE_KEY=/^(home|shop|shop-[a-z0-9-]+|p-[a-z0-9-]+|brand-[a-z0-9-]+|delivery|about|faq|checkout|order|paid|account)$/;
 function keyToPath(k){
   if(!k||k==="home") return "/";
   if(k.startsWith("shop-")){ const rest=k.slice(5), c=CATS.find(x=>rest===x.id||rest.startsWith(x.id+"-")); return "/shop/"+(c?c.id+(rest.length>c.id.length?"/"+rest.slice(c.id.length+1):""):rest); }
@@ -626,7 +649,7 @@ function renderFooter(){
   $("#footer").innerHTML=`<div class="wrap"><div class="name"><p class="word" lang="ar">كفي</p>${FINJAN("finjan")}<p class="custom">${t("lead")}</p></div>
   <p class="brand">${t("brand")}</p>
   <nav aria-labelledby="fShop"><h2 id="fShop">${t("f_shop")}</h2><ul><li><a href="#shop">${t("all_products")}</a></li>${CATS.filter(c=>inCat(c).length).map(c=>`<li><a href="#shop-${c.id}">${esc(L(c.name))}</a></li>`).join("")}</ul></nav>
-  <nav aria-labelledby="fHelp"><h2 id="fHelp">${t("f_help")}</h2><ul><li><a href="#delivery">${t("nav_delivery")}</a></li><li><a href="#about">${t("nav_about")}</a></li><li><a href="/returns">${lang==="ar"?"الإرجاع والاستبدال":"Returns and exchanges"}</a></li><li><a href="/terms">${lang==="ar"?"شروط البيع":"Terms of sale"}</a></li><li><a href="/privacy">${lang==="ar"?"سياسة الخصوصية":"Privacy policy"}</a></li>${trkOn?`<li><a href="/privacy" data-cookies>${lang==="ar"?"إعدادات ملفات تعريف الارتباط":"Cookie settings"}</a></li>`:""}<li><a href="${wa(t("wa_hello"))}" target="_blank" rel="noopener">${t("ask_wa_short")} <bdi dir="ltr" class="num">${CONFIG.phoneDisplay}</bdi></a></li></ul></nav>
+  <nav aria-labelledby="fHelp"><h2 id="fHelp">${t("f_help")}</h2><ul><li><a href="#delivery">${t("nav_delivery")}</a></li><li><a href="#about">${t("nav_about")}</a></li><li><a href="#faq">${t("nav_faq")}</a></li><li><a href="/returns">${lang==="ar"?"الإرجاع والاستبدال":"Returns and exchanges"}</a></li><li><a href="/terms">${lang==="ar"?"شروط البيع":"Terms of sale"}</a></li><li><a href="/privacy">${lang==="ar"?"سياسة الخصوصية":"Privacy policy"}</a></li>${trkOn?`<li><a href="/privacy" data-cookies>${lang==="ar"?"إعدادات ملفات تعريف الارتباط":"Cookie settings"}</a></li>`:""}<li><a href="${wa(t("wa_hello"))}" target="_blank" rel="noopener">${t("ask_wa_short")} <bdi dir="ltr" class="num">${CONFIG.phoneDisplay}</bdi></a></li></ul></nav>
   <nav aria-labelledby="fSocial"><h2 id="fSocial">${lang==="ar"?"تابعنا":"Follow us"}</h2><ul>${socialLinks("soc")}</ul></nav>
   <p class="imprint">${t("f_imprint")}</p></div>`;
 }
@@ -711,7 +734,7 @@ function curtain(dir){ return new Promise(res=>{ const c=$("#curtain"), f=$("#cu
 
 /* ===== router ===== */
 let firstRender=true, rendering=false, queued=false, quietSwap=false;
-const ROUTES=["home","shop","delivery","about","checkout","order"];
+const ROUTES=["home","shop","delivery","about","faq","checkout","order"];
 function route(){
   const h=curKey(), anchor=location.hash.slice(1);
   if(h==="home") return {html:viewHome(),nav:"",target:anchor==="stock"?"stock":null};
@@ -722,6 +745,7 @@ function route(){
   if(h.startsWith("brand-")){ const b=brandById(h.slice(6)); if(b) return {html:viewBrand(b),nav:"shop"}; }
   if(h==="delivery") return {html:viewDelivery(),nav:"delivery"};
   if(h==="about") return {html:viewAbout(),nav:"about"};
+  if(h==="faq") return {html:viewFaq(),nav:"faq"};
   if(h==="checkout") return {html:viewCheckout(),nav:""};
   if(h==="order") return {html:viewOrder(),nav:"shop"};
   if(h==="paid") return {html:viewPaid(),nav:""};
@@ -788,6 +812,7 @@ function applyLang(){
   const r=document.documentElement; r.lang=lang; r.dir=lang==="ar"?"rtl":"ltr";
   $("#langBtn").innerHTML=`<span class="full">${t("lang")}</span><span class="short" aria-hidden="true">${lang==="ar"?"EN":"ع"}</span>`; $("#langBtn").setAttribute("lang",lang==="ar"?"en":"ar"); $("#langBtn").setAttribute("aria-label",t("lang"));
   $$("[data-t]").forEach(e=>e.textContent=t(e.dataset.t)); $("#skip").textContent=t("skip");
+  const pr=$("#promo"); if(pr){ pr.hidden=!CONFIG.promo; const pb=$("#promoCode"); if(CONFIG.promo){ pb.textContent=CONFIG.promo; pb.setAttribute("aria-label",t("promo_copy",CONFIG.promo)); } }
   renderFooter(); updateCount(); consentBar();
 }
 
@@ -867,7 +892,7 @@ function renderMenu(){
       <li class="menu-group${catsOpen?" open":""}"><button type="button" class="menu-drop" id="menuDrop" aria-expanded="${catsOpen}" aria-controls="menuCats">${t("m_cats")}<svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         <div class="menu-sub" id="menuCats"><ul ${catsOpen?"":"inert"}>${CATS.map(c=>`<li><a href="#shop-${c.id}" ${cur.startsWith("shop-"+c.id)?'aria-current="page"':""}>${catIcon(c)}<span>${esc(L(c.name))}</span>${inCat(c).length?"":`<span class="n n-soon">${t("soon_short")}</span>`}</a></li>`).join("")}</ul></div></li></ul>
     ${bs.length?`<h3>${t("m_brands")}</h3><ul class="menu-list">${bs.map(b=>link("brand-"+b.id,`<bdi>${esc(b.name)}</bdi>`)).join("")}</ul>`:""}
-    <h3>${t("m_more")}</h3><ul class="menu-list">${link("delivery",t("nav_delivery"))}${link("about",t("nav_about"))}${accountsOn()?link("account",sbUser?t("acct_mine"):t("acct_signin")):""}</ul>
+    <h3>${t("m_more")}</h3><ul class="menu-list">${link("delivery",t("nav_delivery"))}${link("about",t("nav_about"))}${link("faq",t("nav_faq"))}${accountsOn()?link("account",sbUser?t("acct_mine"):t("acct_signin")):""}</ul>
     <ul class="menu-social">${socialLinks("soc")}</ul>
   </nav>
   <div class="drawer-foot menu-foot"><a class="btn" href="${wa(t("wa_hello"))}" target="_blank" rel="noopener">${ICON.wa}<span>${t("m_wa")}</span></a><button class="btn ghost" type="button" id="menuLang">${t("lang")}</button></div>`;
@@ -1041,6 +1066,7 @@ document.addEventListener("click",e=>{
   if(e.target.closest("#cartBtn")){ openDrawer(); return; }
   if(e.target.closest("#drawerClose")||e.target.id==="scrim"||e.target.closest("[data-close]")){ closeDrawer(); return; }
   if(e.target.closest("#langBtn")){ lang=lang==="ar"?"en":"ar"; store.set("kafei-lang",lang); applyLang(); pendingFocus=false; render(); replay($("#main"),"lang-in"); return; }
+  if(e.target.closest("#promoCode")){ const c=CONFIG.promo, ok=()=>toast(t("promo_copied",c)); try{ navigator.clipboard.writeText(c).then(ok,()=>toast(c)); }catch(err){ toast(c); } return; }
   if(e.target.closest("#copyPhone")){ try{ navigator.clipboard.writeText(CONFIG.phoneDisplay).then(()=>toast(t("copied")),selectPhone); }catch(err){ selectPhone(); } return; }
   const fl=e.target.closest("[data-focus]"); if(fl){ e.preventDefault(); const el=document.getElementById(fl.dataset.focus); el&&el.focus(); }
 });

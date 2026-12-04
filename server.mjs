@@ -27,7 +27,7 @@ http.createServer(async (req, res) => {
     catch (e) { console.error(u.pathname, e); if (!res.headersSent) { res.statusCode = 500; res.setHeader("Content-Type", "application/json"); } return res.end('{"error":"server"}'); }
   }
   if (req.method !== "GET" && req.method !== "HEAD") { res.statusCode = 405; return res.end("Method not allowed"); }
-  // the shop's own addresses (/shop, /p/xbloom-studio, ...) and the sitemap
+  // the shop's own addresses (/shop, /p/sias-milky-cat, ...) and the sitemap
   const page = await appPage(u.pathname).catch(e => { console.error("page", u.pathname, e.message); return null; });
   if (page) { res.statusCode = page.status; res.setHeader("Content-Type", page.type); res.setHeader("Cache-Control", "no-cache"); return res.end(req.method === "HEAD" ? undefined : page.body); }
 
