@@ -1,6 +1,8 @@
 # Teaser soundtrack: 90 BPM, D major, 20 s. Warm pad, soft pulse that builds, one low hit on the reveal, a chime on the end card.
 import numpy as np, wave, sys
-SR = 48000; BPM = 90; BEAT = 60 / BPM; DUR = 20.0
+SR = 48000; BPM = 90; BEAT = 60 / BPM
+NOREV = len(sys.argv) > 2 and sys.argv[2] == "noreveal"  # end card straight after the pour, no device shot
+DUR = 16.0 if NOREV else 20.0; CHIME = 12.0 if NOREV else 16.0
 t = np.arange(int(SR * DUR)) / SR
 out = np.zeros_like(t)
 
@@ -42,7 +44,7 @@ kick(12.0, 0.55)
 i0 = int(12 * SR); n = int(3.5 * SR); tt = np.arange(n) / SR
 out[i0:i0 + n] += 0.18 * np.sin(2 * np.pi * note(38) * tt) * np.exp(-tt * 1.2)
 # End card chime at 16 s and a softer echo
-for at, g in ((16.0, 0.09), (16.0 + BEAT * 1.5, 0.04)):
+for at, g in ((CHIME, 0.09), (CHIME + BEAT * 1.5, 0.04)):
     i0 = int(at * SR); n = int(3.5 * SR); tt = np.arange(n) / SR
     for m, w in ((81, 1), (88, 0.5), (93, 0.25)):
         seg = g * w * np.sin(2 * np.pi * note(m) * tt) * np.exp(-tt * 1.6)
