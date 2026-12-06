@@ -1,0 +1,9 @@
+1-box-lid|256.00|186.00|Mailer box lid, 250 × 180 mm, 3 mm bleed
+2-box-front|256.00|86.00|Mailer box front panel, 250 × 80 mm, 3 mm bleed
+3-box-inside-lid|256.00|186.00|Inside of the lid, 250 × 180 mm, 3 mm bleed
+4-cup-wrap|261.97|123.25|8 oz paper cup wrap (80/56 × 92 mm). Pink dashed line = cut. Confirm the template with your cup printer.
+5-cup-front|90.00|110.00|Cup preview (front view)
+6-sticker-sheet|148.00|210.00|Sticker sheet, A5 (148 × 210 mm). Pink dashed lines = die-cut.
+7-tape|300.00|50.00|Packing tape, 50 mm wide, 300 mm repeat
+8-card-front|111.00|154.00|Thank-you card front, A6, 3 mm bleed
+9-card-back|111.00|154.00|Thank-you card back, A6, 3 mm bleed
