@@ -1,0 +1,10 @@
+{"sounds": [
+ {"name": "pour", "sound": "drink/pour"},
+ {"name": "click", "sound": "switch/push"},
+ {"name": "pump", "recipe": {"name": "espresso_pump", "says": "a small vibration pump buzzing under a portable espresso maker", "dur": 3.4,
+   "layers": [{"sound": "phone/vibrate", "stretch": 2, "lowpass": 1400, "gain": 0, "fade_in": 0.15, "fade_out": 0.4}]}},
+ {"name": "stream", "sound": "stream/trickle", "dur": 3},
+ {"name": "drop", "sound": "water/drop", "n": 2},
+ {"name": "logo", "sound": "logo/bag"},
+ {"name": "bed", "sound": "room_tone/quiet", "dur": 16}
+]}
