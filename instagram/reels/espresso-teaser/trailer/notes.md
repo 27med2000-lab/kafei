@@ -15,3 +15,15 @@ File: kafei-espresso-trailer.mp4 (15.97 s, 1080x1920). Made here, no credits use
 Whole film: slow push-in on every shot, light film grain, soft vignette.
 Level: peaks -1.5 dBFS, about -19.5 LUFS integrated (sparse trailer sound: loud hits, quiet in between).
 Rebuild: python3 grade.py ../kafei-espresso-teaser-silent.mp4 video.mp4, then python3 mix_trailer.py sfx out.wav and mux.
+
+## Version with foley: kafei-espresso-trailer-foley.mp4
+Same picture and trailer sounds, plus the real actions (earshot sounds, reused from the first espresso edit):
+| Time | Foley |
+|---|---|
+| 0.35-3.75 s | hot water pouring into the tank (under the riser) |
+| 4.1-6.5 s | needle tool: no sound, on purpose (owner's choice) |
+| 6.95 s | the power-button click |
+| 8.55-11.2 s | the machine starting: pump buzz as the LEDs light |
+| 9.5-11.1 s | espresso streaming into the cup |
+| 11.35, 11.62 s | the last two drops |
+Rebuild the sound: python3 mix_full.py sfx ../sfx out.wav
