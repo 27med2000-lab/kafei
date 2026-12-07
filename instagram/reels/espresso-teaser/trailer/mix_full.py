@@ -1,6 +1,6 @@
 # Trailer sounds + real-action foley for the espresso trailer. No sound on the stirring shot (owner's choice).
 import sys, numpy as np, soundfile as sf
-TRAILER_KIT, FOLEY_KIT, OUTWAV = sys.argv[1], sys.argv[2], sys.argv[3]
+TRAILER_KIT, FOLEY_KIT, PIXABAY_KIT, OUTWAV = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
 SR, DUR = 48000, 15.9667
 mix = np.zeros((int(SR * DUR), 2))
 def load(kit, n):
@@ -17,7 +17,7 @@ def place(kit, n, at, peak_s=0.0, g=0.0, seg=None, fade_in=0.0, fade_out=0.0, cu
     if fade_out: k = int(fade_out * SR); x[-k:] *= np.linspace(1, 0, k)[:, None]
     i = int((at - peak_s) * SR); a = max(0, i); x = x[a - i:]
     j = min(len(mix), a + len(x)); mix[a:j] += x[:j - a]
-T, F = TRAILER_KIT, FOLEY_KIT
+T, F, P = TRAILER_KIT, FOLEY_KIT, PIXABAY_KIT
 # --- trailer layer (unchanged timing) ---
 place(T, 'riser1', 3.95, 3.43, -5, fade_in=0.6)
 place(T, 'hit1', 3.95, 0.15, +6)
@@ -30,8 +30,8 @@ place(T, 'boom', 12.55, 0.15, -1, fade_out=1.0, cut=3.35)
 place(F, 'pour', 0.35, 0.0, -2, seg=(0.9, 4.3), fade_in=0.5, fade_out=0.35)      # hot water into the tank (0.35-3.75 s)
 # 4.1-6.5 s needle tool: silent on purpose
 place(F, 'click', 6.95, 0.0, -6)                                                 # finger presses the power button
-place(F, 'pump', 8.55, 0.0, -4, fade_in=0.15, fade_out=0.45)                    # machine starts: pump buzz as the LEDs light
-place(F, 'stream', 9.50, 0.0, +7, seg=(0.5, 2.3), fade_in=0.2, fade_out=0.35)  # espresso streams into the cup
+place(P, 'machine-turn-on', 8.48, 0.49, +2, fade_in=0.3, fade_out=0.45)   # real espresso machine starting (Pixabay), onset on the first LED
+place(P, 'espresso-pull', 9.40, 0.0, +1, seg=(0.0, 1.95), fade_in=0.2, fade_out=0.45)  # real espresso extraction pouring (Pixabay)
 place(F, 'drop_1', 11.35, 0.0, -6); place(F, 'drop_2', 11.62, 0.0, -10)         # last drops
 pk = np.abs(mix).max(); mix *= 10 ** (-1.5 / 20) / pk
 sf.write(OUTWAV, mix.astype(np.float32), SR, subtype='PCM_24')

@@ -23,7 +23,7 @@ Same picture and trailer sounds, plus the real actions (earshot sounds, reused f
 | 0.35-3.75 s | hot water pouring into the tank (under the riser) |
 | 4.1-6.5 s | needle tool: no sound, on purpose (owner's choice) |
 | 6.95 s | the power-button click |
-| 8.55-11.2 s | the machine starting: pump buzz as the LEDs light |
-| 9.5-11.1 s | espresso streaming into the cup |
+| 8.0-9.9 s | the machine starting: a real espresso machine turn-on (Pixabay), its start landing on the first LED (8.48 s) |
+| 9.4-11.35 s | espresso pouring: a real espresso-machine extraction (Pixabay) |
 | 11.35, 11.62 s | the last two drops |
-Rebuild the sound: python3 mix_full.py sfx ../sfx out.wav
+Rebuild the sound: python3 mix_full.py sfx ../sfx sfx-pixabay out.wav (sources in sfx-pixabay/CREDITS.md)
