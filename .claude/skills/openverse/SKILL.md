@@ -38,6 +38,15 @@ URL-encode the query (spaces as `%20`). Search in English; add Arabic terms only
 ### Rate limits
 Anonymous use is throttled (a response like `"Request was throttled. Expected available in N seconds."`). Don't loop: tell the owner, wait, or do one search with a good query and `page_size=20`. Higher limits need a registered Openverse API key (OAuth client credentials); only set that up if the owner asks.
 
+## Default mode: the owner sends a link (chosen 7 Dec 2026)
+
+Searching from here is often throttled, so the owner browses openverse.org on their phone and sends links. For each link:
+1. **Read the item:** an `openverse.org/image/<id>` or `/audio/<id>` link maps to `https://api.openverse.org/v1/images/<id>/` or `/v1/audio/<id>/` (one request). If that is throttled, read the openverse.org page itself with the Firecrawl API (`api.firecrawl.dev`, key saved on the environment).
+2. **Check the licence** on the original source page (`foreign_landing_url`), not only Openverse: it must allow commercial use; no NC; no ND if we edit it; BY-SA only if we won't edit it heavily.
+3. **Check the picture** against the rules above: no product stand-ins, no recognisable faces, fits the Kafei look.
+4. **Report back** in one short table: licence, credit needed or not, the exact credit line, and any concern. Only download after the owner says to use it.
+5. Download and record it as in the workflow below.
+
 ## Workflow
 1. Ask what it's for (post, story, reel, ad) so you pick the right orientation and licence strictness.
 2. Search, then show the owner a short table: thumbnail link, title, creator, licence, size, and why it fits. Open `foreign_landing_url` to confirm the licence for anything going in an ad.
