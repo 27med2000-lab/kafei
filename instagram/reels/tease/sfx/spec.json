@@ -1,0 +1,8 @@
+{"sounds": [
+ {"name": "shake", "sound": "cup/set", "n": 3},
+ {"name": "appear", "sound": "thump/soft"},
+ {"name": "whoosh", "sound": "whoosh/soft"},
+ {"name": "slide", "sound": "paper/card", "n": 6},
+ {"name": "pour", "sound": "drink/pour"},
+ {"name": "logo", "sound": "logo/bag"}
+]}

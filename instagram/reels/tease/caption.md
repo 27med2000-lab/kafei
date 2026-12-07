@@ -14,8 +14,18 @@ It has a silent sound track: add music in Instagram (see below).
 | 16.8–19.7 | "Coming soon." / قريباً, then @kafei_kw · kafeikw.com |
 
 ## Audio
-Use a calm, warm trending track from Instagram's music library (oud-lofi or soft acoustic suits the look). Match the beat to the finjan shake at about 2.8 s.
-Or use a real pour or grinder sound you record yourself.
+**kafei-tease-reel-sound.mp4** has its own sound effects, made with earshot (free for commercial use, no credit needed):
+| Time | Sound |
+|---|---|
+| 2.87 s | three soft cup clinks on the finjan shake, each quieter |
+| 6.55 s | a soft low thump as كفي appears |
+| 8.2 s | a soft whoosh into the beans scene |
+| 9.2-12.9 s | a paper slide as each bag moves to the centre (6) |
+| 14.3-16.8 s | a real pour under the V60 photo |
+| 17.05 s | a soft low hit as "Coming soon" lands |
+Levels: -18.6 LUFS, peak about -1.5 dBFS, ends in silence. Files: tease-sfx.wav (the track alone), sfx/ (each sound), mix_sfx.py (the placement).
+
+Music is optional: if you add a track in Instagram, keep "original audio" at full volume and the music at about 30-40% so the effects still read. For a boosted reel, pick an ads-allowed track or post with the effects only.
 
 ## Posting
 - Leave **"Show in profile grid" off** so your 6-post checkerboard stays clean. The reel still goes to the Reels tab and to non-followers.
