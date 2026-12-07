@@ -1,0 +1,208 @@
+{
+ "theme": null,
+ "format": "wav",
+ "formats": [
+  "wav"
+ ],
+ "sounds": [
+  {
+   "name": "riser1",
+   "file": "riser1.wav",
+   "files": [
+    "riser1.wav"
+   ],
+   "sound": "rise/tension",
+   "dur_s": 4.523,
+   "lufs_max": -17.0,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 2,
+    "recording": "recording 1 of 2"
+   }
+  },
+  {
+   "name": "hit1",
+   "file": "hit1.wav",
+   "files": [
+    "hit1.wav"
+   ],
+   "sound": "boom/deep",
+   "dur_s": 0.327,
+   "lufs_max": -23.0,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 2,
+    "recording": "recording 1 of 2"
+   }
+  },
+  {
+   "name": "whoosh_1",
+   "file": "whoosh_1.wav",
+   "files": [
+    "whoosh_1.wav"
+   ],
+   "sound": "whoosh/fast",
+   "dur_s": 0.305,
+   "lufs_max": -23.1,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 3,
+    "recording": "recording 1 of 3"
+   }
+  },
+  {
+   "name": "whoosh_2",
+   "file": "whoosh_2.wav",
+   "files": [
+    "whoosh_2.wav"
+   ],
+   "sound": "whoosh/fast",
+   "dur_s": 0.239,
+   "lufs_max": -22.4,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 2,
+    "of": 3,
+    "recording": "recording 2 of 3"
+   }
+  },
+  {
+   "name": "whoosh_3",
+   "file": "whoosh_3.wav",
+   "files": [
+    "whoosh_3.wav"
+   ],
+   "sound": "whoosh/fast",
+   "dur_s": 0.269,
+   "lufs_max": -22.5,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 3,
+    "of": 3,
+    "recording": "recording 3 of 3"
+   }
+  },
+  {
+   "name": "tick_1",
+   "file": "tick_1.wav",
+   "files": [
+    "tick_1.wav"
+   ],
+   "sound": "tick/soft",
+   "dur_s": 0.042,
+   "lufs_max": -20.4,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 4,
+    "recording": "recording 1 of 4"
+   }
+  },
+  {
+   "name": "tick_2",
+   "file": "tick_2.wav",
+   "files": [
+    "tick_2.wav"
+   ],
+   "sound": "tick/soft",
+   "dur_s": 0.042,
+   "lufs_max": -19.1,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 2,
+    "of": 4,
+    "recording": "recording 2 of 4"
+   }
+  },
+  {
+   "name": "tick_3",
+   "file": "tick_3.wav",
+   "files": [
+    "tick_3.wav"
+   ],
+   "sound": "tick/soft",
+   "dur_s": 0.041,
+   "lufs_max": -22.2,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 3,
+    "of": 4,
+    "recording": "recording 3 of 4"
+   }
+  },
+  {
+   "name": "tick_4",
+   "file": "tick_4.wav",
+   "files": [
+    "tick_4.wav"
+   ],
+   "sound": "tick/soft",
+   "dur_s": 0.042,
+   "lufs_max": -19.6,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 4,
+    "of": 4,
+    "recording": "recording 4 of 4"
+   }
+  },
+  {
+   "name": "riser2",
+   "file": "riser2.wav",
+   "files": [
+    "riser2.wav"
+   ],
+   "sound": "riser/dark",
+   "dur_s": 0.95,
+   "lufs_max": -18.5,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "slam",
+   "file": "slam.wav",
+   "files": [
+    "slam.wav"
+   ],
+   "sound": "slam/title",
+   "dur_s": 0.506,
+   "lufs_max": -21.2,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 2,
+    "recording": "recording 1 of 2"
+   }
+  },
+  {
+   "name": "boom",
+   "file": "boom.wav",
+   "files": [
+    "boom.wav"
+   ],
+   "sound": "boom/wide",
+   "dur_s": 4.562,
+   "lufs_max": -17.9,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 2,
+    "of": 3,
+    "recording": "recording 2 of 3"
+   }
+  }
+ ]
+}
