@@ -12,8 +12,11 @@ The marketing agent reads this first in every session and keeps it current. No p
 - Meta pixel: 924273450680201 (consent-gated). PageView confirmed. Shop events (ViewContent, AddToCart, InitiateCheckout, Purchase) not yet verified.
 - Conversions API: not set up.
 
-## Ad accounts and connectors
-- Meta Ads connector: being connected (custom connector https://mcp.facebook.com/ads). Not yet confirmed working.
+## Ad accounts and connectors (checked 2026-12-07)
+- Meta Ads connector: connected and working (custom connector https://mcp.facebook.com/ads).
+- Ad account 1023989306651459: ACTIVE, currency USD, no owning Business Manager (personal ad account), NO payment method yet.
+- Instagram @kafei_kw (IG id 17841460547579036) is linked for ads, with Facebook Page 1537068089479397.
+- Datasets/pixels linked to this ad account: NONE. Pixel 924273450680201 (on the site) is not connected to this ad account yet.
 - TikTok ads: not set up.
 
 ## Audiences
