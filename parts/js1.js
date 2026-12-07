@@ -41,6 +41,7 @@ const CATS = [
  {id:"grinders", short:{en:"Grinders",ar:"مطاحن"}, motif:"zig", band:"cream", name:{en:"Grinders",ar:"المطاحن"}, subs:[{id:"manual",name:{en:"Manual grinders",ar:"مطاحن يدوية"}},{id:"electric",name:{en:"Electric grinders",ar:"مطاحن كهربائية"}}]}
 ];
 const catById = Object.fromEntries(CATS.map(c=>[c.id,c]));
+const CATS_ALL = CATS.slice();   // every category; CATS itself loses the ones the owner hides (see js5)
 const BANDS = {espresso:["#1D1209","#F1E7D9"],caramel:["#B9824B","#1D1209"],coffee:["#644A31","#F1E7D9"],cream:["#E4DACD","#1D1209"]};
 
 /* ===== copy ===== */

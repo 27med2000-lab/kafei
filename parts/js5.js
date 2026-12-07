@@ -53,10 +53,15 @@ if(CONFIG.payments&&CONFIG.payments.products){
   for(const l of cartSaved) if(!have.has(lineKey(l))&&okLine(l)) cart.push(l);
   updateCount(); renderFooter(); if(booted) refreshInPlace(); else boot();
 }).catch(()=>{ useBuiltin(); if(booted) refreshInPlace(); boot(); }); } else boot();
-/* the delivery price the owner set in the dashboard */
+/* the delivery price, payment choice and hidden categories the owner set in the dashboard */
 if(CONFIG.payments&&CONFIG.payments.settings) fetch(CONFIG.payments.settings).then(r=>r.status===200?r.json():null).then(d=>{
   if(!d||!Number.isInteger(d.fee)) return; const free=Number.isInteger(d.freeOver)&&d.freeOver>0?d.freeOver:null;
   const pay=d.pay&&(d.pay.online===true||d.pay.cod===true)?{online:d.pay.online===true,cod:d.pay.cod===true}:CONFIG.pay;
-  if(d.fee===CONFIG.fee&&free===CONFIG.freeOver&&pay.online===CONFIG.pay.online&&pay.cod===CONFIG.pay.cod) return; CONFIG.fee=d.fee; CONFIG.freeOver=free; CONFIG.pay=pay; if(booted) refreshInPlace(); }).catch(()=>{});
+  /* categories the owner hid in the dashboard leave the menu, shop, footer and "coming soon" line */
+  const hide=Array.isArray(d.hiddenCats)?d.hiddenCats.filter(c=>CATS_ALL.some(x=>x.id===c)):[], cats=CATS_ALL.filter(c=>!hide.includes(c.id));
+  const sameCats=cats.length===CATS.length&&cats.every((c,i)=>CATS[i]===c);
+  if(d.fee===CONFIG.fee&&free===CONFIG.freeOver&&pay.online===CONFIG.pay.online&&pay.cod===CONFIG.pay.cod&&sameCats) return; CONFIG.fee=d.fee; CONFIG.freeOver=free; CONFIG.pay=pay;
+  if(!sameCats){ CATS.length=0; cats.forEach(c=>CATS.push(c)); renderFooter(); }
+  if(booted) refreshInPlace(); }).catch(()=>{});
 })();
 </script>
