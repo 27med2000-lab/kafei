@@ -20,3 +20,25 @@ Level: -19.1 LUFS integrated, peak about -1.5 dBFS. Files: kafei-espresso-teaser
 The picture is AI-made and shows Kafei-branded products: a portable espresso maker with the Kafei logo, a needle tool with the logo, a Kafei cup and drip tray.
 Brand rule: product images must show the real product; never present AI-made labels or packaging as real.
 [check] Only post it as Kafei's product if Kafei really sells these exact items with this branding. Otherwise: label it as a concept, turn on Instagram's AI label, or use real footage.
+
+---
+
+## Final version: silent (owner's choice, 7 Dec 2026)
+File: kafei-espresso-teaser-silent.mp4 (the original video, picture untouched, every audio track removed). 15.97 s, 1080x1920.
+The owner confirmed the Kafei-branded machine, tool and cup are Kafei's real product.
+
+Caption:
+```
+Hot water. A slow stir. One press.
+Espresso at home, the calm way.
+
+The Kafei portable espresso maker. Coming soon.
+
+مي حار. تقليبة هادية. ضغطة وحدة.
+إسبريسو في البيت، على راحتك.
+
+صانعة الإسبريسو المحمولة من كفي. قريباً ☕
+
+#espresso #specialtycoffee #kuwaitcoffee #قهوة_مختصة #الكويت
+```
+Posting: Instagram adds no sound to a silent reel. Add an Instagram music track if you like; for a boosted reel, pick one marked as allowed for ads.
