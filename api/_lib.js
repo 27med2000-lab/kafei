@@ -17,7 +17,7 @@ export const FREE_OVER = CATALOGUE._delivery.freeOverFils;
 export const FEE = CATALOGUE._delivery.feeFils;
 // The delivery price: the owner sets it in the dashboard (shop_settings, key "delivery"); prices.json is the fallback.
 let delCache = null, delAt = 0;
-export function forgetDelivery() { delCache = null; payCache = null; }
+export function forgetDelivery() { delCache = null; payCache = null; hideCache = null; }
 // How customers can pay (shop_settings, key "payments"): online (KNET, card, Apple Pay) and/or cash on delivery.
 let payCache = null, payAt = 0;
 export async function paySettings() {
@@ -28,6 +28,17 @@ export async function paySettings() {
   const v = r && r.ok && Array.isArray(r.data) && r.data[0] && r.data[0].value;
   payCache = v && (v.online === true || v.cod === true) ? { online: v.online === true, cod: v.cod === true } : base;
   payAt = Date.now(); return payCache;
+}
+// Categories the owner has hidden (shop_settings, key "categories", value {hidden:[ids]}). A hidden category and every
+// product in it disappear from the shop, its pages, the sitemap and checkout. Nothing is hidden when the database is off.
+let hideCache = null, hideAt = 0;
+export async function hiddenCats() {
+  if (!supaOn()) return [];
+  if (hideCache && Date.now() - hideAt < 30000) return hideCache;
+  const r = await supa("GET", "/rest/v1/shop_settings?key=eq.categories&select=value").catch(() => null);
+  const v = r && r.ok && Array.isArray(r.data) && r.data[0] && r.data[0].value;
+  hideCache = v && Array.isArray(v.hidden) ? v.hidden.filter(c => Object.hasOwn(CATS, c)) : [];
+  hideAt = Date.now(); return hideCache;
 }
 export async function deliverySettings() {
   const base = { feeFils: FEE, freeOverFils: FREE_OVER ?? null };
@@ -276,13 +287,13 @@ export async function productRows() {
   if (!r.ok || !Array.isArray(r.data)) return null;
   catCache = r.data; catAt = Date.now(); return catCache;
 }
-// {id: {name, price}} for pricing an order. Hidden products can't be bought.
+// {id: {name, price}} for pricing an order. Hidden products, and products in a hidden category, can't be bought.
 export async function getCatalogue() {
   const rows = await productRows().catch(() => null);
   if (!rows) return CATALOGUE;
   const out = { _delivery: await deliverySettings() };
-  const lv = await stockLevels();
-  for (const p of rows) if (p.visible) out[p.id] = { name: p.name_en, price: p.price_fils,
+  const lv = await stockLevels(), hide = await hiddenCats();
+  for (const p of rows) if (p.visible && !hide.includes(p.cat)) out[p.id] = { name: p.name_en, price: p.price_fils,
     ...(lv[p.id] !== undefined ? { left: lv[p.id], soldOut: lv[p.id] === 0 } : {}),
     ...(Array.isArray(p.colors) && p.colors.length ? { colors: p.colors.map(c => { const k = `${p.id}:${c.id}`;
       return { id: c.id, name: c.name_en, soldOut: !!c.sold_out || lv[k] === 0, ...(lv[k] !== undefined ? { left: lv[k] } : {}) }; }) } : {}) };

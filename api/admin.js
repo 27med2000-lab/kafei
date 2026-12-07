@@ -3,9 +3,10 @@
 //   POST {action:"stock", product_id, units, low_at}            -> set stock
 //   POST {action:"delivery", order_id, delivery_status}         -> mark an order delivered / to deliver / cancelled
 //   POST {action:"pay_options", online:true|false, cod:true|false}   -> how customers can pay
+//   POST {action:"cat_options", hidden:["cups", ...]}             -> categories hidden from the shop
 //   POST {action:"delivery_price", fee:"1.500", free_over:"10.000"|""}   -> what customers pay for delivery
 //   POST {action:"code_save", code:{code, kind, value, once, min, ends, active}} / {action:"code_delete", code} -> discount codes
-import { sbAuth, json, readBody, supa, supaOn, userFromToken, bearer, isAdmin, CATALOGUE, GOVS, CATS, productRows, forgetCatalogue, adjustStock, deliverySettings, forgetDelivery, paySettings, mf, MF_BASE, METHODS } from "./_lib.js";
+import { sbAuth, json, readBody, supa, supaOn, userFromToken, bearer, isAdmin, CATALOGUE, GOVS, CATS, productRows, forgetCatalogue, adjustStock, deliverySettings, forgetDelivery, paySettings, hiddenCats, mf, MF_BASE, METHODS } from "./_lib.js";
 
 const SAME_DAY = new Set(["capital", "hawalli"]);
 const PLACED = new Set(["paid", "cod"]);          // an order counts once it is paid online or placed for cash
@@ -134,6 +135,7 @@ export default async function handler(req, res) {
       s.codes = await codeList();
       s.deliveryPrice = await deliverySettings();
       s.payOptions = await paySettings();
+      s.catOptions = { hidden: await hiddenCats() };
       return json(res, 200, s);
     }
     if (req.method === "POST") {
@@ -157,6 +159,7 @@ export default async function handler(req, res) {
       }
       if (b?.action === "payments_check") return paymentsCheck(res);
       if (b?.action === "pay_options") return savePayOptions(res, b);
+      if (b?.action === "cat_options") return saveCatOptions(res, b);
       if (b?.action === "delivery_price") return saveDelivery(res, b);
       if (b?.action === "code_save") return saveCode(res, b.code || {});
       if (b?.action === "code_delete") {
@@ -324,6 +327,16 @@ export async function paymentsCheck(res) {
 }
 
 // How customers can pay: online (KNET, card, Apple Pay) and/or cash on delivery. At least one stays on.
+// Categories hidden from the shop. Any known category can be hidden; unknown names are refused.
+async function saveCatOptions(res, b) {
+  if (!Array.isArray(b.hidden) || b.hidden.some(c => typeof c !== "string" || !Object.hasOwn(CATS, c)))
+    return json(res, 400, { error: "cats", message: "Unknown category." });
+  const value = { hidden: [...new Set(b.hidden)] };
+  const r = await supa("POST", "/rest/v1/shop_settings", { key: "categories", value, updated_at: new Date().toISOString() }, { Prefer: "resolution=merge-duplicates,return=minimal" });
+  if (!r.ok) return json(res, 502, { error: "save", message: r.status === 404 ? "Run 12_shop_settings.sql in Supabase first." : "Not saved. Try again." });
+  forgetDelivery();
+  return json(res, 200, { saved: true, hidden: value.hidden });
+}
 async function savePayOptions(res, b) {
   const value = { online: b.online === true, cod: b.cod === true };
   if (!value.online && !value.cod) return json(res, 400, { error: "pay", message: "Keep at least one way to pay switched on." });

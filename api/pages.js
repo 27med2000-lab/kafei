@@ -5,7 +5,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { productRows, getCatalogue, deliverySettings } from "./_lib.js";
+import { productRows, getCatalogue, deliverySettings, hiddenCats } from "./_lib.js";
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const SITE = () => (process.env.SITE_URL || "https://kafeikw.com").replace(/\/$/, "");
@@ -29,8 +29,8 @@ function template() {
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 async function products() {
-  const rows = await productRows().catch(() => null);
-  if (rows) return rows.filter(p => p.visible).map(p => ({ id: p.id, name: p.name_en, what: p.what_en, img: p.img, cat: p.cat, brand: p.brand }));
+  const rows = await productRows().catch(() => null), hide = await hiddenCats().catch(() => []);
+  if (rows) return rows.filter(p => p.visible && !hide.includes(p.cat)).map(p => ({ id: p.id, name: p.name_en, what: p.what_en, img: p.img, cat: p.cat, brand: p.brand }));
   const cat = await getCatalogue();
   return Object.entries(cat).filter(([k, v]) => !k.startsWith("_") && v && v.name).map(([id, v]) => ({ id, name: v.name, what: "", img: v.img, cat: v.cat }));
 }
@@ -42,6 +42,7 @@ async function describe(pathname) {
   if (p === "/") return { home: true };
   if (s[0] === "shop" && s.length === 1) return { title: "Shop", desc: "Everything Kafei has in stock: coffee machines, grinders, beans and brewing gear. " + DELIVERY };
   if (s[0] === "shop" && s.length <= 3 && CATS[s[1]]) {
+    if ((await hiddenCats().catch(() => [])).includes(s[1])) return null;   // the owner hid this category
     const sub = s[2] ? (SUBS[s[1]] || {})[s[2]] : null; if (s[2] && !sub) return null;
     const name = sub || CATS[s[1]]; return { title: name, desc: `${name} from Kafei in Kuwait. ${DELIVERY}` };
   }
