@@ -18,6 +18,7 @@ def place(kit, n, at, peak_s=0.0, g=0.0, seg=None, fade_in=0.0, fade_out=0.0, cu
     i = int((at - peak_s) * SR); a = max(0, i); x = x[a - i:]
     j = min(len(mix), a + len(x)); mix[a:j] += x[:j - a]
 T, F, P = TRAILER_KIT, FOLEY_KIT, PIXABAY_KIT
+GAIN_POUR = float(sys.argv[5]) if len(sys.argv) > 5 else 8.0
 # --- trailer layer (unchanged timing) ---
 place(T, 'riser1', 3.95, 3.43, -5, fade_in=0.6)
 place(T, 'hit1', 3.95, 0.15, +6)
@@ -27,7 +28,7 @@ place(T, 'riser2', 12.45, 0.74, -2)
 place(T, 'slam', 12.55, 0.20, +4)
 place(T, 'boom', 12.55, 0.15, -1, fade_out=1.0, cut=3.35)
 # --- foley layer ---
-place(F, 'pour', 0.35, 0.0, -2, seg=(0.9, 4.3), fade_in=0.5, fade_out=0.35)      # hot water into the tank (0.35-3.75 s)
+place(P, 'water-pour', 0.30, 0.0, GAIN_POUR, seg=(0.0, 3.5), fade_in=0.6, fade_out=0.4)  # real hot-water pour (Pixabay), gentle and low
 # 4.1-6.5 s needle tool: silent on purpose
 place(F, 'click', 6.95, 0.0, -6)                                                 # finger presses the power button
 place(P, 'machine-turn-on', 8.48, 0.49, +2, fade_in=0.3, fade_out=0.45)   # real espresso machine starting (Pixabay), onset on the first LED

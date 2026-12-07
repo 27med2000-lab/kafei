@@ -20,10 +20,10 @@ Rebuild: python3 grade.py ../kafei-espresso-teaser-silent.mp4 video.mp4, then py
 Same picture and trailer sounds, plus the real actions (earshot sounds, reused from the first espresso edit):
 | Time | Foley |
 |---|---|
-| 0.35-3.75 s | hot water pouring into the tank (under the riser) |
+| 0.3-3.8 s | hot water pouring into the tank: a real gentle pour (Pixabay), kept low under the riser |
 | 4.1-6.5 s | needle tool: no sound, on purpose (owner's choice) |
 | 6.95 s | the power-button click |
 | 8.0-9.9 s | the machine starting: a real espresso machine turn-on (Pixabay), its start landing on the first LED (8.48 s) |
 | 9.4-11.35 s | espresso pouring: a real espresso-machine extraction (Pixabay) |
 | 11.35, 11.62 s | the last two drops |
-Rebuild the sound: python3 mix_full.py sfx ../sfx sfx-pixabay out.wav (sources in sfx-pixabay/CREDITS.md)
+Rebuild the sound: python3 mix_full.py sfx ../sfx sfx-pixabay out.wav [pour gain dB, default 8] (sources in sfx-pixabay/CREDITS.md)
