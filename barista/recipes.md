@@ -333,3 +333,47 @@ Why: five equal pours on a fixed 30-second clock are the easiest recipe to repea
 | Milky Cat | Cold brew | C. Easy clock at 88 °C, as an iced latte |
 | Toffy Cake, Barry Boo, Peachy Pop | C. Easy clock until the bag is read | Then pick A or B by the bag facts |
 | Drip Box | Iced drip bag card (section 3) | — |
+
+## 8. Recipes for the owner's other gear (8 December 2026)
+
+Equipment facts and sources are in `barista/equipment.md`. Water: Al Rawdatain Brew Water (for light filter beans, also test it mixed 1:1 with distilled water).
+
+### B75 iced recipe (Timemore Crystal Eye B75, flat bed)
+Best for: Cattopia and Bubble Gum. The flat bed extracts evenly and brings out sweetness.
+
+- Coffee: 15 g (the B75's sweet spot), medium-light
+- Grind: 600–700 µm, a little finer than fine sea salt (estimate; the B75 drains fast). Comandante C40 20–22 clicks · Q Air 1.4.0 · E55 Pro 80 (all estimates)
+- Water: 135 g hot water at 92 °C + 90 g ice in the server = 225 g, ratio 1:15
+- Filter: Timemore B75 wave filter or Kalita Wave 155, rinsed
+
+| Time | Pour # | Water this pour (g) | Total on scale (g) | Technique note |
+|---|---|---|---|---|
+| 0:00 | 1 | 27 | 27 | Bloom, gentle swirl so the bed sits flat |
+| 0:40 | 2 | 27 | 54 | Small circles in the middle; end of the 40% (taste) phase |
+| 1:10 | 3 | 41 | 95 | Small circles, keep off the paper |
+| 1:40 | 4 | 40 | 135 | Last pour, tap the dripper once to level the bed |
+
+- Total brew time: 2:20–2:50
+- Serving: chilled glass, 2–3 large cubes, drink within 10 minutes
+- Expected taste: very sweet and round, candy and berries, soft acidity
+- Fix it: too sour → 2 Q Air clicks finer (E55 Pro 5 numbers) · too bitter → 2 clicks coarser · too weak → 16 g dose · too flat → 94 °C
+
+### Espresso and milk drinks — Sage Barista Touch
+Start: single-wall double basket, built-in grinder level 14, then adjust. Machine grind levels are a guide only (estimate).
+
+| Bean | Dose | Shot out | Time | Brew temp | Grind start | Why |
+|---|---|---|---|---|---|---|
+| Milky Cat | 16 g | 32 g (1:2) | 25–30 s | 93 °C | 14 | Medium-dark, made for milk: a classic 1:2 gives chocolate and caramel body |
+| Toffy Cake | 16 g | 32 g (1:2) | 25–30 s | 93 °C | 14 | Listed as an espresso bean; roast and notes [check the bag] |
+| Cattopia | 16 g | 36 g (1:2.25) | 27–32 s | Hottest your machine allows, up to 95 °C | 12 | Medium-light: longer shot and more heat for sweetness; the facts say "smooth as espresso" |
+| Kyoho Field | 16 g | 38 g (1:2.4) | 27–32 s | Hottest your machine allows, up to 95 °C | 12 | Medium-light, "a fruity espresso": longer shot keeps the grape clear, not sour |
+
+Fix it (espresso): sour or fast (under 25 s) → 1 grind level finer · bitter or slow (over 32 s) → 1 level coarser · weak → 1 g more coffee · flat → 2 g more shot out.
+
+Iced drinks for Kuwait:
+- Milky Cat iced latte: 150 g cold milk + 4 large ice cubes in a glass, pull the 32 g shot on top. Sweet, nutty, coffee-forward.
+- Kyoho Field espresso tonic: glass full of ice, 120 g cold tonic water, pour the 38 g shot slowly on top. Grape and lime, sparkling. (Use a light tonic; a strong bitter tonic hides the coffee.)
+- Cattopia iced "blueberry" latte: 120 g cold milk + ice, 36 g shot on top. Blueberry candy with cream.
+
+### iKape portable espresso
+Model [check the box]. Until we know the basket size: fill to the dose the basket is made for, grind on the E55 Pro from 30 (Q Air 0.8.0) (estimates), aim for 1:2 in 25–30 s, and preheat with one shot of hot water first. Milky Cat is the safest bean for it (forgiving, medium-dark). Use Rawdatain Brew Water.

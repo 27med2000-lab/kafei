@@ -47,7 +47,9 @@ Good habits for this grinder (general practice for electric conical grinders, no
 | C. Easy clock iced (Medina idea) | 650–750 µm | 22–24 clicks | 1.5.0 (estimate) | 85 (estimate) |
 | Milky Cat iced V60 / easy clock at 88 °C | 750–850 µm | 24–26 clicks | 1.7.0 (estimate) | 92 (estimate) |
 | Master cold brew (100 g) | 1,100–1,300 µm, coarse sand | 35–38 clicks | 3.0.0 (estimate) | 130 (estimate) |
-| Espresso (Milky Cat, Toffy Cake) | very fine, like flour with a little grit | — | 0.8.0 (estimate) | 30 (estimate) |
+| B75 iced recipe (flat bed, 15 g) | 600–700 µm | 20–22 clicks | 1.4.0 (estimate) | 80 (estimate) |
+| Espresso on the iKape (Milky Cat, Toffy Cake) | very fine, like flour with a little grit | — | 0.8.0 (estimate) | 30 (estimate) |
+| Espresso on the Sage Barista Touch | — | — | — | — (use its built-in grinder, start level 14, see equipment.md) |
 | Drip Box | pre-ground | — | — | — |
 
 Use the E55 Pro for cold brew: 100 g by hand on the Q Air is a lot of turning.
