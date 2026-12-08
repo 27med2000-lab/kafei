@@ -13,15 +13,29 @@ Researched 8 December 2026. Facts from sources are linked at the end; anything m
 | iKape portable espresso | Portable espresso maker (model [check the box]) | Espresso on the go |
 | Sage Barista Touch | Espresso machine with a built-in grinder and auto milk | Espresso, lattes, iced lattes |
 
-## Al Rawdatain Brew Water
-- What we know: made "to enhance the flavor of coffee", designed with Forty-Eight East Coffee Roasters. The seller lists higher calcium, magnesium, sodium and sulfate and "high alkalinity", and recommends it for espresso, filter and capsule machines.
-- What we do not know: the real numbers (TDS, hardness, alkalinity) are not published online. [check the bottle label] and send a photo of it.
-- Why it matters: a Gulf water guide gives targets of about 100–140 mg/L TDS for filter and 120–160 mg/L for espresso. Kuwait tap water is desalinated and much lower (50–130 mg/L). Minerals pull flavour out; alkalinity softens acidity. Too much alkalinity can make bright beans like Kyoho Field taste flat.
-- What to do now:
-  - Espresso and milk drinks (Barista Touch, iKape, Milky Cat): use Brew Water as it is. This is what it is made for.
-  - Light filter beans (Kyoho Field, Cattopia, Bubble Gum): brew one cup with Brew Water, and one with Brew Water mixed 1:1 with distilled water (estimate, a test). Keep whichever tastes brighter and sweeter. If the mix wins, use it for all light roasts.
-  - Never put distilled water alone in the Barista Touch: espresso machines need some minerals to work properly.
-  - Also make the ice for iced recipes from the same water you brew with.
+## Al Rawdatain Brew Water (label read 8 December 2026, from bottle photo)
+Average composition printed on the label (mg/L):
+
+| TDS | Calcium | Magnesium | Sodium | Potassium | Sulfate | Chloride | Bicarbonate | pH |
+|---|---|---|---|---|---|---|---|---|
+| 270 | 17 | 34 | 1.3 | 9 | 102 | 22.2 | 24.4 | 7.77 |
+
+Worked out from the label (our arithmetic):
+- General hardness ≈ 182 mg/L as CaCO3 (calcium ≈ 42 + magnesium ≈ 140). Most of it is magnesium.
+- Alkalinity (buffer) ≈ 20 mg/L as CaCO3 (from bicarbonate 24.4). This is low.
+- Magnesium is double the calcium, and sulfate is the main mineral.
+
+What this means for coffee:
+- Strong extractor: lots of magnesium pulls out fruit and sweetness quickly. Brews can go bitter or dry sooner than with softer water, so if a recipe tastes harsh, go 2 clicks coarser or 2 °C cooler first.
+- Low buffer: very little bicarbonate, so acidity is NOT flattened. Light, fruity beans (Kyoho Field, Cattopia, Bubble Gum) stay bright. This corrects our earlier guess that it might flatten acidity.
+- TDS 270 is high: the SCA target is 150 mg/L (acceptable 75–250), and the Gulf guide gives 100–140 for filter and 120–160 for espresso. So it is on the strong side for pour-over.
+- Sodium is very low (1.3), which is good.
+
+What to do:
+- Pour-over (V60, B75): brew with it straight first. If cups taste dry, bitter or "chalky", try 2 parts Brew Water + 1 part distilled water (≈ TDS 180, hardness ≈ 121, alkalinity ≈ 13, estimate). Do not go to 1:1: the buffer would drop to about 10 and cups can turn sharp and sour.
+- Cold brew: use it straight; the long steep is gentle, and the magnesium helps sweetness.
+- Espresso machines (Barista Touch, iKape): use it straight. With alkalinity this low, limescale risk is low (estimate). Keep the Sage water filter in, set the machine's water-hardness setting with the test strip that came with the machine, and descale when the machine asks. Never use distilled water alone in a machine.
+- Make ice from the same water.
 
 ## Hario V60 02
 All recipes in `recipes.md` are written for it. Use Hario 02 paper filters; rinse with hot water first (this also heats the server).

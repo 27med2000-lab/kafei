@@ -336,7 +336,7 @@ Why: five equal pours on a fixed 30-second clock are the easiest recipe to repea
 
 ## 8. Recipes for the owner's other gear (8 December 2026)
 
-Equipment facts and sources are in `barista/equipment.md`. Water: Al Rawdatain Brew Water (for light filter beans, also test it mixed 1:1 with distilled water).
+Equipment facts and sources are in `barista/equipment.md`. Water: Al Rawdatain Brew Water, straight (label: TDS 270, magnesium-rich, low alkalinity; see equipment.md). If pour-overs taste dry or bitter, try 2 parts Brew Water + 1 part distilled.
 
 ### B75 iced recipe (Timemore Crystal Eye B75, flat bed)
 Best for: Cattopia and Bubble Gum. The flat bed extracts evenly and brings out sweetness.
