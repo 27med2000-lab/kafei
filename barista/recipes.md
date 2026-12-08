@@ -8,6 +8,8 @@ Dialled-in recipes, customer feedback and taste notes. The barista agent reads t
 
 Bean facts come from `supabase/009_sias_descriptions.sql` and `supabase/008_sias_order.sql`; `barista/beans.md` has no bag-photo facts yet. Anything not in those files is marked [check the bag]. All SIAS beans were roasted on 2 November 2026, so on 8 December they are 36 days off roast: past their gassy peak, so the bloom is short and the grind sits a touch finer than for fresh coffee.
 
+Grinder settings for the owner's 1Zpresso Q Air and Starseeker E55 Pro, for every recipe here, are in `barista/grinders.md`.
+
 Water for every recipe: bottled or filtered, low-mineral, about 50–150 ppm TDS. Ice: made from the same water.
 
 ## 1. The ideal bean for each method
