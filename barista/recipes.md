@@ -377,3 +377,11 @@ Iced drinks for Kuwait:
 
 ### iKape portable espresso
 Model [check the box]. Until we know the basket size: fill to the dose the basket is made for, grind on the E55 Pro from 30 (Q Air 0.8.0) (estimates), aim for 1:2 in 25–30 s, and preheat with one shot of hot water first. Milky Cat is the safest bean for it (forgiving, medium-dark). Use Rawdatain Brew Water.
+
+## Owner test log
+
+### 8 December 2026 — Cattopia, iced V60 recipe B (two-kettle five-pour)
+- Gear: Hario V60 02, Starseeker E55 Pro at 85, Rawdatain Brew Water straight, 20 g / 180 g hot / 120 g ice
+- Result: 3:10 total. Balanced, blueberry, candy and chocolate with clarity. No sourness, a little bitterness.
+- Verdict: very close. E55 Pro 85 is confirmed as the iced V60 starting point for Cattopia.
+- Next change (one only): pours 2–5 at 86 °C instead of 88 °C, everything else the same. If still a little bitter, then grind 88 on the E55 Pro.
