@@ -225,10 +225,28 @@ Use the master cold brew. Milky Cat is the natural first choice (chocolate, nut,
 | Time | About 3 minutes | 16–18 hours plus filtering |
 | Best bean type | Washed or light-ferment, high altitude, light roast (Kyoho Field) | Natural, medium roast, chocolate and nut (Milky Cat) |
 
-## 5. Champion notes (certain facts only)
-- Tetsu Kasuya (Japan) won the 2016 World Brewers Cup with a Hario V60, using his 4:6 method.
-- The 4:6 idea: split the water into 40% and 60%. The first 40% sets the balance of sweetness and acidity (a bigger first pour tastes brighter, a smaller first pour tastes sweeter); the last 60% sets the strength (more pours, stronger cup).
-- Our iced recipes keep that idea but apply the 4:6 split to the hot water only, because the ice does the rest of the dilution. This is our adaptation, not Kasuya's own iced recipe.
+## 5. Champion notes (researched 8 December 2026)
+
+Recipe numbers below come from published write-ups of each routine (sources at the end of this section), not from memory. Where sources disagree or a detail is missing, it says so. These are hot competition recipes; the iced versions in section 7 are our own adaptations, not the champions' recipes.
+
+| Champion | Title | Brewer | Recipe as reported | The idea we borrow |
+|---|---|---|---|---|
+| Tetsu Kasuya (Japan) | 2016 World Brewers Cup | Hario V60 | 4:6 method: water split 40% / 60% | First 40% sets sweet vs bright, last 60% sets strength |
+| Matt Winton (Switzerland) | 2021 World Brewers Cup | Hario V60 02 (metal) | 20 g : 300 g (1:15), five equal pours, 93 °C for the bloom then 88 °C for the later pours, each pour when the bed nearly drains; light roast; water with equal calcium and magnesium. Write-ups disagree on exact timings | Cooler later pours: keep the sweetness, cut bitterness at the end |
+| Carlos Medina (Chile) | 2023 World Brewers Cup | Origami Air S, cone filter | 15.5 g : 250 g (1:16), five equal 50 g pours, 30 s between pours, 91 °C, total 2:40, water 65 ppm with equal calcium and magnesium, coffee stirred to mix; a natural Sidra from Granja La Esperanza | Equal pours on a fixed clock: easy to repeat every time |
+| Martin Wölfl (Austria) | 2024 World Brewers Cup | Orea v4 (fast bottom) | 17 g coffee with 270 ml water, reported by his roastery; a natural anaerobic Gesha from Finca Maya, Panama. Temperatures and pour times: [not found in sources we could read] | A fast-draining dripper lets you grind finer without over-extracting |
+| George Peng | 2025 World Brewers Cup | Solo Dripper + Melodrip | 15 g : 210 g, grinder at FM 11 clicks; 0:00 30 g and 0:30 90 g at 96 °C, then 1:10 90 g at 80 °C through a Melodrip; done at 1:45; water 40 ppm TDS; natural Panama Gesha, three roast profiles blended (5 g each) | Two temperatures: very hot first for aroma and acidity, much cooler last for a soft, clean finish |
+
+Also from the research:
+- Shih Yuan "Sherry" Hsu (Taiwan) won the 2022 World Brewers Cup with a natural Gesha from Colombia. Her recipe numbers: [not found].
+- What every recent champion shares: low-mineral water (40–65 ppm reported), light roast, high-scoring natural or fermented coffees, and a plan where each pour has one job.
+- Kasuya note: a bigger first pour tastes brighter, a smaller first pour tastes sweeter. Our 4:6 iced recipes apply the split to the hot water only, because the ice does the rest of the dilution.
+
+What we changed because of this research:
+- Water: aim for the low end, 50–80 ppm TDS, for the light-roast SIAS beans (Kyoho Field, Cattopia, Bubble Gum). Keep 100–150 ppm for Milky Cat, which needs more minerals to pull chocolate and body.
+- New iced options in section 7, one for each champion idea, so the owner can pick by bean and by how much effort the customer will put in.
+
+Sources: [Matt Winton – Honest Coffee Guide](https://honestcoffeeguide.com/brew-recipes/matt-winton-v60-five-pour/) · [Carlos Medina – Slow Pour Supply](https://www.slowpoursupply.co/blogs/brew-recipes/recipe-recap-carlos-medina-s-representing-chile-world-brewers-cup-champion-recipe) · [George Peng – Slow Pour Supply](https://www.slowpoursupply.co/blogs/journal/2025-world-brewers-cup-champion-george-pengs-solo-dripper-recipe) · [George Peng – Sprudge](https://sprudge.com/how-to-brew-coffee-like-the-2025-world-brewers-cup-champion-338576.html) · [Martin Wölfl – Wild Kaffee](https://wild-kaffee.com/en/blogs/news/world-brewers-cup-champ) · [Martin Wölfl – Sprudge](https://sprudge.com/martin-wolfl-wins-the-2024-world-brewers-cup-championship-239423.html) · [Sherry Hsu – BeanScene](https://www.beanscenemag.com.au/shih-yuan-hsu-crowned-2022-world-brewers-champion)
 
 ## 6. Instagram version
 
@@ -241,3 +259,75 @@ Arabic:
 آيس V60 في البيت: ٢٠ غرام قهوة، ١٢٠ غرام ثلج في السيرفر، ١٨٠ غرام ماي حرارته ٩٣ درجة.
 صب ٣٦، ٣٦، ٥٤، ٥٤ غرام كل ٤٥ ثانية، وخلّصها قبل ٣:١٥.
 كيوهو فيلد طعمها مثل عصير عنب بارد. احفظها ليوم الحر الجاي ☀️
+
+## 7. Champion-inspired iced V60 options (8 December 2026)
+
+All three use the same base as the master: 20 g coffee, 180 g hot water + 120 g ice = 300 g, 1:15, V60 02, bottled or filtered water (50–80 ppm TDS for light roasts). Only the pours and temperatures change. These are our adaptations of each champion's idea, not their recipes.
+
+### A. "Two-temperature" iced V60 (idea from George Peng, 2025)
+Best for: Kyoho Field (high altitude, floral, washed & yeast ferment), and any washed, floral filter bean.
+Why: very hot water first opens the grape and floral smell; a much cooler last pour stops harsh, drying notes, which ice makes stand out.
+
+- Coffee: 20 g, grind 650–750 µm, fine sea salt. Comandante C40 22–24 clicks (estimate)
+- Water: 90 g at 96 °C + 90 g at 80 °C = 180 g hot water; 120 g ice; 1:15. You need two kettles, or let one kettle cool (check with a thermometer)
+
+| Time | Pour # | Water this pour (g) | Total on scale (g) | Technique note |
+|---|---|---|---|---|
+| 0:00 | 1 | 30 | 30 | 96 °C. Bloom, three slow circles |
+| 0:30 | 2 | 60 | 90 | 96 °C. Steady spiral, about 10 s |
+| 1:10 | 3 | 90 | 180 | 80 °C. Pour slowly and low, as gently as possible |
+
+- Total brew time: 2:30–2:50
+- Serving: chilled glass, 2–3 large cubes, drink within 10 minutes
+- Expected taste: very perfumed and clean, soft finish
+- Fix it: too sour → 2 clicks finer · too bitter or dry → last pour at 78 °C · too weak → 21 g dose · too flat → first two pours at 97 °C
+
+### B. "Two-kettle five-pour" iced V60 (idea from Matt Winton, 2021)
+Best for: Cattopia and Bubble Gum (sweet, candy, fermented or blended).
+Why: five small pours keep the bed even; dropping to 88 °C after the bloom keeps candy and chocolate sweet instead of bitter.
+
+- Coffee: 20 g, grind 650–750 µm, fine sea salt. Comandante C40 22–24 clicks (estimate)
+- Water: 36 g at 93 °C + 144 g at 88 °C = 180 g hot water; 120 g ice; 1:15
+
+| Time | Pour # | Water this pour (g) | Total on scale (g) | Technique note |
+|---|---|---|---|---|
+| 0:00 | 1 | 36 | 36 | 93 °C. Bloom, swirl |
+| 0:40 | 2 | 36 | 72 | 88 °C. Pour when the bed nearly drains |
+| 1:10 | 3 | 36 | 108 | 88 °C |
+| 1:40 | 4 | 36 | 144 | 88 °C |
+| 2:10 | 5 | 36 | 180 | 88 °C. One gentle swirl |
+
+- Total brew time: 3:00–3:20 (stay under 3:30)
+- Serving: wide glass, 2–3 large cubes; Cattopia also works with 60 g cold milk on top
+- Expected taste: round, candy-sweet, smooth chocolate finish
+- Fix it: too sour → 2 clicks finer · too bitter → 2 clicks coarser · too weak → 21 g dose · too flat → all pours at 93 °C
+
+### C. "Easy clock" iced V60 (idea from Carlos Medina, 2023)
+Best for: customers and staff who want one simple rule; good for Milky Cat as an iced latte base and for any bean while dialling in.
+Why: five equal pours on a fixed 30-second clock are the easiest recipe to repeat exactly. Medina used 91 °C; we keep it for medium-light beans and drop to 88 °C for Milky Cat.
+
+- Coffee: 20 g, grind 650–750 µm, fine sea salt (Milky Cat: 750–850 µm, 24–26 clicks). Comandante C40 22–24 clicks (estimate)
+- Water: 180 g at 91 °C (Milky Cat 88 °C); 120 g ice; 1:15
+
+| Time | Pour # | Water this pour (g) | Total on scale (g) | Technique note |
+|---|---|---|---|---|
+| 0:00 | 1 | 36 | 36 | Bloom, spiral out and in |
+| 0:30 | 2 | 36 | 72 | Same spiral |
+| 1:00 | 3 | 36 | 108 | Same spiral |
+| 1:30 | 4 | 36 | 144 | Same spiral |
+| 2:00 | 5 | 36 | 180 | Give the bed one gentle stir, then let it drain |
+
+- Total brew time: 2:45–3:10
+- Serving: glass with 2–3 large cubes; for Milky Cat add 100 g cold milk
+- Expected taste: balanced and even, the most "middle" of the four recipes
+- Fix it: too sour → 2 clicks finer · too bitter → 2 clicks coarser · too weak → 21 g dose · too flat → 93 °C
+
+### Which recipe for which bean
+| Bean | First choice | Second choice |
+|---|---|---|
+| Kyoho Field | A. Two-temperature (Peng idea) | Master 4:6 (36/36) |
+| Cattopia | B. Two-kettle five-pour (Winton idea) | 4:6 sweet split (32/40) |
+| Bubble Gum | B. Two-kettle five-pour (Winton idea) | 4:6 sweet split (32/40) |
+| Milky Cat | Cold brew | C. Easy clock at 88 °C, as an iced latte |
+| Toffy Cake, Barry Boo, Peachy Pop | C. Easy clock until the bag is read | Then pick A or B by the bag facts |
+| Drip Box | Iced drip bag card (section 3) | — |
