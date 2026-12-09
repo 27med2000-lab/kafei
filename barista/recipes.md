@@ -385,3 +385,19 @@ Model [check the box]. Until we know the basket size: fill to the dose the baske
 - Result: 3:10 total. Balanced, blueberry, candy and chocolate with clarity. No sourness, a little bitterness.
 - Verdict: very close. E55 Pro 85 is confirmed as the iced V60 starting point for Cattopia.
 - Next change (one only): pours 2–5 at 86 °C instead of 88 °C, everything else the same. If still a little bitter, then grind 88 on the E55 Pro.
+
+### 9 December 2026 — Kyoho Field, iced V60 for 2 (two-temperature, Peng idea), Hario V60 02
+- Coffee: 30 g Kyoho Field (medium-light; grape, floral, lime, white chocolate; washed & yeast fermentation; Colombia; Castillo, Caturra, Bourbon; 1,700–2,200 m; roasted 2 Nov 2026)
+- Grind: a touch coarser than the 1-cup recipe because the bed is deeper. E55 Pro 90 · Q Air 1.6.0 (estimates; based on Cattopia test at 85 for 20 g)
+- Water: Rawdatain Brew Water straight. 135 g at 96 °C + 135 g at 80 °C = 270 g hot; 180 g ice in the server; total 450 g, 1:15
+
+| Time | Pour # | Water this pour (g) | Total on scale (g) | Technique note |
+|---|---|---|---|---|
+| 0:00 | 1 | 60 | 60 | 96 °C. Bloom, swirl so all grounds are wet |
+| 0:40 | 2 | 75 | 135 | 96 °C. Steady spiral, about 10 s. Then cool the kettle to 80 °C with a splash of cold water |
+| 1:20 | 3 | 135 | 270 | 80 °C. Slow, low and gentle spiral, about 30 s; one gentle swirl at the end |
+
+- Total time: 3:00–3:20, never past 3:30
+- Serving: swirl the server, split into 2 chilled glasses (about 225 g each) over 2–3 large fresh cubes; drink within 10 minutes
+- Expected taste: iced grape juice with lime and flowers, creamy white-chocolate finish
+- Fix it: too sour or fast (under 2:45) → 3 numbers finer on the E55 Pro (Q Air 2 clicks) · too bitter or dry → last pour at 78 °C · too weak → 32 g coffee · too flat → first two pours at 97 °C
