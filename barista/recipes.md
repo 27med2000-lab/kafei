@@ -438,3 +438,24 @@ Same bean and idea, scaled up at the owner's request. 20 g is above the B75's ~1
 - Total time: 2:40–3:10, never past 3:30
 - Serving: chilled glass over 2–3 large cubes (about 300 g, a big glass or 2 small ones), drink within 10 minutes
 - Fix it: sour or fast (under 2:30) → 3 numbers finer on the E55 Pro (Q Air 2 clicks) · bitter, boozy or slow (over 3:30) → 89 °C, or 3 numbers coarser if slow · weak → 21 g · flat → 36/36 first pours at 93 °C
+
+## Other beans
+
+### 10 December 2026 — Banko Gotiti, Ethiopia (Geisha Food Factory, Saudi Arabia), iced V60, 1 cup
+Facts from the owner's bag photos (not yet confirmed by the owner): Banko Gotiti · Ethiopia, Gedeb · heirloom · "extended drying" (تجفيف مطول; natural or washed [unclear]) · apricot, red berries, high fruitiness, full body · roaster Geisha Food Factory (geisha.sa), made in Saudi Arabia · date stamp 04.10.26 (read as 4 October 2026; roast or pack date [unclear]) · best before 03.10.27 · 250 g · roast level and altitude [not on the bag].
+What changes and why: about 67 days from the 4 October date, so it has lost much of its gas and some aroma. Give it more extraction with hotter water (94 °C) and a shorter bloom (30 s). The even 4:6 split (36/36) keeps the apricot brightness and the red-berry sweetness in balance. Grind a touch finer than the Cattopia setting (85, slightly bitter at 93/88 °C) but not much, because the owner's magnesium-rich water extracts hard.
+
+- Coffee: 20 g. Grind fine sea salt. E55 Pro 84 · Q Air 1.4.2 (estimates)
+- Water: Rawdatain Brew Water, 180 g at 94 °C + 120 g ice = 300 g, 1:15. Hario V60 02, rinsed paper
+
+| Time | Pour # | Water this pour (g) | Total on scale (g) | Technique note |
+|---|---|---|---|---|
+| 0:00 | 1 | 36 | 36 | Bloom, swirl well (older coffee needs less bloom time) |
+| 0:30 | 2 | 36 | 72 | Slow centre spiral; end of the 40% phase |
+| 1:15 | 3 | 54 | 126 | Steady spiral, avoid the paper |
+| 2:00 | 4 | 54 | 180 | Last pour, one gentle swirl |
+
+- Total time: 2:50–3:10, never past 3:30
+- Serving: chilled glass, 2–3 large cubes, drink within 10 minutes
+- Expected taste: iced apricot juice with red berries, round and full
+- Fix it: sour or thin → E55 Pro 3 numbers finer (Q Air 2 clicks) · bitter or dry → 92 °C · weak → 21 g · flat or dull → 40/32 first pours (brighter), then 96 °C
