@@ -1,6 +1,6 @@
 # SIAS premium reel: OpenAI prompts (ChatGPT Images, then Sora)
 
-Step 1: ChatGPT. Attach one bag photo, paste the STILL prompt, and replace [SCENE] with that bean's line.
+Step 1: ChatGPT. Attach one bag photo, paste the STILL prompt, and replace [NOTES] and [SCENE] with that bean's lines.
 Step 2: Sora (image to video). Upload the still you got, paste the MOTION prompt, and replace [MOTION] with the same bean's line.
 Step 3: Send me the 7 clips. I'll cut them into one reel with text and sound effects.
 
