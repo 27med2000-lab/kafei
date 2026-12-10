@@ -401,3 +401,22 @@ Model [check the box]. Until we know the basket size: fill to the dose the baske
 - Serving: swirl the server, split into 2 chilled glasses (about 225 g each) over 2–3 large fresh cubes; drink within 10 minutes
 - Expected taste: iced grape juice with lime and flowers, creamy white-chocolate finish
 - Fix it: too sour or fast (under 2:45) → 3 numbers finer on the E55 Pro (Q Air 2 clicks) · too bitter or dry → last pour at 78 °C · too weak → 32 g coffee · too flat → first two pours at 97 °C
+
+### 10 December 2026 — Barry Boo, iced on the Timemore B75 (1 cup)
+Facts (from `supabase/010_sias_photos.sql`, read from the bag label): berry, grape, plum, Kyoho grape · chaptalization (sugar added during fermentation) · medium-light · roasted 2 Nov 2026. Origin, variety, altitude: [check the bag].
+What changes and why: a sweet, heavily fermented coffee, so use the sweet 4:6 split (smaller first pour) and a slightly cooler 91 °C. Hot water on a strong ferment can turn boozy or bitter, and the owner's magnesium-rich water already extracts hard. The flat B75 bed brings out the jammy sweetness.
+
+- Coffee: 15 g, medium-light. Grind 600–700 µm, a little finer than fine sea salt. E55 Pro 80 · Q Air 1.4.0 (estimates)
+- Water: Rawdatain Brew Water, 135 g at 91 °C + 90 g ice in the server = 225 g, 1:15. Filter: Timemore B75 wave or Kalita Wave 155, rinsed
+
+| Time | Pour # | Water this pour (g) | Total on scale (g) | Technique note |
+|---|---|---|---|---|
+| 0:00 | 1 | 24 | 24 | Bloom, gentle swirl so the bed sits flat |
+| 0:40 | 2 | 30 | 54 | Small circles in the middle; end of the 40% phase |
+| 1:10 | 3 | 41 | 95 | Small circles, keep off the paper |
+| 1:40 | 4 | 40 | 135 | Last pour, tap the dripper once to level the bed |
+
+- Total time: 2:20–2:50
+- Serving: chilled glass, 2–3 large cubes, drink within 10 minutes
+- Expected taste: berry and grape jam, ripe plum, very sweet
+- Fix it: sour or fast (under 2:15) → E55 Pro 5 numbers finer (Q Air 2 clicks) · bitter or boozy → 89 °C · weak → 16 g coffee · flat → 27/27 first pours at 93 °C
