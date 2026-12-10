@@ -1,0 +1,220 @@
+{
+ "theme": null,
+ "format": "wav",
+ "formats": [
+  "wav"
+ ],
+ "sounds": [
+  {
+   "name": "enter_1",
+   "file": "enter_1.wav",
+   "files": [
+    "enter_1.wav"
+   ],
+   "sound": "pop/soft",
+   "dur_s": 0.274,
+   "lufs_max": -18.5,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "enter_2",
+   "file": "enter_2.wav",
+   "files": [
+    "enter_2.wav"
+   ],
+   "sound": "pop/soft",
+   "dur_s": 0.265,
+   "lufs_max": -18.6,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "enter_3",
+   "file": "enter_3.wav",
+   "files": [
+    "enter_3.wav"
+   ],
+   "sound": "pop/soft",
+   "dur_s": 0.273,
+   "lufs_max": -18.9,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "enter_4",
+   "file": "enter_4.wav",
+   "files": [
+    "enter_4.wav"
+   ],
+   "sound": "pop/soft",
+   "dur_s": 0.277,
+   "lufs_max": -18.8,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "sparkle_1",
+   "file": "sparkle_1.wav",
+   "files": [
+    "sparkle_1.wav"
+   ],
+   "sound": "sparkle/burst",
+   "dur_s": 0.787,
+   "lufs_max": -14.0,
+   "loop": false,
+   "ok": true,
+   "pitch": "C7"
+  },
+  {
+   "name": "sparkle_2",
+   "file": "sparkle_2.wav",
+   "files": [
+    "sparkle_2.wav"
+   ],
+   "sound": "sparkle/burst",
+   "dur_s": 0.686,
+   "lufs_max": -14.0,
+   "loop": false,
+   "ok": true,
+   "pitch": "C7"
+  },
+  {
+   "name": "sparkle_3",
+   "file": "sparkle_3.wav",
+   "files": [
+    "sparkle_3.wav"
+   ],
+   "sound": "sparkle/burst",
+   "dur_s": 0.809,
+   "lufs_max": -14.0,
+   "loop": false,
+   "ok": true,
+   "pitch": "C7"
+  },
+  {
+   "name": "chip_1",
+   "file": "chip_1.wav",
+   "files": [
+    "chip_1.wav"
+   ],
+   "sound": "pop/bubble",
+   "dur_s": 0.319,
+   "lufs_max": -18.8,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "chip_2",
+   "file": "chip_2.wav",
+   "files": [
+    "chip_2.wav"
+   ],
+   "sound": "pop/bubble",
+   "dur_s": 0.308,
+   "lufs_max": -18.6,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "chip_3",
+   "file": "chip_3.wav",
+   "files": [
+    "chip_3.wav"
+   ],
+   "sound": "pop/bubble",
+   "dur_s": 0.318,
+   "lufs_max": -18.6,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "chip_4",
+   "file": "chip_4.wav",
+   "files": [
+    "chip_4.wav"
+   ],
+   "sound": "pop/bubble",
+   "dur_s": 0.306,
+   "lufs_max": -18.5,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "chip_5",
+   "file": "chip_5.wav",
+   "files": [
+    "chip_5.wav"
+   ],
+   "sound": "pop/bubble",
+   "dur_s": 0.309,
+   "lufs_max": -18.3,
+   "loop": false,
+   "ok": true
+  },
+  {
+   "name": "swish_1",
+   "file": "swish_1.wav",
+   "files": [
+    "swish_1.wav"
+   ],
+   "sound": "whoosh/fast",
+   "dur_s": 0.305,
+   "lufs_max": -20.3,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 3,
+    "recording": "recording 1 of 3"
+   }
+  },
+  {
+   "name": "swish_2",
+   "file": "swish_2.wav",
+   "files": [
+    "swish_2.wav"
+   ],
+   "sound": "whoosh/fast",
+   "dur_s": 0.239,
+   "lufs_max": -19.7,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 2,
+    "of": 3,
+    "recording": "recording 2 of 3"
+   }
+  },
+  {
+   "name": "swish_3",
+   "file": "swish_3.wav",
+   "files": [
+    "swish_3.wav"
+   ],
+   "sound": "whoosh/fast",
+   "dur_s": 0.269,
+   "lufs_max": -19.8,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 3,
+    "of": 3,
+    "recording": "recording 3 of 3"
+   }
+  },
+  {
+   "name": "finale",
+   "file": "finale.wav",
+   "files": [
+    "finale.wav"
+   ],
+   "sound": "success/rise",
+   "dur_s": 1.846,
+   "lufs_max": -14.2,
+   "loop": false,
+   "ok": true,
+   "pitch": "G4"
+  }
+ ]
+}

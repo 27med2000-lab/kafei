@@ -115,20 +115,20 @@ def bean_frame(k, u):
     return img
 
 FIN_BAGS = ['toffee-cake', 'milky-cat', 'barry-boo', 'cattopia', 'kyoho-field', 'peachy-pop', 'bubble-gum']
-FB = [Image.open(f'{R}/deploy/img/sias-{n}.webp').convert('RGBA').resize((440, 440), Image.LANCZOS) for n in FIN_BAGS]
+FB = [Image.open(f'{R}/deploy/img/sias-{n}.webp').convert('RGBA').resize((420, 420), Image.LANCZOS) for n in FIN_BAGS]
 FIN_PARTS = [dict(x=rng.uniform(80, 1000), y=rng.uniform(560, 1300), r=rng.uniform(8, 20), t0=rng.uniform(0.2, 2.6), life=rng.uniform(0.7, 1.3), ph=rng.uniform(0, 6)) for _ in range(40)]
 yy, xx = np.mgrid[0:H, 0:W]
 FIN_BG = (np.array([245, 241, 232], np.float32) * (1 - 0.10 * np.clip(np.sqrt(((xx - W / 2) / W) ** 2 + ((yy - 900) / H) ** 2) * 1.6, 0, 1))[..., None]).astype(np.uint8)
 def final_frame(u):
     img = Image.fromarray(FIN_BG).convert('RGBA')
-    xs = [540 + 150 * (i - 3) - 220 for i in range(7)]; ys = [700 + 38 * abs(i - 3) for i in range(7)]; rots = [-14, -9, -4, 0, 4, 9, 14]
+    xs = [540 + 120 * (i - 3) - 210 for i in range(7)]; ys = [700 + 38 * abs(i - 3) for i in range(7)]; rots = [-14, -9, -4, 0, 4, 9, 14]
     order = [0, 6, 1, 5, 2, 4, 3]
     for j, i in enumerate(order):
         bu = u - 0.08 - 0.07 * j
         if bu <= 0: continue
         sc = 1 + 0.12 * math.exp(-8 * bu) * math.sin(14 * bu + 1.3) - 0.3 * math.exp(-14 * bu)
         bag = FB[i].rotate(-rots[i], resample=Image.BICUBIC, expand=True)
-        paste_scaled(img, bag, xs[i] + 220, ys[i] + 220 - 60 * (1 - ease_out(bu / 0.35)), sc, min(1, bu / 0.1))
+        paste_scaled(img, bag, xs[i] + 210, ys[i] + 220 - 60 * (1 - ease_out(bu / 0.35)), sc, min(1, bu / 0.1))
     ov = Image.new('RGBA', (W, H), (0, 0, 0, 0)); dr = ImageDraw.Draw(ov)
     for p in FIN_PARTS:
         pu = u - p['t0']
