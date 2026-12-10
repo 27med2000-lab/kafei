@@ -26,7 +26,7 @@ Questions about any bean? Ask us, we're happy to help.
 🍬 Bubble Gum: توت العليق، فراولة، حلوى جيلي
 🍑 Peachy Pop: خوخ، زهور، كرز، حمضيات
 🍇 Kyoho Field: عنب، زهور، ليمون
-🫐 Cattopia: توت أزرق، تشيزكيك، حلاوة
+🫐 Cattopia: توت أزرق، تشيز كيك، حلوى
 🍷 Barry Boo: توت، عنب، برقوق
 🍫 Milky Cat: شوكولاتة، مكسرات، كراميل
 🍮 Toffee Cake: كراميل، مكسرات، شوكولاتة
@@ -42,6 +42,6 @@ specialty coffee beans Kuwait, بن مختص الكويت, fruity coffee beans
 
 ## Notes
 - No prices, no delivery dates, no stock claims (stock isn't live yet).
-- Flavour notes come from the SIAS bags and kafeikw.com. Check the Arabic wording on the screen matches the caption.
+- Flavour notes come from the SIAS bags and kafeikw.com; the Arabic matches the on-screen text.
 - Sounds: earshot (generated, free for commercial use, no credit needed).
 - Rebuild: `node text.cjs WORK && python3 render.py WORK video.mp4 && python3 mix.py WORK/kit sfx.wav beans.json`, then normalise to -15 LUFS and mux.
