@@ -420,3 +420,21 @@ What changes and why: a sweet, heavily fermented coffee, so use the sweet 4:6 sp
 - Serving: chilled glass, 2–3 large cubes, drink within 10 minutes
 - Expected taste: berry and grape jam, ripe plum, very sweet
 - Fix it: sour or fast (under 2:15) → E55 Pro 5 numbers finer (Q Air 2 clicks) · bitter or boozy → 89 °C · weak → 16 g coffee · flat → 27/27 first pours at 93 °C
+
+#### Barry Boo on the B75 — 20 g version (10 December 2026)
+Same bean and idea, scaled up at the owner's request. 20 g is above the B75's ~15 g sweet spot, so: use the taller Kalita Wave 185 filters if you have them (a reviewer brewed up to 22–23 g with them), split the strength phase into three small pours so the water never gets near the rim, and grind a touch coarser because the bed is deeper.
+
+- Coffee: 20 g. Grind E55 Pro 83 · Q Air 1.4.2 (estimates)
+- Water: Rawdatain Brew Water, 180 g at 91 °C + 120 g ice = 300 g, 1:15
+
+| Time | Pour # | Water this pour (g) | Total on scale (g) | Technique note |
+|---|---|---|---|---|
+| 0:00 | 1 | 32 | 32 | Bloom, gentle swirl so the bed sits flat |
+| 0:40 | 2 | 40 | 72 | Small circles in the middle; end of the 40% phase |
+| 1:10 | 3 | 36 | 108 | Small circles, keep well below the rim |
+| 1:40 | 4 | 36 | 144 | Same |
+| 2:10 | 5 | 36 | 180 | Last pour, tap the dripper once to level the bed |
+
+- Total time: 2:40–3:10, never past 3:30
+- Serving: chilled glass over 2–3 large cubes (about 300 g, a big glass or 2 small ones), drink within 10 minutes
+- Fix it: sour or fast (under 2:30) → 3 numbers finer on the E55 Pro (Q Air 2 clicks) · bitter, boozy or slow (over 3:30) → 89 °C, or 3 numbers coarser if slow · weak → 21 g · flat → 36/36 first pours at 93 °C
