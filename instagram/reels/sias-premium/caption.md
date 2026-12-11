@@ -6,7 +6,7 @@
 ## Caption (copy all)
 ```
 A little escape in every cup ☕
-7 SIAS specialty beans, coming soon to Kafei.
+7 specialty beans from @siaskoffeeroaster 🇹🇭, coming soon to Kafei.
 
 Cattopia: blueberry, cheesecake, candy
 Kyoho Field: grape, floral, lime
@@ -21,7 +21,7 @@ Which one are you trying first? Pick your bean with an emoji 👇
 Questions about any bean? Ask us anytime.
 
 لحظة هروب صغيرة في كل كوب ☕
-٧ أنواع بن مختص من SIAS، قريب في كفي.
+٧ أنواع بن مختص من @siaskoffeeroaster 🇹🇭، قريب في كفي.
 
 Cattopia: توت أزرق، تشيز كيك، حلوى
 Kyoho Field: عنب، زهور، ليمون
