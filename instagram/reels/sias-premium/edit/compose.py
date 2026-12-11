@@ -34,9 +34,9 @@ def seg_frame(k, t):
         put(img, T['hook'], W / 2, 430, ha, dy=30 * (1 - eout((lt - 0.15) / 0.6)))
         lt -= 1.95
     if lt > 0:
-        put(img, T[f'name_{x["id"]}'], W / 2, 330, min(1, lt / 0.35), dy=36 * (1 - eout(lt / 0.5)))
+        put(img, T[f'name_{x["id"]}'], W / 2, 330 + x.get('ty', 0), min(1, lt / 0.35), dy=36 * (1 - eout(lt / 0.5)))
         nt = lt - 0.3
-        put(img, T[f'notes_{x["id"]}'], W / 2, 520, min(1, max(0, nt / 0.35)), dy=24 * (1 - eout(nt / 0.5)))
+        put(img, T[f'notes_{x["id"]}'], W / 2, 520 + x.get('ty', 0), min(1, max(0, nt / 0.35)), dy=24 * (1 - eout(nt / 0.5)))
     return img
 # end card: espresso radial + 7 real cutout bags + CTA
 yy, xx = np.mgrid[0:H, 0:W]
