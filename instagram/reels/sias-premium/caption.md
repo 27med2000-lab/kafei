@@ -16,7 +16,8 @@ Peachy Pop: peach, floral, cherry, citrus
 Milky Cat: chocolate, nutty, caramel
 Toffee Cake: caramel, nutty, chocolate
 
-Which one are you trying first? Comment the name 👇
+Which one are you trying first? Pick your bean with an emoji 👇
+🫐 Cattopia · 🍇 Kyoho Field · 🍓 Barry Boo · 🍬 Bubble Gum · 🍑 Peachy Pop · 🍫 Milky Cat · 🍮 Toffee Cake
 Questions about any bean? Ask us anytime.
 
 لحظة هروب صغيرة في كل كوب ☕
@@ -30,7 +31,7 @@ Peachy Pop: خوخ، زهور، كرز، حمضيات
 Milky Cat: شوكولاتة، مكسرات، كراميل
 Toffee Cake: كراميل، مكسرات، شوكولاتة
 
-أي وحدة بتجربها أول؟ اكتب الاسم بالتعليقات 👇
+أي وحدة بتجربها أول؟ اختار بنّك بإيموجي بالتعليقات 👇
 عندك سؤال؟ اسألنا، حاضرين.
 
 #kafei #كفي #specialtycoffee #قهوة_مختصة #kuwaitcoffee #قهوة_الكويت #homebrew #SIAScoffee #coffeekuwait #الكويت
