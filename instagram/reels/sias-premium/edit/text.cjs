@@ -31,7 +31,7 @@ const css = `${fonts} *{margin:0} html,body{background:transparent} .w{display:i
     await shot(`<div class="${c}"><div class="notes">${x.notes}</div><div class="ar">${x.ar}</div></div>`, `notes_${x.id}.png`);
   }
   await shot(`<div class="q">Which one are you<br>trying first?</div><div class="qa">أي وحدة بتجربها أول؟</div>`, 'end_q.png');
-  await shot(`<span class="cta">Comment the name · اكتب الاسم</span>`, 'end_cta.png');
+  await shot(`<span class="cta">Comment your emoji · علّق بإيموجي</span>`, 'end_cta.png');
   await shot(`<div class="sub">7 SIAS specialty beans · coming soon to Kafei<br>@kafei_kw</div>`, 'end_sub.png');
   await b.close();
 })();
