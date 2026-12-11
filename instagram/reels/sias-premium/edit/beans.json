@@ -1,0 +1,9 @@
+[
+ {"id":"cattopia","name":"Cattopia","light":true,"notes":"Blueberry · Cheesecake · Candy","ar":"توت أزرق · تشيز كيك · حلوى"},
+ {"id":"kyoho-field","name":"Kyoho Field","light":false,"notes":"Grape · Floral · Lime","ar":"عنب · زهور · ليمون"},
+ {"id":"barry-boo","name":"Barry Boo","light":true,"notes":"Berry · Grape · Plum","ar":"توت · عنب · برقوق"},
+ {"id":"bubble-gum","name":"Bubble Gum","light":false,"notes":"Raspberry · Strawberry · Gummy candy","ar":"توت العليق · فراولة · حلوى جيلي"},
+ {"id":"peachy-pop","name":"Peachy Pop","light":false,"notes":"Peach · Floral · Cherry · Citrus","ar":"خوخ · زهور · كرز · حمضيات"},
+ {"id":"milky-cat","name":"Milky Cat","light":false,"notes":"Chocolate · Nutty · Caramel","ar":"شوكولاتة · مكسرات · كراميل"},
+ {"id":"toffee-cake","name":"Toffee Cake","light":true,"notes":"Caramel · Nutty · Chocolate","ar":"كراميل · مكسرات · شوكولاتة"}
+]

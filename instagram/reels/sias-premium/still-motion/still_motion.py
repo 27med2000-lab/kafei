@@ -8,9 +8,13 @@ im = Image.open(src).convert('RGB'); iw, ih = im.size
 cw = ih * 9 / 16 if iw / ih > 9 / 16 else iw; ch = cw * 16 / 9
 cx, cy = (bx0 + bx1) / 2, (by0 + by1) / 2 + ch * 0.05
 base = np.asarray(im).astype(np.float32)
-lum = np.asarray(im.convert('L')).astype(np.float32)
-box = np.zeros_like(lum); box[by0:by1, bx0:bx1] = 1
-mask = Image.fromarray(((lum > 110) * box * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.MinFilter(9)).filter(ImageFilter.GaussianBlur(4))
+from PIL import ImageDraw
+crop = im.crop((bx0, by0, bx1, by1)).copy()
+for pt in ((0, 0), (crop.width - 1, 0), (0, crop.height // 3), (crop.width - 1, crop.height // 3)):
+    if crop.getpixel(pt) != (255, 0, 255): ImageDraw.floodfill(crop, pt, (255, 0, 255), thresh=40)
+bag = np.all(np.asarray(crop) == (255, 0, 255), axis=2) == False
+full = np.zeros((ih, iw), np.uint8); full[by0:by1, bx0:bx1] = bag * 255
+mask = Image.fromarray(full).filter(ImageFilter.MinFilter(5)).filter(ImageFilter.GaussianBlur(3))
 M = np.asarray(mask).astype(np.float32) / 255
 yy, xx = np.mgrid[0:ih, 0:iw].astype(np.float32)
 diag = (xx - bx0) + 0.35 * (yy - by0)          # band slants slightly
