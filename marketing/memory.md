@@ -51,6 +51,7 @@ Proposed, not approved: pause ad at KWD 6 spend with 0 ATC; pause campaign at KW
 - Brief: marketing/collectible-cards.md. 7 bean cards + gold Legendary No. 8 (Drip Box). Nothing printed or announced.
 - Draft rewards: 3 cards = free delivery, 5 = Drip Box or 20% off a bag, 7 = Collector box. Estimated cost about KWD 10.25 per full set, around 33% of 7 orders at KWD 4.5 a bag (brief assumed 15-20%). Check against real margins.
 - Blockers: needs all 7 beans in stock; bean facts for all 7 filled in 12-11 from the bag images (spelling: Toffee Cake; Barry Boo label says "Berry Boo"; Peachy Pop and Toffee Cake panel vs label differ, ask SIAS); a draw may need a Ministry of Commerce permit (unchecked).
+- Card back = that bean's Kafei Barista recipe (owner, 2026-12-11), plus a small collect strip and serial; rules move to the insert.
 - Plan role: repeat-order tool for days 15-30 plus Instagram reveal. Not a cold-ad hook. Owner decisions C1-C4 in the audit report addendum.
 
 ## Open questions for the owner (2026-12-07)

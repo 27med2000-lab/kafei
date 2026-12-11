@@ -6,3 +6,4 @@
 | 2026-12-11 | Took over SIAS collectible cards project; reward cost check; folded into 30-day plan | Handed over from main Kafei session | Addendum in reports/2026-12-07-launch-audit.md; reward plan awaits owner approval (C1-C4). Nothing printed or announced. |
 | 2026-12-11 | Filled bean facts for cards 1-7 from owner's SIAS bag images | Cards 5-7 were missing | collectible-cards.md updated; 4 label differences flagged; pips/rarity for 5-7 are estimates |
 | 2026-12-11 | Wrote ready-to-paste Gemini prompts for all 8 cards (marketing/card-prompts.md) | Owner asked to write them | Art not made yet; owner runs Gemini |
+| 2026-12-11 | Card back changed to the bean's recipe | Owner decision | Back layout proposal in collectible-cards.md; rules moved to the insert |

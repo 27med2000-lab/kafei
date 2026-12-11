@@ -6,6 +6,7 @@ Status (2026-12-11): bean facts for all 7 cards filled in from the bag images; i
 - 7 bean cards + 1 Legendary gold card No. 8 (Drip Box / collector card, only for completing the set).
 - Standard trading-card size 63 × 88 mm, trading-card-game style: SIAS mascot in the art window, flavour bars (sweet, acidity, body, 5 pips each), rarity symbol, card number, "Kafei × SIAS".
 - Art made by the owner in Gemini Nano Banana with the bag photo attached (one chat for all cards so the style matches). Prompt below.
+- Card back (owner decision 2026-12-11): each card's back carries that bean's Kafei Barista recipe. Layout proposal for 63 × 88 mm: recipe title + method icon; one short line each for dose · water · temp · grind (Timemore/1Zpresso clicks); 3–4 numbered steps of no more than 8 words each; a strip at the bottom with "Collect all 7 · اجمع السبع", 7 small circles and the serial (e.g. KF-03-0142). Too little room for both languages in full, so: English on the card plus a QR code to a bilingual recipe page (kafei-web, needs owner OK), or one language per card side. Full rules go on the thank-you card or insert, not the card.
 - After the art: fix any garbled text, build the print file (63 × 88 mm + bleed) and a matching card back: Kafei logo, "Collect all 7 beans, unlock the Legendary 8th · اجمع السبع واكسب الثامنة الأسطورية", 7 empty circles, short rules EN/AR, unique serial per card (e.g. KF-03-0142).
 - Printers: Quality Printing Press (Shuwaikh) or Printsouq Kuwait, thick card, gloss or holo.
 
