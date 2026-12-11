@@ -479,3 +479,20 @@ What changes from iced: all 300 g is hot water (no ice), so the grind is coarser
 - Serving: preheated cup; best at about 60 °C, so wait 3–5 minutes. The grape and lime get clearer as it cools
 - Expected taste: red grape juice and flowers, lime brightness, creamy white-chocolate finish
 - Fix it: sour or thin (done before 3:15) → E55 Pro 3 numbers finer (Q Air 2 clicks) · bitter or dry (past 4:00) → 3 numbers coarser, or 91 °C · weak → 21 g · flat → 70/50 first pours for brightness
+
+#### Kyoho Field hot V60 — 15 g version (11 December 2026)
+Scaled down at the owner's request. A smaller bed drains faster, so the grind goes a touch finer and the pours come a little sooner.
+
+- Coffee: 15 g. Grind E55 Pro 91 · Q Air 1.7.1 (estimates)
+- Water: Rawdatain Brew Water, 225 g at 93 °C, ratio 1:15. Hario V60 02
+
+| Time | Pour # | Water this pour (g) | Total on scale (g) | Technique note |
+|---|---|---|---|---|
+| 0:00 | 1 | 45 | 45 | Bloom, swirl |
+| 0:40 | 2 | 45 | 90 | Slow centre spiral; end of the 40% phase |
+| 1:15 | 3 | 45 | 135 | Steady spiral |
+| 1:50 | 4 | 45 | 180 | Same |
+| 2:25 | 5 | 45 | 225 | Same, then one gentle swirl |
+
+- Total time: 3:00–3:20
+- Fix it: sour or thin (done before 2:50) → 3 numbers finer (Q Air 2 clicks) · bitter or dry (past 3:40) → 3 numbers coarser, or 91 °C · weak → 16 g · flat → 52/38 first pours
