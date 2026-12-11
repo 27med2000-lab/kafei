@@ -1,0 +1,44 @@
+# SIAS premium reel: caption
+
+**File:** sias-premium-reel.mp4 (22.4 s, 1080×1920, sound effects only)
+**Cover:** the Cattopia frame at about 2.5 s, or the end card with all 7 bags.
+
+## Caption (copy all)
+```
+A little escape in every cup ☕
+7 SIAS specialty beans, coming soon to Kafei.
+
+Cattopia: blueberry, cheesecake, candy
+Kyoho Field: grape, floral, lime
+Barry Boo: berry, grape, plum
+Bubble Gum: raspberry, strawberry, gummy candy
+Peachy Pop: peach, floral, cherry, citrus
+Milky Cat: chocolate, nutty, caramel
+Toffee Cake: caramel, nutty, chocolate
+
+Which one are you trying first? Comment the name 👇
+Questions about any bean? Ask us anytime.
+
+لحظة هروب صغيرة في كل كوب ☕
+٧ أنواع بن مختص من SIAS، قريب في كفي.
+
+Cattopia: توت أزرق، تشيز كيك، حلوى
+Kyoho Field: عنب، زهور، ليمون
+Barry Boo: توت، عنب، برقوق
+Bubble Gum: توت العليق، فراولة، حلوى جيلي
+Peachy Pop: خوخ، زهور، كرز، حمضيات
+Milky Cat: شوكولاتة، مكسرات، كراميل
+Toffee Cake: كراميل، مكسرات، شوكولاتة
+
+أي وحدة بتجربها أول؟ اكتب الاسم بالتعليقات 👇
+عندك سؤال؟ اسألنا، حاضرين.
+
+#kafei #كفي #specialtycoffee #قهوة_مختصة #kuwaitcoffee #قهوة_الكويت #homebrew #SIAScoffee #coffeekuwait #الكويت
+```
+
+## Notes
+- Visuals: the owner's ChatGPT stills of the real SIAS bags, animated in code (slow push-in plus a light sweep masked to the bag). No AI video, so the labels are exactly the stills.
+- The end-card bags are the cutouts from kafeikw.com (deploy/img).
+- No prices, dates or stock claims.
+- Sounds: earshot kit (generated, free for commercial use).
+- Rebuild: still-motion/still_motion.py per bean → edit/text.cjs → edit/compose.py → edit/mix.py, then loudnorm to -16 LUFS and mux.
