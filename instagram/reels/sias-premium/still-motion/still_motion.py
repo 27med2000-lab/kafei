@@ -8,13 +8,21 @@ im = Image.open(src).convert('RGB'); iw, ih = im.size
 cw = ih * 9 / 16 if iw / ih > 9 / 16 else iw; ch = cw * 16 / 9
 cx, cy = (bx0 + bx1) / 2, (by0 + by1) / 2 + ch * 0.05
 base = np.asarray(im).astype(np.float32)
-from PIL import ImageDraw
-crop = im.crop((bx0, by0, bx1, by1)).copy()
-for pt in ((0, 0), (crop.width - 1, 0), (0, crop.height // 3), (crop.width - 1, crop.height // 3)):
-    if crop.getpixel(pt) != (255, 0, 255): ImageDraw.floodfill(crop, pt, (255, 0, 255), thresh=40)
-bag = np.all(np.asarray(crop) == (255, 0, 255), axis=2) == False
-full = np.zeros((ih, iw), np.uint8); full[by0:by1, bx0:bx1] = bag * 255
-mask = Image.fromarray(full).filter(ImageFilter.MinFilter(5)).filter(ImageFilter.GaussianBlur(3))
+# Bag-only mask: near-white paper + black outline, with enclosed areas (the label art) filled in.
+# Fruit and props touching the bag are not enclosed by paper, so they stay out of the glare.
+from scipy import ndimage as ndi
+arr = np.asarray(im).astype(np.float32); lum = arr.mean(2); sat = arr.max(2) - arr.min(2)
+box = np.zeros(lum.shape, bool); box[by0:by1, bx0:bx1] = True
+paper = ((lum > 205) & (sat < 28)) | ((lum < 60) & (sat < 25))
+paper &= box
+paper = ndi.binary_closing(paper, iterations=3)
+lab, n = ndi.label(paper); sizes = ndi.sum(paper, lab, range(1, n + 1))
+paper = lab == (1 + int(np.argmax(sizes)))          # the bag is the biggest paper blob
+bag = ndi.binary_fill_holes(paper)
+for y in np.nonzero(paper.any(1))[0]:              # fill each row between the bag's paper edges (label art)
+    xs = np.nonzero(paper[y])[0]; bag[y, xs[0]:xs[-1] + 1] = True
+bag = ndi.binary_erosion(bag, iterations=2)
+mask = Image.fromarray((bag * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2))
 M = np.asarray(mask).astype(np.float32) / 255
 yy, xx = np.mgrid[0:ih, 0:iw].astype(np.float32)
 diag = (xx - bx0) + 0.35 * (yy - by0)          # band slants slightly
