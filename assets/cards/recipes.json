@@ -1,0 +1,10 @@
+{
+  "_note": "Card-back recipes. One entry per card. Keep each recipe short: 4-5 steps, under ~8 words each. Owner approves before print. status: tested = owner brewed it; draft = not yet.",
+  "cards": [
+    {"no": 6, "name": "Barry Boo", "status": "tested 2026-12-10",
+     "method": "Iced pour-over", "method_ar": "تقطير مثلج",
+     "specs": [["Coffee","15 g"],["Water","135 g · 91 °C"],["Ice","90 g in the server"],["Grind","fine sea salt"]],
+     "steps": [["0:00","Bloom with 24 g, gentle swirl"],["0:40","Pour to 54 g, small circles"],["1:10","Pour to 95 g, off the paper"],["1:40","Pour to 135 g, tap once"],["2:45","Done. Pour over fresh ice"]],
+     "tip": "Sour? Grind finer. Boozy? Use 89 °C."}
+  ]
+}
