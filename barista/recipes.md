@@ -459,3 +459,23 @@ What changes and why: about 67 days from the 4 October date, so it has lost much
 - Serving: chilled glass, 2–3 large cubes, drink within 10 minutes
 - Expected taste: iced apricot juice with red berries, round and full
 - Fix it: sour or thin → E55 Pro 3 numbers finer (Q Air 2 clicks) · bitter or dry → 92 °C · weak → 21 g · flat or dull → 40/32 first pours (brighter), then 96 °C
+
+### 11 December 2026 — Kyoho Field, hot V60 (4:6-based), 1 cup
+Why this bean: the most complete facts of the SIAS line and the best filter bean (grape, floral, lime, white chocolate; washed & yeast fermentation; medium-light; Colombia; Castillo, Caturra, Bourbon; 1,700–2,200 m; roasted 2 Nov 2026).
+What changes from iced: all 300 g is hot water (no ice), so the grind is coarser than the iced recipes (owner's tested iced setting: E55 Pro 85). 93 °C, not hotter, because the owner's magnesium-rich water extracts hard. Even 60/60 first pours keep grape sweetness and lime brightness balanced.
+
+- Coffee: 20 g. Grind between fine sea salt and coarse sand. E55 Pro 93 · Q Air 1.8.0 (estimates)
+- Water: Rawdatain Brew Water, 300 g at 93 °C, ratio 1:15. Hario V60 02, rinsed paper, preheated server and cup
+
+| Time | Pour # | Water this pour (g) | Total on scale (g) | Technique note |
+|---|---|---|---|---|
+| 0:00 | 1 | 60 | 60 | Bloom, swirl so all grounds are wet |
+| 0:45 | 2 | 60 | 120 | Slow centre spiral; end of the 40% (taste) phase |
+| 1:30 | 3 | 60 | 180 | Strength phase, steady spiral |
+| 2:10 | 4 | 60 | 240 | Same |
+| 2:50 | 5 | 60 | 300 | Same, then one gentle swirl |
+
+- Total time: 3:30–3:50
+- Serving: preheated cup; best at about 60 °C, so wait 3–5 minutes. The grape and lime get clearer as it cools
+- Expected taste: red grape juice and flowers, lime brightness, creamy white-chocolate finish
+- Fix it: sour or thin (done before 3:15) → E55 Pro 3 numbers finer (Q Air 2 clicks) · bitter or dry (past 4:00) → 3 numbers coarser, or 91 °C · weak → 21 g · flat → 70/50 first pours for brightness
