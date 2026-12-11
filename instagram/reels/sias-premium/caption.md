@@ -43,3 +43,7 @@ Toffee Cake: كراميل، مكسرات، شوكولاتة
 - No prices, dates or stock claims.
 - Sounds: earshot kit (generated, free for commercial use).
 - Rebuild: still-motion/still_motion.py per bean → edit/text.cjs → edit/compose.py → edit/mix.py, then loudnorm to -16 LUFS and mux.
+
+## Published
+- Reel: https://www.instagram.com/reel/DgyjKHKP5Gh/ (media id 18105096698682278), 11 Dec 2026 9:01 pm Kuwait, tags @siaskoffeeroaster
+- Story: https://www.instagram.com/stories/kafei_kw/4049453839152300014 (media id 18049532993653926), 9:01 pm Kuwait
