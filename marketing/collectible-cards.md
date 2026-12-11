@@ -1,6 +1,6 @@
 # SIAS collectible cards ("Collect all 7")
 
-Status (2026-12-11): idea and art prompt ready; reward plan drafted; nothing printed or launched yet. Owner moved this to the marketing agency to own.
+Status (2026-12-11): bean facts for all 7 cards filled in from the bag images; idea and art prompt ready; reward plan drafted; nothing printed or launched yet. Owner moved this to the marketing agency to own.
 
 ## The cards
 - 7 bean cards + 1 Legendary gold card No. 8 (Drip Box / collector card, only for completing the set).
@@ -9,17 +9,20 @@ Status (2026-12-11): idea and art prompt ready; reward plan drafted; nothing pri
 - After the art: fix any garbled text, build the print file (63 × 88 mm + bleed) and a matching card back: Kafei logo, "Collect all 7 beans, unlock the Legendary 8th · اجمع السبع واكسب الثامنة الأسطورية", 7 empty circles, short rules EN/AR, unique serial per card (e.g. KF-03-0142).
 - Printers: Quality Printing Press (Shuwaikh) or Printsouq Kuwait, thick card, gloss or holo.
 
-| No. | Bean | Rarity | Type | Notes | Origin · Altitude | Sweet/Acid/Body (estimate) | Art scene |
-|---|---|---|---|---|---|---|---|
-| 1 | Milky Cat | Common | Milk Lover | Chocolate · Nutty · Caramel | Brazil, Colombia · 1,100–1,800 m | 4/1/5 | cat curled in a cosy café, milk foam clouds, caramel drizzle |
-| 2 | Kyoho Field | Rare | Fruity · Floral | Grape · Floral · Lime · White chocolate | Colombia · 1,700–2,200 m | 4/4/2 | mascot among purple Kyoho grape vines on misty hills |
-| 3 | Bubble Gum | Common | Candy Fruit | Strawberry · Raspberry · Candy · Chocolate | Colombia, Thailand, Guatemala · 1,250–1,900 m | 5/3/3 | mascot blowing a giant pink bubble, floating berries |
-| 4 | Cattopia | Legendary | Signature | Blueberry · Candy · Chocolate · Creamy | Three regions · 1,250–1,900 m | 5/3/4 | dreamy cat kingdom, blueberry hills, mascot crowned |
-| 5 | Toffee Cake | ? | ? | [from bag] | [from bag] | ? | mascot with a toffee layer cake, dripping caramel |
-| 6 | Barry Boo | ? | ? | [from bag] | [from bag] | ? | mascot in a berry patch at dusk |
-| 7 | Peachy Pop | ? | ? | [from bag] | [from bag] | ? | mascot with ripe peaches and popping fizz |
-| 8 | Drip Box (gold, collector reward) | Legendary | Bonus | — | — | "BONUS CARD" | all mascots around a gift box |
-Flavour pips are estimates from site notes; Kafei Barista should confirm them and fill rows 5–7 from bag photos (barista/beans.md).
+| No. | Bean | Rarity | Type | Notes (bag panel) | Varietal · Altitude | Process · Roast | Sweet/Acid/Body (estimate) | Art scene |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Milky Cat | Common | Milk Lover | Chocolate · Nutty · Caramel | Bourbon, Mundo Nova, Catuai · 1,100–1,800 m | Blend · Medium to dark | 4/1/5 | cat curled in a cosy café, milk foam clouds, caramel drizzle |
+| 2 | Kyoho Field | Rare | Fruity · Floral | Grape · Floral · Lime · Fruity · White chocolate | Castillo, Caturra · 1,700–2,200 m | Anaerobic, washed (bag label; panel says "Blend") · Medium light | 4/4/2 | mascot among purple Kyoho grape vines on misty hills |
+| 3 | Bubble Gum | Common | Candy Fruit | Raspberry · Strawberry · Gummy · Chocolate | Castillo, Caturra, Catimor · 1,400–2,200 m | Blend · Medium light | 5/3/3 | mascot blowing a giant pink bubble, floating berries |
+| 4 | Cattopia Blend | Legendary | Signature | Blueberry · Cheesecake · Candy · Chocolate | Castillo, Bourbon, Catimor, Caturra · 1,200–1,900 m | Washed, carbonic maceration · Medium light | 5/3/4 | dreamy cat kingdom, blueberry hills, mascot crowned |
+| 5 | Toffee Cake | Common (proposed) | Dessert (proposed) | Vanilla · Caramel · Nutty · Chocolate | Mundo Nova, Bourbon · 900–1,500 m | Natural (panel; bag label says "Blend") · Medium to dark | 4/1/5 | baker cat with a toffee layer cake, dripping caramel |
+| 6 | Barry Boo | Rare (proposed) | Berry Ferment (proposed) | Berry · Grape · Plum · Kyoho | Typica, Catimor · 1,250–1,800 m | Chaptalization · Medium light | 4/3/3 | two cats in a berry patch at dusk, heart frame |
+| 7 | Peachy Pop | Rare (proposed) | Fruity · Floral (proposed) | Jasmine · Citrus · Fruity · Berry (panel); bag label says Peach · Floral · Cherry · Citrus | Caturra, Catimor, Castillo · 1,250–2,200 m | Blend · Medium light | 4/4/2 | two cats with ripe peaches, blossoms and popping fizz |
+| 8 | Drip Box (gold, collector reward) | Legendary | Bonus | — | — | — | "BONUS CARD" | all mascots around a gift box |
+
+Facts for cards 1–7 come from the SIAS bag/panel images the owner sent on 2026-12-11. Origin countries aren't printed on them, so leave origin off the cards (use varietal or altitude instead) unless SIAS confirms it. The flavour pips, and the rarity and type for cards 5–7, are marketing's estimates; Kafei Barista should confirm the pips after tasting.
+Fix before printing: the Barry Boo label says "BERRY BOO" but the art says "BARRY BOO" (use Barry Boo, as on the bag art and the website); Peachy Pop and Toffee Cake have notes or process that differ between the panel and the bag label (ask SIAS which is right); fix the spelling "Cartimor"/"Carturra" to Catimor/Caturra.
+Supplier's Thai retail prices per 200 g (not Kafei's cost): Milky Cat 200, Toffee Cake 280, Bubble Gum 320, Cattopia 320, Peachy Pop 320, Kyoho Field 330, Barry Boo 340 baht (about KWD 1.9–3.2, estimate).
 
 ## Reward plan (draft, needs owner approval)
 | Cards collected | Reward | Rough cost |
