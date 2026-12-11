@@ -496,3 +496,22 @@ Scaled down at the owner's request. A smaller bed drains faster, so the grind go
 
 - Total time: 3:00–3:20
 - Fix it: sour or thin (done before 2:50) → 3 numbers finer (Q Air 2 clicks) · bitter or dry (past 3:40) → 3 numbers coarser, or 91 °C · weak → 16 g · flat → 52/38 first pours
+
+#### Kyoho Field hot — Timemore B75, 15 g (11 December 2026)
+15 g is the B75's sweet spot. The flat bed drains fast, so the grind is finer than the V60 15 g version (E55 Pro 91), and the pours come closer together. Small 45 g pours keep the water low in the wave filter and the bed flat and even.
+
+- Coffee: 15 g. Grind a little finer than fine sea salt. E55 Pro 86 · Q Air 1.5.0 (estimates)
+- Water: Rawdatain Brew Water, 225 g at 93 °C, ratio 1:15. Filter: Timemore B75 wave or Kalita Wave 155, rinsed; server and cup preheated
+
+| Time | Pour # | Water this pour (g) | Total on scale (g) | Technique note |
+|---|---|---|---|---|
+| 0:00 | 1 | 45 | 45 | Bloom, gentle swirl so the bed sits flat |
+| 0:40 | 2 | 45 | 90 | Small circles in the middle; end of the 40% phase |
+| 1:05 | 3 | 45 | 135 | Small circles, keep off the paper |
+| 1:30 | 4 | 45 | 180 | Same |
+| 1:55 | 5 | 45 | 225 | Same, then tap the dripper once to level the bed |
+
+- Total time: 2:30–2:50
+- Serving: warm cup, drink after 3–5 minutes (about 60 °C)
+- Expected taste: sweeter and rounder than the V60 version; grape juice, flowers, softer lime, creamy finish
+- Fix it: sour or thin (done before 2:20) → 3 numbers finer (Q Air 2 clicks) · bitter or dry (past 3:10) → 3 numbers coarser, or 91 °C · weak → 16 g · flat → 52/38 first pours
