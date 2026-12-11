@@ -47,6 +47,12 @@ The marketing agent reads this first in every session and keeps it current. No p
 (none yet: every launch, edit, pause or budget change needs the owner's approval)
 Proposed, not approved: pause ad at KWD 6 spend with 0 ATC; pause campaign at KWD 30 spend with 0 orders; never exceed KWD 3/day or KWD 90/month.
 
+## SIAS collectible cards (owned by marketing since 2026-12-11)
+- Brief: marketing/collectible-cards.md. 7 bean cards + gold Legendary No. 8 (Drip Box). Nothing printed or announced.
+- Draft rewards: 3 cards = free delivery, 5 = Drip Box or 20% off a bag, 7 = Collector box. Estimated cost about KWD 10.25 per full set, around 33% of 7 orders at KWD 4.5 a bag (brief assumed 15-20%). Check against real margins.
+- Blockers: needs all 7 beans in stock; rows 5-7 (Toffee/"Toffy" Cake, Barry Boo, Peachy Pop) need bag facts (barista/beans.md empty on 12-11); a draw may need a Ministry of Commerce permit (unchecked).
+- Plan role: repeat-order tool for days 15-30 plus Instagram reveal. Not a cold-ad hook. Owner decisions C1-C4 in the audit report addendum.
+
 ## Open questions for the owner (2026-12-07)
 - COD on? MyFatoorah live/test/pending? Bean list, prices and cost per bag? Approve tracking fixes T1-T5, advanced matching, budget, stop rules, paused draft of campaign A?
 

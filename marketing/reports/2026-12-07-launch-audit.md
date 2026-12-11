@@ -194,3 +194,33 @@ Spending stays at KWD 3 a day. We don't raise it after one good day.
 6. **Budget:** approve **KWD 3 a day, KWD 90 maximum for 30 days**, starting only after items 1–4 are done?
 7. **Stop rules:** approve the three rules above, so I can pause losing ads inside those limits without asking each time?
 8. **Drafts:** may I prepare campaign A as a paused draft once the payment card and pixel are connected? (Drafts cost nothing and don't run.)
+
+---
+
+## Addendum 2026-12-11: SIAS collectible cards ("Collect all 7, unlock the Legendary 8th")
+
+This project was handed to marketing from the main Kafei session. The brief is in `marketing/collectible-cards.md`. Nothing has been printed or announced.
+
+**Reward cost check** [Estimate: real bag price and cost are still unknown]
+- If a bag sells for KWD 4.500 (the test price), 7 orders bring in about KWD 31.500, not the KWD 35–45 the brief assumes.
+- Rewards for a customer who completes the set: free delivery about 1.500 + Drip Box about 1.750 + Collector box about 7.000 = **about KWD 10.250, roughly 33% of their spending.** The brief aimed for 15–20%.
+- That's fine if bean margins are above about 50%. If not, make the 7-card reward smaller: drop the free bag and keep the gold card, a mug and the Instagram feature (about KWD 3–4).
+- The 3-card free delivery costs nothing extra on orders over KWD 20, where delivery is already free.
+- Printing: I don't have a quote yet. Ask Quality Printing Press and Printsouq for 500 cards with serial numbers.
+
+**Problems to settle before launch**
+1. **The set can't be completed while fewer than 7 beans are in stock.** The launch plan starts with 2–4 flavours. Either launch the cards when all 7 are listed, or start with "collect 3" and add the bigger rewards as new beans arrive.
+2. **Any monthly draw for the espresso maker probably needs a permit** from Kuwait's Ministry of Commerce [Assumption, not checked]. Leave the draw out until that's confirmed.
+3. **Cards 5–7 are missing bean facts.** `barista/beans.md` is still empty. The recipes spell the name "Toffy Cake" while the brief says "Toffee Cake", so check the bag for the correct spelling before printing.
+
+**How it fits the 30-day plan**
+- It's a repeat-order tool for days 15–30. It isn't a cold-ad hook, because new customers don't know the beans yet.
+- After the first order, the card in the box and a reminder ad to customers say "you have 1 of 7, try the next flavour".
+- It doesn't add to the KWD 90 budget. The reminder ad comes out of the retargeting money.
+- Instagram reveal (hand to kafei-instagram): one card a day for 7 days, then the gold No. 8 card, posted once the beans are on sale.
+
+**Decisions for the owner**
+- C1: Approve the reward levels, or the smaller version if margins are thin?
+- C2: Launch the cards with all 7 beans, or start with "collect 3"?
+- C3: Leave out the espresso-maker draw for now?
+- C4: Can the kafei-web agent build the "Collect all 7" panel on the account page? This is a code change.
