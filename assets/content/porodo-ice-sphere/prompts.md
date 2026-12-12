@@ -113,3 +113,10 @@ EXPORT
 
 ## FINAL SET for the edit
 shot1-v3-kafei, shot2-v3-kafei, shot3-v3-kafei, shot4-kling3pro (all in `drafts/`).
+
+## Final edit (2026-12-12): HyperFrames, free
+- Project `edit/` (index.html + compositions/titles.html + compositions/endcard.html). Clips are copied into `edit/assets/media/` from `drafts/` (shot1-v3, shot2-v3, shot3-v3, shot4); that folder is not committed, so copy them back before re-rendering.
+- 17 s, 1080x1920, 30 fps. Cuts: 0-3 shot1, 3-6.4 shot2, 6.4-9.8 shot3, 9.8-13.6 shot4, 13.6-17 end card (Kafei mark + wordmark, "Available now at kafeikw.com" / "متوفر الآن في كفي", @kafei_kw).
+- Text: "Perfect ice spheres. At home." / "كرات ثلج مثالية… في البيت"; "PORODO Ice Sphere Maker" / "صانعة كرات الثلج"; "Made for your iced coffee." / "لقهوتك المثلجة".
+- SFX (Pixabay licence): sparkle, whoosh-cinematic, impact-bass, whoosh-short. No music: add a trending sound in Instagram when posting.
+- Output: `final/porodo-reel-9x16.mp4`. Check passed (reels safe zone).

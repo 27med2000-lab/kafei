@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ink: #1d1209;
+        --crema: #b9824b;
+        --cream: #f1e7d9;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--ink);
+      }
+      .shot {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        object-fit: cover;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="17"
+      data-width="1080"
+      data-height="1920"
+    >
+      <!-- Footage: hard cuts, one lane -->
+      <video id="shot1" class="clip shot" src="assets/media/shot1.mp4" muted playsinline
+        data-start="0" data-duration="3" data-media-start="1.2" data-track-index="0" style="z-index: 1"></video>
+      <video id="shot2" class="clip shot" src="assets/media/shot2.mp4" muted playsinline
+        data-start="3" data-duration="3.4" data-media-start="1.0" data-track-index="0" style="z-index: 2"></video>
+      <video id="shot3" class="clip shot" src="assets/media/shot3.mp4" muted playsinline
+        data-start="6.4" data-duration="3.4" data-media-start="0.4" data-track-index="0" style="z-index: 3"></video>
+      <video id="shot4" class="clip shot" src="assets/media/shot4.mp4" muted playsinline
+        data-start="9.8" data-duration="3.8" data-media-start="0.2" data-track-index="0" style="z-index: 4"></video>
+
+      <!-- Text over the footage -->
+      <div id="titles" data-composition-id="titles" data-composition-src="compositions/titles.html"
+        data-start="0" data-duration="13.6" data-track-index="1" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index: 10"></div>
+
+      <!-- End card -->
+      <div id="endcard" data-composition-id="endcard" data-composition-src="compositions/endcard.html"
+        data-start="13.6" data-duration="3.4" data-track-index="2" data-track-kind="graphics"
+        data-width="1080" data-height="1920" style="z-index: 11"></div>
+
+      <!-- Sound effects (Pixabay licence, commercial use OK) -->
+      <audio id="sfx-frost" class="clip" src="assets/sfx/sparkle.mp3" data-start="3.3" data-duration="1.8" data-volume="0.7" data-track-index="3"></audio>
+      <audio id="sfx-door" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="6.6" data-duration="3.2" data-volume="0.6" data-track-index="4"></audio>
+      <audio id="sfx-splash" class="clip" src="assets/sfx/impact-bass-1.mp3" data-start="10.8" data-duration="2.1" data-volume="0.8" data-track-index="3"></audio>
+      <audio id="sfx-end" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="13.5" data-duration="0.57" data-volume="0.6" data-track-index="4"></audio>
+    </div>
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>
