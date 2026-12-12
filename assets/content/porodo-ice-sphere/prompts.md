@@ -93,3 +93,9 @@ EXPORT
 ## Kafei-style background, try 1 (2026-12-12): rejected, $0.12
 - `refs/start-kafei-style-9x16.png`: Nano Banana Pro edit from studio photo + basket start frame. Background is on-brand (ink #1D1209 wall, caramel arc glow, walnut, beans, cream cup, pour-over) but the machine changed: fake icon labels, an invented front handle bar, a different drip tray. Do NOT use for video.
 - Next: edit only the background of `refs/start-kitchen-basket-9x16.png` (single input image), $0.12, awaiting owner approval.
+
+## Kafei-style background, try 2 + shots (2026-12-12): $0.12 + $1.35
+- `refs/start-kafei-style-v2-9x16.png`: Nano Banana Pro edit of ONLY the background of `refs/start-kitchen-basket-9x16.png` (single input). Machine verified identical. Ink wall, caramel arc glow, walnut, cream cup, beans. This is the current look.
+- Kling 2.5 Turbo Pro, 5 s each: `drafts/shot1-v3-kafei-9x16.mp4` (slow arc/push-in), `drafts/shot2-v2-kafei-9x16.mp4` (macro push-in, frost; best), `drafts/shot3-v2-kafei-9x16.mp4` (door opens, vapour; the basket tips forward with the door at the end and there are small fake marks on the door edge, so use about the first 3.5 s).
+- Shot 4 (`drafts/shot4-kling3pro-9x16.mp4`) already matches: dark background, walnut, warm light.
+- Final set for the CapCut edit: shot1-v3, shot2-v2, shot3-v2, shot4.
