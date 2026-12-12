@@ -6,7 +6,7 @@
 //   POST {action:"cat_options", hidden:["cups", ...]}             -> categories hidden from the shop
 //   POST {action:"delivery_price", fee:"1.500", free_over:"10.000"|""}   -> what customers pay for delivery
 //   POST {action:"code_save", code:{code, kind, value, once, min, ends, active}} / {action:"code_delete", code} -> discount codes
-import { sbAuth, json, readBody, supa, supaOn, userFromToken, bearer, isAdmin, CATALOGUE, GOVS, CATS, productRows, forgetCatalogue, adjustStock, deliverySettings, forgetDelivery, paySettings, hiddenCats, mf, MF_BASE, METHODS } from "./_lib.js";
+import { sbAuth, json, readBody, supa, supaOn, userFromToken, bearer, isAdmin, CATALOGUE, GOVS, CATS, productRows, forgetCatalogue, adjustStock, deliverySettings, forgetDelivery, paySettings, hiddenCats, noCodeIds, mf, MF_BASE, METHODS } from "./_lib.js";
 
 const SAME_DAY = new Set(["capital", "hawalli"]);
 const PLACED = new Set(["paid", "cod"]);          // an order counts once it is paid online or placed for cash
@@ -136,6 +136,7 @@ export default async function handler(req, res) {
       s.deliveryPrice = await deliverySettings();
       s.payOptions = await paySettings();
       s.catOptions = { hidden: await hiddenCats() };
+      s.noCodes = await noCodeIds();
       return json(res, 200, s);
     }
     if (req.method === "POST") {
@@ -269,6 +270,15 @@ async function saveProduct(res, p) {
   const units = Math.floor(Number(p.units)), low = Math.floor(Number(p.low_at));
   if (!(Array.isArray(c.row.colors) && c.row.colors.length) && (c.isNew || String(p.units ?? "").trim() !== "")) {
     await supa("POST", "/rest/v1/stock", { product_id: c.row.id, units: units >= 0 ? units : 0, low_at: low >= 0 ? low : 2, updated_at: new Date().toISOString() }, { Prefer: (c.isNew ? "resolution=ignore-duplicates" : "resolution=merge-duplicates") + ",return=minimal" });
+  }
+  // "discount codes don't apply to this product": kept in shop_settings (key "no_codes")
+  if (typeof p.no_codes === "boolean") {
+    const now = await noCodeIds(), list = p.no_codes ? [...new Set([...now, c.row.id])] : now.filter(x => x !== c.row.id);
+    if (list.length !== now.length || list.some(x => !now.includes(x))) {
+      const s = await supa("POST", "/rest/v1/shop_settings", { key: "no_codes", value: { products: list }, updated_at: new Date().toISOString() }, { Prefer: "resolution=merge-duplicates,return=minimal" });
+      if (!s.ok) return json(res, 502, { error: "save", message: "The product was saved, but the discount-code setting wasn't. Try again." });
+      forgetDelivery();
+    }
   }
   forgetCatalogue();
   return json(res, 200, { saved: true, id: c.row.id });

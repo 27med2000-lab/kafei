@@ -102,7 +102,7 @@ function viewProduct(p){
   return `<div class="wrap page-head slim">${crumbs([["home",t("home")],["shop-"+c.id,L(c.name)],["",L(p.name)]])}</div>
   <div class="wrap pdp"><div class="stage-col">${vessel(shown,true,'data-pourin')}${detailTiles(p,sel)}</div>
     <div class="copy"><h1>${esc(L(p.name))}</h1>${arName(p.name)}<p class="kind">${esc(L(p.kind))}</p><p class="what">${esc(L(p.what))}</p>
-    ${swatches(p,sel)}${allOut?`<p class="desc">${t(hasC?"all_sold":"one_sold")}</p>`:p.price==null?`<p class="desc">${t("price_soon")}</p>`:`<p class="price num">${money(p.price)}</p>`}${acts}<p class="desc">${esc(L(p.desc))}</p>${facts}<p><a class="textlink" href="#shop-${c.id}">${t("back")} ${esc(L(c.name))}</a></p></div></div>`;
+    ${swatches(p,sel)}${allOut?`<p class="desc">${t(hasC?"all_sold":"one_sold")}</p>`:p.price==null?`<p class="desc">${t("price_soon")}</p>`:`<p class="price num">${money(p.price)}</p>`}${acts}${p.noCode&&CONFIG.promo?`<p class="desc nocode">${t("no_code")}</p>`:""}<p class="desc">${esc(L(p.desc))}</p>${facts}<p><a class="textlink" href="#shop-${c.id}">${t("back")} ${esc(L(c.name))}</a></p></div></div>`;
 }
 function viewDelivery(){
   return `<div class="wrap page-head">${crumbs([["home",t("home")],["",t("deliv_page_h")]])}<h1 data-rise>${t("deliv_page_h")}</h1><p class="lead">${t("deliv_big")}</p></div>
@@ -114,7 +114,7 @@ function viewDelivery(){
 function viewFaq(){
   const qa=[
     ["fq_del",()=>t("fa_del",delLine())],["fq_pay",()=>t("fa_pay")],
-    ...(CONFIG.promo?[["fq_code",()=>t("fa_code",CONFIG.promo)]]:[]),
+    ...(CONFIG.promo?[["fq_code",()=>t("fa_code",CONFIG.promo,P.some(p=>p.noCode))]]:[]),
     ["fq_track",()=>t("fa_track")],["fq_return",()=>t("fa_return")],["fq_damaged",()=>t("fa_damaged")],
     ["fq_which",()=>t("fa_which")],["fq_contact",()=>t("fa_contact",CONFIG.phoneDisplay)]];
   return `<div class="wrap page-head">${crumbs([["home",t("home")],["",t("faq_h")]])}<h1 data-rise>${t("faq_h")}</h1><p class="lead">${t("faq_lead")}</p></div>

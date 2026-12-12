@@ -2,7 +2,10 @@ function field(id,label,o={}){ const req=o.req!==false;
   return `<div class="f ${o.full?"full":""}"><label for="${id}">${label}${req?' <span class="req" aria-hidden="true">*</span>':""}</label>${o.type==="textarea"?`<textarea id="${id}"></textarea>`:`<input id="${id}" type="text" ${req?'required aria-required="true"':""} ${o.auto?`autocomplete="${o.auto}"`:""} ${o.mode?`inputmode="${o.mode}"`:""}>`}<p class="err" id="${id}-err" hidden></p></div>`; }
 /* ===== discount code (checked again by the server when paying) ===== */
 let promo=null;
-const disc=s=>!promo||!s?0:promo.kind==="percent"?Math.round(s*promo.value/100):Math.min(promo.value,s);
+/* a code only counts the products it applies to (the owner can mark some "no discount codes") */
+const codeSub=()=>cart.reduce((a,l)=>{ const p=byId[l.id]; return a+(p&&!p.noCode&&p.price!=null?p.price*l.qty:0); },0);
+const skipNames=()=>[...new Set(cart.filter(l=>byId[l.id]&&byId[l.id].noCode).map(l=>L(byId[l.id].name)))];
+const disc=s=>{ if(!promo||!s) return 0; const b=Math.min(codeSub(),s); return promo.kind==="percent"?Math.round(b*promo.value/100):Math.min(promo.value,b); };
 const promoLabel=p=>p.kind==="percent"?`${p.value}%`:money(p.value);
 const coTotals=(s,f)=>`<dt>${t("subtotal")}</dt><dd class="num">${money(s)}</dd>${promo?`<dt>${esc(t("code_line",promo.code))}</dt><dd class="num">−${money(disc(s))}</dd>`:""}<dt>${t("delivery")}</dt><dd>${f?money(f):t("free")}</dd><dt class="grand">${t("total")}</dt><dd class="grand num">${money(s-disc(s)+f)}</dd>`;
 /* the payment choices the owner switched on (all of them on a page with no server) */
@@ -17,7 +20,8 @@ async function applyPromo(){
   b.disabled=true;
   try{ const r=await fetch("/api/discount",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code,phone:($("#phone")||{}).value||"",sub:sub()})});
     const d=await r.json().catch(()=>({}));
-    if(r.ok&&d.code){ promo=d; m.textContent=t("code_on",d.code,promoLabel(d)); coRefresh(); }
+    if(r.ok&&d.code&&!codeSub()) m.textContent=t("code_none");
+    else if(r.ok&&d.code){ promo=d; const sk=skipNames(); m.textContent=t("code_on",d.code,promoLabel(d))+(sk.length?" "+t("code_skip",sk.join(lang==="ar"?"، ":", ")):""); coRefresh(); }
     else m.textContent=d.message||t("code_fail");
   }catch(e){ m.textContent=t("code_fail"); }
   b.disabled=false;

@@ -35,7 +35,7 @@ testa: "Send test alert", testa_s: "Sends a sample order alert to your WhatsApp 
       f_brand: "Brand", f_brand_h: "For example SIAS or Timemore. Products with the same brand are grouped in Shop by brand.", f_name_en: "Name in English", f_name_ar: "Name in Arabic", f_cat: "Category", f_sub: "Type", f_kind_en: "Short label in English", f_kind_ar: "Short label in Arabic",
       f_what_en: "One line in English", f_what_ar: "One line in Arabic", f_desc_en: "Description in English", f_desc_ar: "Description in Arabic",
       f_price: "Price in KWD", f_price_h: "Leave empty to show Ask for price.", f_units: "Units in stock", f_units_colors: "This product has colours: set the units for each colour in the Stock panel.", f_low: "Flag low at", f_photo: "Photo", f_photo_h: "JPG, PNG or WebP. It is resized before upload.",
-      f_fit: "The photo has a plain or see-through background (show the whole product)", f_vis: "Show on the shop", f_colors: "Colours", f_colors_h: "Untick a colour when it runs out. Customers can still see it, struck through, but can't order it.", c_in: "In stock", f_sort: "Order on the shop", f_sort_h: "Lower numbers come first.",
+      f_fit: "The photo has a plain or see-through background (show the whole product)", f_vis: "Show on the shop", f_nocode: "Discount codes don't apply to this product (for example KAFEI10)", f_colors: "Colours", f_colors_h: "Untick a colour when it runs out. Customers can still see it, struck through, but can't order it.", c_in: "In stock", f_sort: "Order on the shop", f_sort_h: "Lower numbers come first.",
       savep: "Save product", cancel: "Cancel", savedp: "Product saved", uploading: "Uploading the photo", e_photo: "The photo could not be read. Choose another.",
       choose: "Choose", c_espresso_machines: "Espresso machines", c_pourover_machines: "Pour-over machines", c_beans: "Beans", c_pourover_accessories: "Pour-over accessories",
       c_espresso_accessories: "Espresso accessories", c_cups: "Cups", c_tumblers: "Tumblers", c_grinders: "Grinders", c_ice_makers: "Ice makers",
@@ -73,7 +73,7 @@ testa: "إرسال تنبيه تجريبي", testa_s: "يرسل تنبيه طل�
       f_brand: "الماركة", f_brand_h: "مثل SIAS أو Timemore. المنتجات بنفس الماركة تظهر معًا في «تسوّق حسب الماركة».", f_name_en: "الاسم بالإنجليزية", f_name_ar: "الاسم بالعربية", f_cat: "القسم", f_sub: "النوع", f_kind_en: "وصف قصير بالإنجليزية", f_kind_ar: "وصف قصير بالعربية",
       f_what_en: "سطر واحد بالإنجليزية", f_what_ar: "سطر واحد بالعربية", f_desc_en: "الوصف بالإنجليزية", f_desc_ar: "الوصف بالعربية",
       f_price: "السعر بالدينار", f_price_h: "اتركه فارغًا ليظهر «اسأل عن السعر».", f_units_colors: "لهذا المنتج ألوان: حدّد الكمية لكل لون في قسم المخزون.", f_units: "الكمية المتوفرة", f_low: "تنبيه عند", f_photo: "الصورة", f_photo_h: "JPG أو PNG أو WebP. يُصغَّر حجمها قبل الرفع.",
-      f_fit: "خلفية الصورة سادة أو شفافة (اعرض المنتج كاملًا)", f_vis: "اعرضه في المتجر", f_colors: "الألوان", f_colors_h: "أزل العلامة عن اللون حين ينفد. يبقى ظاهرًا للعملاء مشطوبًا، لكن لا يمكن طلبه.", c_in: "متوفر", f_sort: "الترتيب في المتجر", f_sort_h: "الأرقام الأصغر تظهر أولًا.",
+      f_fit: "خلفية الصورة سادة أو شفافة (اعرض المنتج كاملًا)", f_vis: "اعرضه في المتجر", f_nocode: "أكواد الخصم ما تنطبق على هذا المنتج (مثل KAFEI10)", f_colors: "الألوان", f_colors_h: "أزل العلامة عن اللون حين ينفد. يبقى ظاهرًا للعملاء مشطوبًا، لكن لا يمكن طلبه.", c_in: "متوفر", f_sort: "الترتيب في المتجر", f_sort_h: "الأرقام الأصغر تظهر أولًا.",
       savep: "احفظ المنتج", cancel: "إلغاء", savedp: "تم حفظ المنتج", uploading: "جارٍ رفع الصورة", e_photo: "تعذّرت قراءة الصورة. اختر صورة أخرى.",
       choose: "اختر", c_espresso_machines: "مكائن الإسبريسو", c_pourover_machines: "مكائن التقطير", c_beans: "البن", c_pourover_accessories: "أدوات التقطير",
       c_espresso_accessories: "أدوات الإسبريسو", c_cups: "الأكواب", c_tumblers: "الأكواب الحافظة", c_ice_makers: "مكائن الثلج", c_grinders: "المطاحن",
@@ -322,6 +322,7 @@ testa: "إرسال تنبيه تجريبي", testa_s: "يرسل تنبيه طل�
         <div class="f full"><label for="pf-photo">${t("f_photo")}</label><div class="photo-row"><span class="thumb big" id="pf-prev">${p.img ? `<img src="${esc(p.img)}" alt="" style="object-fit:${p.fit === "contain" ? "contain" : "cover"}">` : ""}</span><input id="pf-photo" type="file" accept="image/jpeg,image/png,image/webp"></div><p class="note">${t("f_photo_h")}</p></div>
         <label class="check full"><input type="checkbox" id="pf-fit" ${p.fit === "contain" ? "checked" : ""}> <span>${t("f_fit")}</span></label>
         <label class="check full"><input type="checkbox" id="pf-vis" ${p.visible !== false ? "checked" : ""}> <span>${t("f_vis")}</span></label>
+        <label class="check full"><input type="checkbox" id="pf-nocode" ${p.id && (data.noCodes || []).includes(p.id) ? "checked" : ""}> <span>${t("f_nocode")}</span></label>
         ${Array.isArray(p.colors) && p.colors.length ? `<fieldset class="f full colors"><legend>${t("f_colors")}</legend><p class="note">${t("f_colors_h")}</p>${p.colors.map((c, i) => `<label class="check"><input type="checkbox" data-color="${i}" ${c.sold_out ? "" : "checked"}> <span class="cdot" style="background:${esc(c.hex || "#ccc")}" aria-hidden="true"></span><span>${esc(lang === "ar" ? c.name_ar : c.name_en)}: ${t("c_in")}</span></label>`).join("")}</fieldset>` : ""}
       </div>
       <p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn" type="submit">${t("savep")}</button><button class="btn ghost" type="button" id="pcancel">${t("cancel")}</button></p></form>`;
@@ -340,7 +341,7 @@ testa: "إرسال تنبيه تجريبي", testa_s: "يرسل تنبيه طل�
     const base = editing === "new" ? {} : (data.catalog.find(p => p.id === editing) || {});
     const colors = Array.isArray(base.colors) ? base.colors.map((c, i) => { const box = $(`#pform [data-color="${i}"]`); return { ...c, sold_out: box ? !box.checked : !!c.sold_out }; }) : [];
     const prod = { id: base.id, facts: base.facts, colors, img: base.img, name_en: g("name_en"), name_ar: g("name_ar"), brand: g("brand"), cat: g("cat"), sub: g("sub") || null, kind_en: g("kind_en"), kind_ar: g("kind_ar"),
-      what_en: g("what_en"), what_ar: g("what_ar"), desc_en: g("desc_en"), desc_ar: g("desc_ar"), price: g("price"), cost: g("cost"), sort: g("sort"), units: g("units"), low_at: g("low_at"), fit: g("fit") ? "contain" : "cover", visible: g("vis") };
+      what_en: g("what_en"), what_ar: g("what_ar"), desc_en: g("desc_en"), desc_ar: g("desc_ar"), price: g("price"), cost: g("cost"), sort: g("sort"), units: g("units"), low_at: g("low_at"), fit: g("fit") ? "contain" : "cover", visible: g("vis"), ...(data.noCodes ? { no_codes: g("nocode") } : {}) };
     try {
       if (photoData) { toast(t("uploading")); const up = await api("POST", { action: "product_photo", product_id: prod.id || prod.name_en, data_url: photoData });
         if (up.status !== 200) throw new Error(up.d.message || t("e_save")); prod.img = up.d.url; }
