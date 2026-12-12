@@ -548,3 +548,9 @@ Model and basket size still [check the box], so the dose is set by the basket, n
 - If the machine pushes all the water you put in: add about 3 × dose of water (for example 48 g for 16 g coffee), because the grounds keep some (estimate; weigh the shot and adjust)
 - Expected taste: caramel, nuts, chocolate, a little lighter in body than the Barista Touch
 - Fix it: sour, thin or fast → E55 Pro 2 numbers finer (Q Air 1 click) · bitter or slow → 2 numbers coarser · weak → fill the basket fuller or 1 g more · machine struggles or barely drips → 2 numbers coarser
+
+#### Portable espresso — TK03 Max update (12 December 2026)
+Seller listings give a 58 mm basket for 18–20 g, 20 bar, about 80 ml tank and self-heating to about 96 °C (temperature cannot be set).
+- Toffee Cake: 18 g in, 36 g out (1:2), 25–30 s. Water in the tank: about 55 g (3 × dose, estimate) if the machine pumps the whole tank; weigh the shot and adjust. Grind E55 Pro 30 · Q Air 0.8.0 (estimates)
+- 96 °C is hot for a medium-dark roast: if it tastes bitter, first try stopping at 32 g, then 2 numbers coarser.
+- The same heat suits light, fruity beans: Kyoho Field or Cattopia 18 g in, 40 g out (1:2.2), 27–32 s, grind 2 numbers finer than Toffee Cake.

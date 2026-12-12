@@ -53,7 +53,7 @@ All recipes in `recipes.md` are written for it. Use Hario 02 paper filters; rins
 - Before brewing, pour a little hot water through the spout into the sink. A cold spout cools the first pour (Peng preheated his spout for this reason).
 
 ## iKape portable espresso
-- Photo 12 Dec 2026 (owner calls it the Kafei portable espresso): black cylinder, one power button under a coffee-bean logo, 4 small indicator lights, metal base. Model name and basket size: [not visible in the photo, check the bottom of the unit or the box].
+- Photo 12 Dec 2026 (owner calls it the Kafei portable espresso): black cylinder, one power button under a coffee-bean logo, 4 small indicator lights, metal base. Model (owner, 12 Dec 2026): TK03 Max (sold as Cera+ TK03-Max). Seller listings only, no official spec sheet: 58 mm basket for 18–20 g, 20 bar, about 80 ml stainless water tank, self-heating with a listed brew temperature of 96 °C (about 4 minutes to heat), USB-C charging, battery 7,500–7,800 mAh (listings differ), about 3–5 cups per charge. What the 4 lights mean: [not stated].
 - Model: [check the box]: send a photo. Reviews give different numbers per model: K1 about 51 mm basket, 14–18 g, up to 18 bar; K2 Pro 58 mm basket, 18–20 g, 20 bar, recipe 1:2 in 25–30 s.
 - It has no grinder: grind on the E55 Pro (start about 30) or the Q Air (start about 0.8.0) (estimates, see grinders.md).
 - Preheat it with one shot of hot water before the real shot; small machines lose heat fast.
