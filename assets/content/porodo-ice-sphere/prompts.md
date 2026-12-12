@@ -27,3 +27,13 @@ Extreme slow motion, 1000fps look: a single perfectly clear ice sphere drops fro
 ```
 distorted logo, misspelled text, extra buttons, warped machine, melting plastic, extra hands, extra fingers, cartoon, low quality, blurry, flicker, jitter, watermark
 ```
+
+## Test 1 (2026-12-12): shot 1 generated on Open Gen AI (MuAPI)
+- Model: Kling 3.0 Pro image-to-video, 5 s, no audio, 9:16 (1080x1920). Cost $0.55. File: `drafts/shot1-test-kling3pro-9x16.mp4`.
+- Start image: `refs/1-kitchen-9x16.jpg` (kitchen photo widened to 9:16 with soft blurred top and bottom, whole machine kept).
+- Fix: the kitchen photo shows the door OPEN, so the prompt below replaces "The door is closed" (use this version for shot 1).
+- Review: logo, touch icons, door and vents stayed correct; smooth dolly-in; no warping.
+```
+Cinematic product commercial, slow smooth dolly-in toward the black PORODO ice sphere maker standing on a warm walnut kitchen counter at night. Its front door is open, showing a basket full of crystal-clear ice spheres glowing in cold white light; a faint cold mist drifts out over the counter. Warm amber practical lights in the soft-focus background, deep shadows, a crisp edge light slowly glides along the machine's matte black body. Shallow depth of field, 50mm lens, premium tech-ad feel, rich contrast, subtle film grain. The machine does not move or change: keep the PORODO logo, the touch panel icons, the door and the shape exactly as in the reference image.
+```
+Prices on MuAPI (checked 2026-12-12): Kling 3.0 Pro $0.55 per 5 s / $1.10 per 10 s; Kling 2.5 Turbo Pro $0.45 / $0.90.
