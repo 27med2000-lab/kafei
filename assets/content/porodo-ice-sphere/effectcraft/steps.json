@@ -1,0 +1,25 @@
+[
+ {"command":"comp.open","params":{"comp":"v3"}},
+ {"command":"layer.newAdjustment","params":{"name":"Ice glow"}},
+ {"command":"layer.timing","params":{"layers":["Ice glow"],"start":0,"in":3.0,"out":6.5}},
+ {"command":"effect.apply","params":{"effect":"Glow","layers":["Ice glow"]}},
+ {"command":"prop.set","params":{"layer":"Ice glow","path":"effects/#1/threshold","value":78}},
+ {"command":"prop.set","params":{"layer":"Ice glow","path":"effects/#1/radius","value":45}},
+ {"command":"prop.addKey","params":{"layer":"Ice glow","path":"effects/#1/intensity","time":3.0,"timeBase":"comp","value":0.15}},
+ {"command":"prop.addKey","params":{"layer":"Ice glow","path":"effects/#1/intensity","time":4.6,"timeBase":"comp","value":0.55}},
+ {"command":"prop.addKey","params":{"layer":"Ice glow","path":"effects/#1/intensity","time":6.45,"timeBase":"comp","value":0.35}},
+
+ {"command":"prop.setExpression","params":{"layer":"v3.mp4","path":"transform/position","expression":"var t=time-10.8; var a=(t>0&&t<0.45)?12*(1-t/0.45):0; value+[a*Math.sin(t*95), a*Math.cos(t*73), 0]"}},
+ {"command":"prop.setExpression","params":{"layer":"v3.mp4","path":"transform/scale","expression":"var t=time-10.8; (t>0&&t<0.45)?[102,102,100]:value"}},
+
+ {"command":"layer.newAdjustment","params":{"name":"Logo sweep"}},
+ {"command":"layer.timing","params":{"layers":["Logo sweep"],"start":0,"in":14.3,"out":15.6}},
+ {"command":"effect.apply","params":{"effect":"Light Sweep","layers":["Logo sweep"]}},
+ {"command":"prop.set","params":{"layer":"Logo sweep","path":"effects/#1/direction","value":-25}},
+ {"command":"prop.set","params":{"layer":"Logo sweep","path":"effects/#1/width","value":140}},
+ {"command":"prop.set","params":{"layer":"Logo sweep","path":"effects/#1/sweepIntensity","value":35}},
+ {"command":"prop.set","params":{"layer":"Logo sweep","path":"effects/#1/edgeIntensity","value":40}},
+ {"command":"prop.set","params":{"layer":"Logo sweep","path":"effects/#1/lightColor","value":[1.0,0.86,0.66,1.0]}},
+ {"command":"prop.addKey","params":{"layer":"Logo sweep","path":"effects/#1/center","time":14.3,"timeBase":"comp","value":[-0.3,0.4]}},
+ {"command":"prop.addKey","params":{"layer":"Logo sweep","path":"effects/#1/center","time":15.5,"timeBase":"comp","value":[1.3,0.4]}}
+]

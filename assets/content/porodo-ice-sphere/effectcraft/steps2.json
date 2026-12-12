@@ -1,0 +1,12 @@
+[
+ {"command":"comp.open","params":{"comp":"v3"}},
+ {"command":"prop.set","params":{"layer":"Ice glow","path":"effects/#1/threshold","value":88}},
+ {"command":"prop.set","params":{"layer":"Ice glow","path":"effects/#1/radius","value":28}},
+ {"command":"prop.set","params":{"layer":"Ice glow","path":"effects/#1/intensity","time":3.0,"timeBase":"comp","value":0.05}},
+ {"command":"prop.set","params":{"layer":"Ice glow","path":"effects/#1/intensity","time":4.6,"timeBase":"comp","value":0.22}},
+ {"command":"prop.set","params":{"layer":"Ice glow","path":"effects/#1/intensity","time":6.45,"timeBase":"comp","value":0.15}},
+ {"command":"prop.set","params":{"layer":"Logo sweep","path":"effects/#1/edgeIntensity","value":0}},
+ {"command":"prop.set","params":{"layer":"Logo sweep","path":"effects/#1/width","value":260}},
+ {"command":"prop.set","params":{"layer":"Logo sweep","path":"effects/#1/sweepIntensity","value":22}},
+ {"command":"prop.set","params":{"layer":"Logo sweep","path":"effects/#1/shape","value":1}}
+]
