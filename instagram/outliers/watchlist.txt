@@ -1,0 +1,17 @@
+# Kafei outlier watchlist: Kuwait / Gulf specialty coffee accounts (one handle per line).
+# Found by web search, 12 Dec 2026. Not yet checked for size or how often they post reels.
+# Add or remove accounts any time. Lines starting with # are ignored.
+aromaroasterykw
+100coffee.kw
+studioroast.kw
+altituderoasterscafe
+earthroastery
+historyroastery
+shotkw
+hazanroastery
+tobrew.shop
+brewlabkw.cafe
+hamadoescoffee
+wasel.cafe
+# Supplier (track, but not a competitor)
+siaskoffeeroaster
