@@ -3,6 +3,6 @@
   "private": true,
   "type": "module",
   "main": "server.mjs",
-  "scripts": { "start": "node server.mjs" },
+  "scripts": { "start": "node server.mjs", "build": "echo No build step needed" },
   "engines": { "node": ">=18" }
 }
