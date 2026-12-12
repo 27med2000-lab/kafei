@@ -48,3 +48,38 @@ Prices on MuAPI (checked 2026-12-12): Kling 3.0 Pro $0.55 per 5 s / $1.10 per 10
 ## New start frame + shots 1-3 attempts (2026-12-12)
 - Start frame `refs/start-kitchen-basket-9x16.png`: Nano Banana Pro edit ($0.12) from `refs/3-studio.webp` + `refs/1-kitchen.png`. Real Porodo, door closed, clear basket with front handle visible, 9:16. Logo, ON/OFF, icons, handle, vents checked OK.
 - Shots 1 (redo), 2, 3 on Kling 3.0 Pro i2v: failed 3 times with MuAPI "internal error" (PNG, then 1080x1934 JPG, then a short prompt). All refunded, $0 charged. Image URL loads fine, so it looks like a MuAPI/Kling-side problem. Prompts saved in this session; retry later or switch model with owner approval.
+
+## CapCut edit recipe (9:16 Reel, ~15 s)
+```
+PORODO ICE SPHERE MAKER – 15 s REEL EDIT (CapCut, 9:16, 1080x1920, 30 fps)
+
+CLIPS (import in this order)
+1 shot1-v2 (reveal)   2 shot2 (ice in basket, macro)   3 shot3 (door opens)   4 shot4 (sphere into coffee)
+
+TIMELINE
+0.0–3.0  Clip 1: use 0.5–3.5 s of the clip. Speed 1x. Text 1 appears at 0.3 s.
+3.0–6.0  Clip 2: use 1.0–4.0 s. Speed 1x. Hard cut on a beat.
+6.0–9.5  Clip 3: use 0.5–4.0 s. Speed curve "Montage": fast in, slow as the door opens.
+9.5–13.5 Clip 4: use 0.3–4.3 s. Speed 1x; at the splash add a 0.15 s white flash (Effects > Basic > Flash, 30%).
+13.5–15.5 End card: ink #1D1209 background, Kafei logo centre, Text 3 below. Fade in 0.3 s.
+Cuts: hard cuts only, every cut on a music beat. No zoom/spin transitions.
+
+TEXT (keep inside the middle 70% of the screen: nothing in the top 250 px or bottom 400 px)
+Text 1 (0.3–2.8 s): EN "Perfect ice spheres. At home."  AR "كرات ثلج مثالية… في البيت"
+Text 2 (9.8–13.2 s): EN "Made for your iced coffee."  AR "لقهوتك المثلجة"
+Text 3 (end card): EN "Available now at kafeikw.com"  AR "متوفر الآن في كافي"  + [PRICE] if wanted
+Font: Bricolage Grotesque (EN), IBM Plex Sans Arabic (AR); import from deploy/fonts. Colour cream #F1E7D9, AR line under EN, 80% EN size.
+Animation: "Fade in" 0.3 s in, "Fade out" 0.3 s out. No bounce/typewriter effects.
+
+COLOUR (Adjust, apply to all clips)
+Temp +8, Tint +2, Contrast +10, Highlights −10, Shadows −5, Saturation −5. Clip 2 only: Temp −10 so the ice reads cold blue against the warm shots.
+Add Filter "Movie > Warm" at 20% on clips 1, 3, 4 for one consistent look.
+
+SOUND
+Music: CapCut library, search "luxury minimal" or "chill lounge"; ONLY tracks marked commercial use. Volume 60%, fade out last 1.5 s.
+SFX (Audio > Sound effects): "ice clink" on clip 2 at 3.5 s; "door open" / "whoosh soft" at 6.3 s; "ice cubes drop" + "liquid splash" at the clip 4 splash; "cold air" low under clip 3. SFX 80–100%.
+Duck music to 35% during the splash (keyframes).
+
+EXPORT
+1080p, 30 fps, high bitrate. Check on phone: logo sharp, text readable, no text under the Reels buttons.
+```
