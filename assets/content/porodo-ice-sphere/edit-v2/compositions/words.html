@@ -1,0 +1,45 @@
+<template>
+  <style>
+    @font-face { font-family: "Bricolage Grotesque"; src: url("assets/fonts/bricolage-latin-500-800.woff2") format("woff2"); font-weight: 500 800; }
+    @font-face { font-family: "IBM Plex Sans Arabic"; src: url("assets/fonts/ibm-arabic-700.woff2") format("woff2"); font-weight: 700; }
+    #root { position: absolute; inset: 0; }
+    .line { position: absolute; left: 120px; top: 330px; width: 768px; }
+    .en { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 72px; line-height: 0.98; letter-spacing: -0.035em; color: #f1e7d9; text-shadow: 0 2px 22px rgba(29, 18, 9, 0.75); }
+    .ar { margin-top: 18px; direction: rtl; text-align: left; font-family: "IBM Plex Sans Arabic", sans-serif; font-weight: 700; font-size: 48px; color: #f1e7d9; text-shadow: 0 2px 18px rgba(29, 18, 9, 0.8); }
+    .rule { width: 64px; height: 6px; background: #b9824b; margin-bottom: 26px; }
+  </style>
+  <div id="root" data-composition-id="words" data-width="1080" data-height="1920">
+    <div id="l1" class="line clip" data-start="0" data-duration="2.05">
+      <div id="l1-r" class="rule"></div>
+      <div id="l1-en" class="en">Round ice for<br />iced coffee.</div>
+      <div id="l1-ar" class="ar">ثلج دائري لقهوتك المثلجة</div>
+    </div>
+    <div id="l2" class="line clip" data-start="6.4" data-duration="1.8">
+      <div id="l2-r" class="rule"></div>
+      <div id="l2-en" class="en">Ready when<br />you are.</div>
+      <div id="l2-ar" class="ar">جاهزة متى ما تبي</div>
+    </div>
+    <div id="l3" class="line clip" data-start="9.1" data-duration="1.75">
+      <div id="l3-r" class="rule"></div>
+      <div id="l3-en" class="en">Pour. Drop. Sip.</div>
+      <div id="l3-ar" class="ar">اسكب. ضيف. استمتع.</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // l1 is already on screen at frame 0 (thumbnail); lines land, hold still, then blur out
+    tl.fromTo("#l1-r", { scaleX: 1 }, { scaleX: 1, duration: 0.01 }, 0);
+    tl.fromTo(["#l1-r", "#l1-en", "#l1-ar"], { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power3.in" }, 1.85);
+
+    tl.fromTo("#l2-r", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.35, ease: "expo.out" }, 6.4);
+    tl.fromTo("#l2-en", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 6.45);
+    tl.fromTo("#l2-ar", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 6.55);
+    tl.fromTo(["#l2-r", "#l2-en", "#l2-ar"], { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power3.in" }, 8.0);
+
+    tl.fromTo("#l3-r", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.3, ease: "expo.out" }, 9.1);
+    tl.fromTo("#l3-en", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 9.12);
+    tl.fromTo("#l3-ar", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 9.22);
+    tl.fromTo(["#l3-r", "#l3-en", "#l3-ar"], { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power3.in" }, 10.65);
+    window.__timelines["words"] = tl;
+  </script>
+</template>

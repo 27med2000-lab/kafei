@@ -1,0 +1,5 @@
+assets/media/
+.hyperframes/
+node_modules/
+audio_meta*.json
+audio_request.json

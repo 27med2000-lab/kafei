@@ -120,3 +120,9 @@ shot1-v3-kafei, shot2-v3-kafei, shot3-v3-kafei, shot4-kling3pro (all in `drafts/
 - Text: "Perfect ice spheres. At home." / "كرات ثلج مثالية… في البيت"; "PORODO Ice Sphere Maker" / "صانعة كرات الثلج"; "Made for your iced coffee." / "لقهوتك المثلجة".
 - SFX (Pixabay licence): sparkle, whoosh-cinematic, impact-bass, whoosh-short. No music: add a trending sound in Instagram when posting.
 - Output: `final/porodo-reel-9x16.mp4`. Check passed (reels safe zone).
+
+## Reel v2 (2026-12-12): HyperFrames, free, "not AI-looking"
+- Project `edit-v2/` -> `final/porodo-reel-v2-9x16.mp4` (14 s, 1080x1920, 30 fps). Clips copied into `edit-v2/assets/media/` from `drafts/` (not committed).
+- What changed vs v1: 10 cuts of 0.8-1.9 s using only clean seconds of each AI shot; cold open on the splash; cut on action (door, sphere drop); punch-ins on wrappers; speed ramp on the impact (0.55x); dip cuts into the product card and end card; one shared grain + light vignette on all footage (media-treatment); the REAL studio photo of the Porodo on a cream card; plain copy, left-aligned editorial type with a crema rule; real foley sounds on every action.
+- Copy: "Round ice for iced coffee." / "ثلج دائري لقهوتك المثلجة"; "PORODO Ice Sphere Maker" / "صانعة كرات الثلج"; "Ready when you are." / "جاهزة متى ما تبي"; "Pour. Drop. Sip." / "اسكب. ضيف. استمتع."; end card as v1.
+- Sounds: Openverse (CC0 + CC BY) - credits in `edit-v2/assets/sfx/CREDITS.md`; put them in the post caption or a comment. No music (none clearly licensed): add Instagram music when posting.
