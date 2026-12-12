@@ -37,3 +37,10 @@ distorted logo, misspelled text, extra buttons, warped machine, melting plastic,
 Cinematic product commercial, slow smooth dolly-in toward the black PORODO ice sphere maker standing on a warm walnut kitchen counter at night. Its front door is open, showing a basket full of crystal-clear ice spheres glowing in cold white light; a faint cold mist drifts out over the counter. Warm amber practical lights in the soft-focus background, deep shadows, a crisp edge light slowly glides along the machine's matte black body. Shallow depth of field, 50mm lens, premium tech-ad feel, rich contrast, subtle film grain. The machine does not move or change: keep the PORODO logo, the touch panel icons, the door and the shape exactly as in the reference image.
 ```
 Prices on MuAPI (checked 2026-12-12): Kling 3.0 Pro $0.55 per 5 s / $1.10 per 10 s; Kling 2.5 Turbo Pro $0.45 / $0.90.
+
+## Shot 4 (2026-12-12): generated
+- Kling 3.0 Pro text-to-video, 5 s, 9:16, no audio, $0.55. File: `drafts/shot4-kling3pro-9x16.mp4`. Prompt as above plus "No text, no logos, no hands."
+- Review: good splash and backlight; the glass already holds ice before the sphere lands (minor).
+
+## Owner feedback on shot 1 (2026-12-12)
+- "Add the ice tray, it looks like the ice is floating." The real Porodo has a clear plastic basket with a front handle (see `refs/3-studio.webp`). The kitchen start image has no basket, so shots 2-3 are on hold until a new 9:16 kitchen start frame (real Porodo, door closed, basket visible) is made. Proposed: Nano Banana Pro edit, $0.12, awaiting approval.
