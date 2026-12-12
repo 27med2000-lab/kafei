@@ -536,3 +536,15 @@ Why these numbers: a medium-dark blend extracts easily, so a classic 1:2 at a sl
 - Expected taste: caramel, toasted nuts, dark chocolate, syrupy body
 - Fix it: sour or fast (under 25 s) → 1 grind level finer · bitter or slow (over 30 s) → 1 level coarser · weak or thin → 17 g in · flat or heavy → 36 g out
 - Milk drinks: flat white = shot + 110 g milk steamed to about 60 °C · iced latte = shot over 150 g cold milk and 4 large ice cubes
+
+### 12 December 2026 — Toffee Cake on the portable espresso (iKape / Kafei portable)
+Model and basket size still [check the box], so the dose is set by the basket, not a fixed number.
+
+- Dose: grind enough to fill the basket level before tamping, weigh it, and write it down. That is your dose (portable baskets in reviews hold about 14–20 g depending on model)
+- Grind: very fine, like flour with a little grit. E55 Pro 30 · Q Air 0.8.0 (estimates)
+- Puck: break clumps, level, tamp firmly and flat
+- Water: Rawdatain Brew Water. Preheat the machine with one shot of hot water first
+- Target: shot weight = 2 × dose (for example 16 g in → 32 g out) in 25–30 s
+- If the machine pushes all the water you put in: add about 3 × dose of water (for example 48 g for 16 g coffee), because the grounds keep some (estimate; weigh the shot and adjust)
+- Expected taste: caramel, nuts, chocolate, a little lighter in body than the Barista Touch
+- Fix it: sour, thin or fast → E55 Pro 2 numbers finer (Q Air 1 click) · bitter or slow → 2 numbers coarser · weak → fill the basket fuller or 1 g more · machine struggles or barely drips → 2 numbers coarser
