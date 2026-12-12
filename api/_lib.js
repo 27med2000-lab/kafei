@@ -276,7 +276,7 @@ export async function applyCode(o, code) {
 }
 
 // ---------- products: the database when connected, prices.json otherwise ----------
-export const CATS = { "espresso-machines": [], "pourover-machines": [], beans: ["filter", "espresso"], "pourover-accessories": [], "espresso-accessories": [], cups: [], tumblers: [], grinders: ["manual", "electric"] };
+export const CATS = { "espresso-machines": [], "pourover-machines": [], beans: ["filter", "espresso"], "pourover-accessories": [], "espresso-accessories": [], cups: [], tumblers: [], grinders: ["manual", "electric"], "ice-makers": [] };
 let catCache = null, catAt = 0;
 export function forgetCatalogue() { catCache = null; }
 // Every product row (hidden ones too), newest settings, cached for 30 seconds.
