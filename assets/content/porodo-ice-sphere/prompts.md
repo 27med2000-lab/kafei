@@ -129,3 +129,8 @@ shot1-v3-kafei, shot2-v3-kafei, shot3-v3-kafei, shot4-kling3pro (all in `drafts/
 
 ## Owner verdict (2026-12-12)
 - v1 is better. v2 felt random (jumped back and forth between scenes) and glitchy (too many cuts, punch-ins, dip flashes, artificial slow-motion, 24 fps footage rendered at 30 fps). Lesson: for AI product footage keep a linear story with few, longer shots; don't over-cut.
+
+## Reel v3 (2026-12-12): v1 improved, free
+- Project `edit-v3/` (copy of v1) -> `final/porodo-reel-v3-9x16.mp4`; side-by-side `final/compare-v1-vs-v3.mp4`.
+- Same story, order, text and end card as v1. Changes: rendered at 24 fps (matches the AI footage, so no judder) at delivery quality; cuts on whole 24-fps frames (0 / 3 / 6.5 / 9.75 / 13.5 s); real foley (ice clink, door, cold air, splash + soft thud) instead of generic sparkle/whoosh; light film grain + slight vignette on all footage (media-treatment); crema rule above the first and last lines.
+- No extra cuts, zooms, flashes or slow-motion (those made v2 feel random and glitchy).
