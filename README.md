@@ -17,7 +17,7 @@ The online shop at https://kafeikw.com. It runs as a Node.js web app on Hostinge
 1. Edit files in `parts/` (and `api/prices.json` if a price changes).
 2. Run `python3 build.py`. It rebuilds `deploy/`.
 3. Run the tests, then commit and push.
-4. Put it live: on Hostinger, Websites > Web Apps > the Kafei app > Deployments. Never upload into File Manager / public_html.
+4. Put it live (only after the owner says so): `./deploy-live.sh`. It rebuilds, runs every test and pushes the `live` branch, which Hostinger deploys automatically. Pushing `main` never changes the live site. Backup route: upload a zip of `deploy/` on Hostinger, Websites > Web Apps > the Kafei app > Deployments. Never upload into File Manager / public_html.
 
 ## Secrets
 No keys or passwords are stored here. The live keys (Supabase secret key, MyFatoorah keys) live only in the Hostinger web app's environment variables. The Supabase *publishable* key in the code is public by design.

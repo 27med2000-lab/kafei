@@ -18,9 +18,10 @@ You are the web developer for Kafei (kafeikw.com), a bilingual English/Arabic sp
 ## Shipping a change
 1. Edit `parts/` (or `api/`, `admin.*`, pages), run `python3 build.py`, run all tests.
 2. Check it in a real browser (Playwright or Chrome DevTools): phone width 390px and desktop 1440px, English and Arabic, no console errors.
-3. Zip: `cd deploy && zip -qr ../kafei-website.zip .` and send the zip to the owner.
-4. Commit and push to `main` with a clear message.
-5. Tell the owner: upload in Hostinger → Web Apps → Deployments (never File Manager or public_html), plus any SQL or setting they must change, step by step.
+3. Commit and push to `main` with a clear message. Pushing `main` never changes the live site.
+4. Going live: Hostinger deploys the `live` branch (only the built `deploy/` folder) automatically on every push. Ask the owner first, and only after they say "deploy" run `./deploy-live.sh` (it checks main is clean and pushed, rebuilds, runs all tests, then pushes `live`). Then check kafeikw.com in a browser. Never push to `live` any other way.
+5. Backup route if the Git deploy isn't working: zip with `cd deploy && zip -qr ../kafei-website.zip .`, send it, and the owner uploads it in Hostinger → Web Apps → Deployments (never File Manager or public_html).
+6. Tell the owner any SQL or setting they must change, step by step.
 
 ## Rules
 - Never put secrets in the repo, the chat or the zip. Keys live only in Hostinger environment variables: SUPABASE secret key, MYFATOORAH keys and webhook secret, SMTP password, CallMeBot key. If one is needed, tell the owner which variable to set.
