@@ -83,3 +83,9 @@ Duck music to 35% during the splash (keyframes).
 EXPORT
 1080p, 30 fps, high bitrate. Check on phone: logo sharp, text readable, no text under the Reels buttons.
 ```
+
+## Shots 1-3 on Kling 2.5 Turbo Pro (2026-12-12): generated, $1.35
+- Start frame `refs/start-kitchen-basket-9x16.png` (sent as 1080x1934 JPG); same prompts as `prompts-json/s1-s3.json` (no generate_audio). Output 1076x1924, 5 s.
+- shot1-v2: logo/basket correct, but almost no camera move (reads as a still). Use 2-3 s or add a slow zoom in CapCut.
+- shot2: best of the three. Strong push-in, cold mist in the basket, logo and icons sharp.
+- shot3: door tilts down and the basket is revealed with cold vapour. Small blurry fake text on the door edge and tray around 2-4 s; door ends fully flat. Usable at speed in the edit.
