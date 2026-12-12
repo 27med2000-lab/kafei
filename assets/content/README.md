@@ -4,6 +4,6 @@ Owned by the kafei-content agent (`.claude/agents/kafei-content.md`). One folder
 
 | Project | Folder | Status |
 |---|---|---|
-| Porodo ice sphere maker promo video (Kling, 4 shots, 9:16) | `porodo-ice-sphere/` | Kafei-style set done (shot1-v3, shot2-v2, shot3-v2, shot4), $4.16 spent; CapCut edit recipe ready; owner to edit |
+| Porodo ice sphere maker promo video (Kling, 4 shots, 9:16) | `porodo-ice-sphere/` | Final set: shot1-v3, shot2-v3, shot3-v3, shot4 ($4.80 spent); next: HyperFrames edit |
 | SIAS collectible cards art (Gemini) | `marketing/card-prompts.md`, `assets/cards/` | Prompts ready; card back done (Barry Boo sample) |
 | Espresso maker teaser | `assets/espresso-teaser/` | Earlier versions made |

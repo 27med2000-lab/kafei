@@ -105,3 +105,11 @@ EXPORT
 - Fix: start + end frame. End frame `refs/end-shot2-closeup-9x16.jpg` is a free local crop/zoom of `refs/start-kafei-style-v2-9x16.png`, so the proportions are exact.
 - Kling 2.1 Pro on MuAPI failed (provider error, refunded). Used Seedance 1.5 Pro i2v with last_image, 1080p, 5 s, $0.26 -> `drafts/shot2-v3-kafei-9x16.mp4` (1088x1888). Window stays wide, no stretching.
 - Owner (next): in shot 3 the basket must stay inside while only the door opens.
+
+## Shot 3 fix (2026-12-12): $0.12 + $0.26
+- Owner: the basket must stay inside; only the door opens.
+- End frame `refs/end-shot3-door-open-9x16.png`: Nano Banana Pro edit of the Kafei start frame + `refs/2-door-open-drink.jpg` (only for how the real door opens). Door tipped ~45 degrees, basket level inside.
+- Seedance 1.5 Pro i2v, start + end frame, 1080p, 5 s -> `drafts/shot3-v3-kafei-9x16.mp4`. Basket stays put; vapour rolls out.
+
+## FINAL SET for the edit
+shot1-v3-kafei, shot2-v3-kafei, shot3-v3-kafei, shot4-kling3pro (all in `drafts/`).
