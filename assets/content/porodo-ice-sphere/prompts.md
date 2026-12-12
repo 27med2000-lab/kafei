@@ -89,3 +89,7 @@ EXPORT
 - shot1-v2: logo/basket correct, but almost no camera move (reads as a still). Use 2-3 s or add a slow zoom in CapCut.
 - shot2: best of the three. Strong push-in, cold mist in the basket, logo and icons sharp.
 - shot3: door tilts down and the basket is revealed with cold vapour. Small blurry fake text on the door edge and tray around 2-4 s; door ends fully flat. Usable at speed in the edit.
+
+## Kafei-style background, try 1 (2026-12-12): rejected, $0.12
+- `refs/start-kafei-style-9x16.png`: Nano Banana Pro edit from studio photo + basket start frame. Background is on-brand (ink #1D1209 wall, caramel arc glow, walnut, beans, cream cup, pour-over) but the machine changed: fake icon labels, an invented front handle bar, a different drip tray. Do NOT use for video.
+- Next: edit only the background of `refs/start-kitchen-basket-9x16.png` (single input image), $0.12, awaiting owner approval.
