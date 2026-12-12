@@ -44,3 +44,7 @@ Prices on MuAPI (checked 2026-12-12): Kling 3.0 Pro $0.55 per 5 s / $1.10 per 10
 
 ## Owner feedback on shot 1 (2026-12-12)
 - "Add the ice tray, it looks like the ice is floating." The real Porodo has a clear plastic basket with a front handle (see `refs/3-studio.webp`). The kitchen start image has no basket, so shots 2-3 are on hold until a new 9:16 kitchen start frame (real Porodo, door closed, basket visible) is made. Proposed: Nano Banana Pro edit, $0.12, awaiting approval.
+
+## New start frame + shots 1-3 attempts (2026-12-12)
+- Start frame `refs/start-kitchen-basket-9x16.png`: Nano Banana Pro edit ($0.12) from `refs/3-studio.webp` + `refs/1-kitchen.png`. Real Porodo, door closed, clear basket with front handle visible, 9:16. Logo, ON/OFF, icons, handle, vents checked OK.
+- Shots 1 (redo), 2, 3 on Kling 3.0 Pro i2v: failed 3 times with MuAPI "internal error" (PNG, then 1080x1934 JPG, then a short prompt). All refunded, $0 charged. Image URL loads fine, so it looks like a MuAPI/Kling-side problem. Prompts saved in this session; retry later or switch model with owner approval.
