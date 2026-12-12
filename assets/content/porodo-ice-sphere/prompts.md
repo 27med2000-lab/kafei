@@ -140,3 +140,10 @@ shot1-v3-kafei, shot2-v3-kafei, shot3-v3-kafei, shot4-kling3pro (all in `drafts/
 - Project `effectcraft/porodo-v3-fx.ecproj` (imports `final/porodo-reel-v3-9x16.mp4` as `effectcraft/v3.mp4`, not committed). Steps in `effectcraft/steps.json` + `steps2.json`.
 - Effects: Glow adjustment layer 3-6.5 s (threshold 88, radius 28, intensity 0.05->0.22->0.15); splash shake on the footage at 10.8 s (position/scale expressions, 0.45 s, 12 px decaying); Light Sweep adjustment layer 14.3-15.6 s (warm, width 260, intensity 22, no edge) across the end card.
 - Output `final/porodo-reel-v3-effectcraft-9x16.mp4` (17 s, 1080x1920, 24 fps, H.264 12 Mbps, audio kept). Render 40 s on CPU.
+
+## v4 (2026-12-12): owner fixes, free
+- Removed the pour sound on the cold-air close-up (it was "Pour3 - PERFECT COCKTAIL") and the end whoosh.
+- Smooth push-in: shot 1 ends at src 3.2 s; shot 2 starts at src 0.875 s inside a wrapper with a fixed transform translate(-20px, 20px) scale(1.115), measured so the frames line up exactly -> invisible match cut, the zoom continues. (A dissolve made a double image; don't use one between unaligned AI shots.)
+- Smoother end card: ink background dissolves over the last shot (0.8 s), arc rises slowly, logo/text fade in with a soft blur, no bounce or rotation.
+- `final/porodo-reel-v4-9x16.mp4` (HyperFrames, 24 fps) -> EffectCraft `effectcraft/porodo-v4-fx.ecproj` (glow + logo sweep at 14.6-15.85 s, NO shake) -> `final/porodo-reel-v4-effectcraft-9x16.mp4`.
+- Music options mixed under it (music -22 LUFS, fade out over the end card): `final/sound-option-{lounge,jazz,piano,bossa}.mp4`. Credits in `music/CREDITS.md`.
