@@ -1,4 +1,11 @@
 {
+  "enabledPlugins": {
+    "hyperframes@hyperframes": true,
+    "instagram-agent@instagram-agent-skill": true,
+    "superpowers@superpowers-dev": true,
+    "mattpocock-skills@mattpocock": true,
+    "hostinger@claude-plugins-official": true
+  },
   "extraKnownMarketplaces": {
     "hyperframes": {
       "source": {
@@ -24,11 +31,5 @@
         "repo": "mattpocock/skills"
       }
     }
-  },
-  "enabledPlugins": {
-    "hyperframes@hyperframes": true,
-    "instagram-agent@instagram-agent-skill": true,
-    "superpowers@superpowers-dev": true,
-    "mattpocock-skills@mattpocock": true
   }
 }
