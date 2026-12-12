@@ -4,6 +4,6 @@ Owned by the kafei-content agent (`.claude/agents/kafei-content.md`). One folder
 
 | Project | Folder | Status |
 |---|---|---|
-| Porodo ice sphere maker promo video (Kling, 4 shots, 9:16) | `porodo-ice-sphere/` | CHOSEN: v1 `final/porodo-reel-9x16.mp4` (owner: v1 is better than v2). v2 kept for reference only. $4.80 AI spend. EffectCraft version pending (built on v1) |
+| Porodo ice sphere maker promo video (Kling, 4 shots, 9:16) | `porodo-ice-sphere/` | CHOSEN: v1 `final/porodo-reel-9x16.mp4` (owner: v1 is better than v2). v2 kept for reference only. $4.80 AI spend. Also v3 (v1 improved) and v3 + EffectCraft (`final/porodo-reel-v3-effectcraft-9x16.mp4`); owner to pick |
 | SIAS collectible cards art (Gemini) | `marketing/card-prompts.md`, `assets/cards/` | Prompts ready; card back done (Barry Boo sample) |
 | Espresso maker teaser | `assets/espresso-teaser/` | Earlier versions made |

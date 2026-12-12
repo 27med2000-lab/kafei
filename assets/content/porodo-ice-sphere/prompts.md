@@ -134,3 +134,9 @@ shot1-v3-kafei, shot2-v3-kafei, shot3-v3-kafei, shot4-kling3pro (all in `drafts/
 - Project `edit-v3/` (copy of v1) -> `final/porodo-reel-v3-9x16.mp4`; side-by-side `final/compare-v1-vs-v3.mp4`.
 - Same story, order, text and end card as v1. Changes: rendered at 24 fps (matches the AI footage, so no judder) at delivery quality; cuts on whole 24-fps frames (0 / 3 / 6.5 / 9.75 / 13.5 s); real foley (ice clink, door, cold air, splash + soft thud) instead of generic sparkle/whoosh; light film grain + slight vignette on all footage (media-treatment); crema rule above the first and last lines.
 - No extra cuts, zooms, flashes or slow-motion (those made v2 feel random and glitchy).
+
+## v3 + EffectCraft (2026-12-12): free
+- EffectCraft 0.26.0 built from source (github.com/storytold/effectcraft, MIT/Apache) in this session; the binary is not kept (rebuild ~22 min: `cargo build --release -p effectcraft-cli`).
+- Project `effectcraft/porodo-v3-fx.ecproj` (imports `final/porodo-reel-v3-9x16.mp4` as `effectcraft/v3.mp4`, not committed). Steps in `effectcraft/steps.json` + `steps2.json`.
+- Effects: Glow adjustment layer 3-6.5 s (threshold 88, radius 28, intensity 0.05->0.22->0.15); splash shake on the footage at 10.8 s (position/scale expressions, 0.45 s, 12 px decaying); Light Sweep adjustment layer 14.3-15.6 s (warm, width 260, intensity 22, no edge) across the end card.
+- Output `final/porodo-reel-v3-effectcraft-9x16.mp4` (17 s, 1080x1920, 24 fps, H.264 12 Mbps, audio kept). Render 40 s on CPU.
