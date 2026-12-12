@@ -16,7 +16,7 @@ govs = {"capital": "Capital", "hawalli": "Hawalli", "farwaniya": "Farwaniya", "m
 demo = """<script>
 /* DEMO ONLY: made-up orders, figures worked out in this browser by the dashboard's own server code. */
 (function(){
-  const CATALOGUE = %s, GOVS = %s, FX = %s, SEEDP = %s; const CATS = { "espresso-machines": [], "pourover-machines": [], beans: ["filter", "espresso"], "pourover-accessories": [], "espresso-accessories": [], cups: [], tumblers: [], grinders: ["manual", "electric"] };
+  const CATALOGUE = %s, GOVS = %s, FX = %s, SEEDP = %s; const CATS = { "espresso-machines": [], "pourover-machines": [], beans: ["filter", "espresso"], "pourover-accessories": [], "espresso-accessories": [], cups: [], tumblers: [], grinders: ["manual", "electric"], "ice-makers": [] };
   const process = { env: { SUPABASE_URL: "demo:" } };
   %s
   const K = "kafei-dash-demo"; let mem = null;

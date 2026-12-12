@@ -15,7 +15,7 @@ const BRAND = "Kafei كفي";
 const CATS = {
   "espresso-machines": "Espresso machines", "pourover-machines": "Pour-over machines", "beans": "Coffee beans",
   "pourover-accessories": "Pour-over tools", "espresso-accessories": "Espresso tools", "cups": "Cups",
-  "tumblers": "Tumblers", "grinders": "Grinders"
+  "tumblers": "Tumblers", "grinders": "Grinders", "ice-makers": "Ice makers"
 };
 const SUBS = { beans: { filter: "Filter beans", espresso: "Espresso beans" }, grinders: { manual: "Manual grinders", electric: "Electric grinders" } };
 const DELIVERY = "Same-day delivery in the Capital and Hawalli. Pay by KNET, card or Apple Pay.";

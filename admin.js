@@ -38,7 +38,7 @@ testa: "Send test alert", testa_s: "Sends a sample order alert to your WhatsApp 
       f_fit: "The photo has a plain or see-through background (show the whole product)", f_vis: "Show on the shop", f_colors: "Colours", f_colors_h: "Untick a colour when it runs out. Customers can still see it, struck through, but can't order it.", c_in: "In stock", f_sort: "Order on the shop", f_sort_h: "Lower numbers come first.",
       savep: "Save product", cancel: "Cancel", savedp: "Product saved", uploading: "Uploading the photo", e_photo: "The photo could not be read. Choose another.",
       choose: "Choose", c_espresso_machines: "Espresso machines", c_pourover_machines: "Pour-over machines", c_beans: "Beans", c_pourover_accessories: "Pour-over accessories",
-      c_espresso_accessories: "Espresso accessories", c_cups: "Cups", c_tumblers: "Tumblers", c_grinders: "Grinders",
+      c_espresso_accessories: "Espresso accessories", c_cups: "Cups", c_tumblers: "Tumblers", c_grinders: "Grinders", c_ice_makers: "Ice makers",
       s_filter: "Filter", s_espresso: "Espresso", s_manual: "Manual", s_electric: "Electric", th_photo: "Photo", th_cat: "Category", th_price: "Price", th_state: "Shop",
       none_cats: "Categories with nothing to sell yet",
       cust_h: "Customers", cust_s: "Who ordered in this period", new_c: "First order", ret_c: "Returning", signups: "Account sign-ups per week", signups_none: "Sign-ups appear once customer accounts are live.",
@@ -76,7 +76,7 @@ testa: "إرسال تنبيه تجريبي", testa_s: "يرسل تنبيه طل�
       f_fit: "خلفية الصورة سادة أو شفافة (اعرض المنتج كاملًا)", f_vis: "اعرضه في المتجر", f_colors: "الألوان", f_colors_h: "أزل العلامة عن اللون حين ينفد. يبقى ظاهرًا للعملاء مشطوبًا، لكن لا يمكن طلبه.", c_in: "متوفر", f_sort: "الترتيب في المتجر", f_sort_h: "الأرقام الأصغر تظهر أولًا.",
       savep: "احفظ المنتج", cancel: "إلغاء", savedp: "تم حفظ المنتج", uploading: "جارٍ رفع الصورة", e_photo: "تعذّرت قراءة الصورة. اختر صورة أخرى.",
       choose: "اختر", c_espresso_machines: "مكائن الإسبريسو", c_pourover_machines: "مكائن التقطير", c_beans: "البن", c_pourover_accessories: "أدوات التقطير",
-      c_espresso_accessories: "أدوات الإسبريسو", c_cups: "الأكواب", c_tumblers: "الأكواب الحافظة", c_grinders: "المطاحن",
+      c_espresso_accessories: "أدوات الإسبريسو", c_cups: "الأكواب", c_tumblers: "الأكواب الحافظة", c_ice_makers: "مكائن الثلج", c_grinders: "المطاحن",
       s_filter: "للتقطير", s_espresso: "للإسبريسو", s_manual: "يدوية", s_electric: "كهربائية", th_photo: "الصورة", th_cat: "القسم", th_price: "السعر", th_state: "المتجر",
       none_cats: "أقسام لا تحتوي منتجات بعد",
       cust_h: "العملاء", cust_s: "من طلب في هذه الفترة", new_c: "أول طلب", ret_c: "عائدون", signups: "الحسابات الجديدة أسبوعيًا", signups_none: "تظهر الحسابات الجديدة بعد تفعيل حسابات العملاء.",
@@ -98,7 +98,7 @@ testa: "إرسال تنبيه تجريبي", testa_s: "يرسل تنبيه طل�
     bad: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
     neutral: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 5v3.3l2 1.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'
   };
-  const ALLCATS = { "espresso-machines": [], "pourover-machines": [], beans: ["filter", "espresso"], "pourover-accessories": [], "espresso-accessories": [], cups: [], tumblers: [], grinders: ["manual", "electric"] };
+  const ALLCATS = { "espresso-machines": [], "pourover-machines": [], beans: ["filter", "espresso"], "pourover-accessories": [], "espresso-accessories": [], cups: [], tumblers: [], grinders: ["manual", "electric"], "ice-makers": [] };
   const catName = c => t("c_" + c.replace(/-/g, "_"));
   const BUILTIN = [{ id: "sias-cattopia", cat: "beans", sub: "filter", name_en: "SIAS Cattopia Blend", name_ar: "سياس كاتوبيا بلند", visible: false }];
   const catalog = () => (data && data.catalog) || BUILTIN;
