@@ -17,7 +17,7 @@ export const FREE_OVER = CATALOGUE._delivery.freeOverFils;
 export const FEE = CATALOGUE._delivery.feeFils;
 // The delivery price: the owner sets it in the dashboard (shop_settings, key "delivery"); prices.json is the fallback.
 let delCache = null, delAt = 0;
-export function forgetDelivery() { delCache = null; payCache = null; hideCache = null; }
+export function forgetDelivery() { delCache = null; payCache = null; hideCache = null; ncCache = null; }
 // How customers can pay (shop_settings, key "payments"): online (KNET, card, Apple Pay) and/or cash on delivery.
 let payCache = null, payAt = 0;
 export async function paySettings() {
@@ -28,6 +28,16 @@ export async function paySettings() {
   const v = r && r.ok && Array.isArray(r.data) && r.data[0] && r.data[0].value;
   payCache = v && (v.online === true || v.cod === true) ? { online: v.online === true, cod: v.cod === true } : base;
   payAt = Date.now(); return payCache;
+}
+// Products that discount codes don't apply to (shop_settings, key "no_codes", value {products:[ids]}).
+let ncCache = null, ncAt = 0;
+export async function noCodeIds() {
+  if (!supaOn()) return [];
+  if (ncCache && Date.now() - ncAt < 30000) return ncCache;
+  const r = await supa("GET", "/rest/v1/shop_settings?key=eq.no_codes&select=value").catch(() => null);
+  const v = r && r.ok && Array.isArray(r.data) && r.data[0] && r.data[0].value;
+  ncCache = v && Array.isArray(v.products) ? v.products.filter(x => typeof x === "string") : [];
+  ncAt = Date.now(); return ncCache;
 }
 // Categories the owner has hidden (shop_settings, key "categories", value {hidden:[ids]}). A hidden category and every
 // product in it disappear from the shop, its pages, the sitemap and checkout. Nothing is hidden when the database is off.
@@ -176,7 +186,7 @@ export function buildOrder(b, cat = CATALOGUE) {
   if (!/^[4569]\d{7}$/.test(phone)) return bad("phone", "Enter an 8-digit Kuwaiti mobile number.");
   const name = clean(b.customer?.name, 50);
   if (name.length < 2) return bad("name", "Enter your full name.");
-  let sub = 0; const products = [], lines = [], items = [];
+  let sub = 0, codeSub = 0; const products = [], lines = [], items = [];   // codeSub: the part a discount code can apply to
   for (const l of Array.isArray(b.items) ? b.items : []) {
     const p = cat[l?.id]; const q = Math.floor(Number(l?.qty));
     if (!p || typeof p !== "object" || !("price" in p) || String(l.id).startsWith("_")) return bad("item", "One product in the cart is not in our list.");
@@ -192,7 +202,7 @@ export function buildOrder(b, cat = CATALOGUE) {
     const left = color ? color.left : p.left;
     if (left === 0 || (!color && p.soldOut)) return bad("stock", `${label} is sold out.`);
     if (typeof left === "number" && q > left) return bad("stock", `Only ${left} of ${label} left. Lower the quantity.`);
-    sub += p.price * q;
+    sub += p.price * q; if (!p.noCode) codeSub += p.price * q;
     products.push({ name: label, description: label, price: Number(money(p.price)), quantity: q });
     lines.push(`${q} x ${label}`);
     items.push({ id: l.id, ...(color ? { color: color.id } : {}), name: label, qty: q, price_fils: p.price });
@@ -208,7 +218,7 @@ export function buildOrder(b, cat = CATALOGUE) {
   const addr = [GOVS[gov], a.area, a.block && `Block ${a.block}`, a.street && `St ${a.street}`, a.avenue && `Ave ${a.avenue}`, a.house && `House ${a.house}`].map(x => clean(x, 60)).filter(Boolean).join(", ");
   const orderId = "KF" + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 6).toUpperCase();
   const notes = clean(a.notes, 120);
-  return { orderId, name, phone, gov, addr, notes, lines, items, products, sub, fee, total: sub + fee };
+  return { orderId, name, phone, gov, addr, notes, lines, items, products, sub, codeSub, fee, total: sub + fee };
 }
 
 // ---------- Supabase (server side, service role) ----------
@@ -270,7 +280,9 @@ export async function applyCode(o, code) {
   if (!code) return null;
   const k = await checkCode(code, o.phone, o.sub);
   if (!k.rule) return k.message;
-  const d = discountFor(k.rule, o.sub);
+  const base = o.codeSub ?? o.sub;   // products marked "no discount codes" are left out
+  if (!base) return "Discount codes don't apply to the items in your cart.";
+  const d = discountFor(k.rule, base);
   o.code = k.rule.code; o.discount = d; o.total = o.sub - d + o.fee;
   return null;
 }
@@ -292,15 +304,15 @@ export async function getCatalogue() {
   const rows = await productRows().catch(() => null);
   if (!rows) return CATALOGUE;
   const out = { _delivery: await deliverySettings() };
-  const lv = await stockLevels(), hide = await hiddenCats();
-  for (const p of rows) if (p.visible && !hide.includes(p.cat)) out[p.id] = { name: p.name_en, price: p.price_fils,
+  const lv = await stockLevels(), hide = await hiddenCats(), nc = await noCodeIds();
+  for (const p of rows) if (p.visible && !hide.includes(p.cat)) out[p.id] = { name: p.name_en, price: p.price_fils, ...(nc.includes(p.id) ? { noCode: true } : {}),
     ...(lv[p.id] !== undefined ? { left: lv[p.id], soldOut: lv[p.id] === 0 } : {}),
     ...(Array.isArray(p.colors) && p.colors.length ? { colors: p.colors.map(c => { const k = `${p.id}:${c.id}`;
       return { id: c.id, name: c.name_en, soldOut: !!c.sold_out || lv[k] === 0, ...(lv[k] !== undefined ? { left: lv[k] } : {}) }; }) } : {}) };
   return out;
 }
 // The shape the shop's pages use.
-export const shopProduct = (p, lv = {}) => ({ out: (!(Array.isArray(p.colors) && p.colors.length) && lv[p.id] === 0) || undefined, id: p.id, cat: p.cat, sub: p.sub || undefined, img: p.img, fit: p.fit, price: p.price_fils, brand: p.brand || undefined,
+export const shopProduct = (p, lv = {}, nc = []) => ({ noCode: nc.includes(p.id) || undefined, out: (!(Array.isArray(p.colors) && p.colors.length) && lv[p.id] === 0) || undefined, id: p.id, cat: p.cat, sub: p.sub || undefined, img: p.img, fit: p.fit, price: p.price_fils, brand: p.brand || undefined,
   name: { en: p.name_en, ar: p.name_ar }, kind: { en: p.kind_en || "", ar: p.kind_ar || "" }, what: { en: p.what_en || "", ar: p.what_ar || "" },
   desc: { en: p.desc_en || "", ar: p.desc_ar || "" }, facts: Array.isArray(p.facts) && p.facts.length ? p.facts : undefined,
   colors: Array.isArray(p.colors) && p.colors.length ? p.colors.map(c => ({ id: c.id, name: { en: c.name_en, ar: c.name_ar }, hex: c.hex, trim: c.trim || undefined, img: c.img || undefined, out: !!c.sold_out || lv[`${p.id}:${c.id}`] === 0 })) : undefined });

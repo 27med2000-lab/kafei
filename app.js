@@ -78,14 +78,14 @@ en:{menu:"Menu",skip:"Skip to content",nav_home:"Home",nav_shop:"Shop",nav_deliv
   nav_faq:"Questions", faq_h:"Questions", faq_lead:"What people ask us most. Anything else, ask us on WhatsApp.",
   fq_del:"How much is delivery, and when will it arrive?", fa_del:d=>`${d}. Order before 2 pm and it reaches the Capital and Hawalli the same day. Somewhere else in Kuwait? Message us and we'll tell you the day for your area.`,
   fq_pay:"How can I pay?", fa_pay:()=>[CONFIG.pay.online!==false&&"KNET, Visa or Mastercard, or Apple Pay. You pay on MyFatoorah's secure page, so we never see your card details.",CONFIG.pay.cod&&"You can also pay cash on delivery."].filter(Boolean).join(" ")||"KNET, Visa or Mastercard, or Apple Pay.",
-  fq_code:"Is there a discount code?", fa_code:c=>`Yes. Use ${c} at checkout for 10% off the items in your first order. It doesn't cover delivery, and works once per customer.`,
+  fq_code:"Is there a discount code?", fa_code:(c,x)=>`Yes. Use ${c} at checkout for 10% off the items in your first order. It doesn't cover delivery, and works once per customer.${x?" A few products are left out, and their page says so.":""}`,
   fq_track:"How will I know my order is on its way?", fa_track:"We send delivery updates by WhatsApp to the mobile number you give at checkout.",
   fq_return:"Can I return or exchange something?", fa_return:"Yes, within 14 days of delivery, if it's unused, in its original packaging and has all its parts. Coffee beans and drip bags can't be returned once delivered, unless we sent the wrong item or it arrived damaged. If you return something because you changed your mind, the delivery fee isn't refunded.",
   fq_damaged:"What if my order arrives damaged or wrong?", fa_damaged:"Tell us within 48 hours of delivery and send a photo. We collect it at no cost and send a replacement, or refund you in full, delivery included. This covers coffee too.",
   fq_which:"I'm not sure which one to buy.", fa_which:"Tell us what you drink and how much space you have on your counter. We'll tell you honestly, even if it's the cheaper one.",
   fq_contact:"How do I reach you?", fa_contact:p=>`WhatsApp <bdi dir="ltr" class="num">${p}</bdi>, or email <a href="mailto:info@kafeikw.com">info@kafeikw.com</a>.`,
   faq_returns_link:"Read the full returns policy",
-  promo_t:"Launch offer: 10% off your first order with code", promo_copied:c=>`Code ${c} copied. Paste it at checkout.`, promo_copy:c=>`Copy code ${c}`, wa_open:"Message on WhatsApp", copy:"Copy number", copied:"Number copied", copy_fail:"Select the number to copy it",
+  no_code:"Discount codes don't apply to this product.", code_none:"Discount codes don't apply to the items in your cart.", code_skip:n=>`It doesn't apply to ${n}.`, promo_t:"Launch offer: 10% off your first order with code", promo_copied:c=>`Code ${c} copied. Paste it at checkout.`, promo_copy:c=>`Copy code ${c}`, wa_open:"Message on WhatsApp", copy:"Copy number", copied:"Number copied", copy_fail:"Select the number to copy it",
   shop_h:"Shop", home:"Home",
   f_about:"كفي means enough. With a shadda, كفّي, it means my palm: a cup that is exactly enough, held in your hand.",
   f_shop:"Shop", f_help:"Help", f_imprint:"Kafei, Kuwait. Prices in Kuwaiti dinar.", f_credits:"Brewing footage:",
@@ -134,14 +134,14 @@ ar:{menu:"القائمة",skip:"انتقل إلى المحتوى",nav_home:"ال
   nav_faq:"الأسئلة", faq_h:"أسئلة شائعة", faq_lead:"أكثر الأسئلة اللي توصلنا. عندك سؤال ثاني؟ اسألنا على واتساب.",
   fq_del:"كم التوصيل، ومتى يوصل طلبي؟", fa_del:d=>`${d}. اطلب قبل 2 الظهر ويوصلك بنفس اليوم في العاصمة وحولي. في منطقة ثانية بالكويت؟ راسلنا ونقولك يوم التوصيل لمنطقتك.`,
   fq_pay:"شلون أدفع؟", fa_pay:()=>[CONFIG.pay.online!==false&&"كي نت، فيزا أو ماستركارد، أو Apple Pay. الدفع يكون على صفحة ماي فاتورة الآمنة، فإحنا ما نشوف بيانات بطاقتك.",CONFIG.pay.cod&&"وتقدر بعد تدفع كاش عند الاستلام."].filter(Boolean).join(" ")||"كي نت، فيزا أو ماستركارد، أو Apple Pay.",
-  fq_code:"فيه كود خصم؟", fa_code:c=>`إي. استخدم <bdi dir="ltr">${c}</bdi> عند إتمام الطلب وتحصل خصم 10% على المنتجات في أول طلب. ما يشمل التوصيل، ويُستخدم مرة وحدة لكل عميل.`,
+  fq_code:"فيه كود خصم؟", fa_code:(c,x)=>`إي. استخدم <bdi dir="ltr">${c}</bdi> عند إتمام الطلب وتحصل خصم 10% على المنتجات في أول طلب. ما يشمل التوصيل، ويُستخدم مرة وحدة لكل عميل.${x?" وفيه منتجات قليلة مستثناة، ومكتوب هذا في صفحتها.":""}`,
   fq_track:"شلون أعرف إن طلبي بالطريق؟", fa_track:"نرسل لك تحديثات التوصيل عبر واتساب على الرقم اللي تكتبه عند الطلب.",
   fq_return:"أقدر أرجّع أو أبدّل؟", fa_return:"إي، خلال 14 يوم من التوصيل، إذا المنتج غير مستخدم وبتغليفه الأصلي ومعه كل قطعه. البن وأكياس القهوة المقطرة ما تنرجع بعد التوصيل، إلا إذا أرسلنا لك منتج غلط أو وصلك تالف. وإذا رجّعت شي لأنك غيّرت رايك، رسوم التوصيل ما تنرد.",
   fq_damaged:"وإذا وصلني الطلب تالف أو غلط؟", fa_damaged:"بلّغنا خلال 48 ساعة من التوصيل مع صورة. نستلمه منك مجانًا ونرسل لك بديل، أو نرجع لك المبلغ كامل مع التوصيل. ويشمل هذا القهوة بعد.",
   fq_which:"محتار شنو أشتري.", fa_which:"قول لنا شنو تشرب وكم المساحة عندك في المطبخ، وبنقولك بصراحة، حتى لو الأرخص.",
   fq_contact:"شلون أتواصل معاكم؟", fa_contact:p=>`واتساب <bdi dir="ltr" class="num">${p}</bdi>، أو إيميل <a href="mailto:info@kafeikw.com">info@kafeikw.com</a>.`,
   faq_returns_link:"اقرأ سياسة الإرجاع كاملة",
-  promo_t:"عرض الافتتاح: خصم 10% على أول طلب بالكود", promo_copied:c=>`تم نسخ الكود ${c}. الصقه عند إتمام الطلب.`, promo_copy:c=>`انسخ الكود ${c}`, wa_open:"راسلنا عبر واتساب", copy:"انسخ الرقم", copied:"تم نسخ الرقم", copy_fail:"حدّد الرقم لنسخه",
+  no_code:"أكواد الخصم ما تنطبق على هذا المنتج.", code_none:"أكواد الخصم ما تنطبق على المنتجات اللي في سلتك.", code_skip:n=>`ما ينطبق على ${n}.`, promo_t:"عرض الافتتاح: خصم 10% على أول طلب بالكود", promo_copied:c=>`تم نسخ الكود ${c}. الصقه عند إتمام الطلب.`, promo_copy:c=>`انسخ الكود ${c}`, wa_open:"راسلنا عبر واتساب", copy:"انسخ الرقم", copied:"تم نسخ الرقم", copy_fail:"حدّد الرقم لنسخه",
   shop_h:"المتجر", home:"الرئيسية",
   f_about:"كفي تعني: يكفي. وبالشدّة، كفّي، تعني راحة يدي: كوب يكفي تمامًا، تحمله في يدك.",
   f_shop:"المتجر", f_help:"المساعدة", f_imprint:"كفي، الكويت. الأسعار بالدينار الكويتي.", f_credits:"لقطات التحضير:",
@@ -292,7 +292,7 @@ function viewProduct(p){
   return `<div class="wrap page-head slim">${crumbs([["home",t("home")],["shop-"+c.id,L(c.name)],["",L(p.name)]])}</div>
   <div class="wrap pdp"><div class="stage-col">${vessel(shown,true,'data-pourin')}${detailTiles(p,sel)}</div>
     <div class="copy"><h1>${esc(L(p.name))}</h1>${arName(p.name)}<p class="kind">${esc(L(p.kind))}</p><p class="what">${esc(L(p.what))}</p>
-    ${swatches(p,sel)}${allOut?`<p class="desc">${t(hasC?"all_sold":"one_sold")}</p>`:p.price==null?`<p class="desc">${t("price_soon")}</p>`:`<p class="price num">${money(p.price)}</p>`}${acts}<p class="desc">${esc(L(p.desc))}</p>${facts}<p><a class="textlink" href="#shop-${c.id}">${t("back")} ${esc(L(c.name))}</a></p></div></div>`;
+    ${swatches(p,sel)}${allOut?`<p class="desc">${t(hasC?"all_sold":"one_sold")}</p>`:p.price==null?`<p class="desc">${t("price_soon")}</p>`:`<p class="price num">${money(p.price)}</p>`}${acts}${p.noCode&&CONFIG.promo?`<p class="desc nocode">${t("no_code")}</p>`:""}<p class="desc">${esc(L(p.desc))}</p>${facts}<p><a class="textlink" href="#shop-${c.id}">${t("back")} ${esc(L(c.name))}</a></p></div></div>`;
 }
 function viewDelivery(){
   return `<div class="wrap page-head">${crumbs([["home",t("home")],["",t("deliv_page_h")]])}<h1 data-rise>${t("deliv_page_h")}</h1><p class="lead">${t("deliv_big")}</p></div>
@@ -304,7 +304,7 @@ function viewDelivery(){
 function viewFaq(){
   const qa=[
     ["fq_del",()=>t("fa_del",delLine())],["fq_pay",()=>t("fa_pay")],
-    ...(CONFIG.promo?[["fq_code",()=>t("fa_code",CONFIG.promo)]]:[]),
+    ...(CONFIG.promo?[["fq_code",()=>t("fa_code",CONFIG.promo,P.some(p=>p.noCode))]]:[]),
     ["fq_track",()=>t("fa_track")],["fq_return",()=>t("fa_return")],["fq_damaged",()=>t("fa_damaged")],
     ["fq_which",()=>t("fa_which")],["fq_contact",()=>t("fa_contact",CONFIG.phoneDisplay)]];
   return `<div class="wrap page-head">${crumbs([["home",t("home")],["",t("faq_h")]])}<h1 data-rise>${t("faq_h")}</h1><p class="lead">${t("faq_lead")}</p></div>
@@ -947,7 +947,10 @@ function field(id,label,o={}){ const req=o.req!==false;
   return `<div class="f ${o.full?"full":""}"><label for="${id}">${label}${req?' <span class="req" aria-hidden="true">*</span>':""}</label>${o.type==="textarea"?`<textarea id="${id}"></textarea>`:`<input id="${id}" type="text" ${req?'required aria-required="true"':""} ${o.auto?`autocomplete="${o.auto}"`:""} ${o.mode?`inputmode="${o.mode}"`:""}>`}<p class="err" id="${id}-err" hidden></p></div>`; }
 /* ===== discount code (checked again by the server when paying) ===== */
 let promo=null;
-const disc=s=>!promo||!s?0:promo.kind==="percent"?Math.round(s*promo.value/100):Math.min(promo.value,s);
+/* a code only counts the products it applies to (the owner can mark some "no discount codes") */
+const codeSub=()=>cart.reduce((a,l)=>{ const p=byId[l.id]; return a+(p&&!p.noCode&&p.price!=null?p.price*l.qty:0); },0);
+const skipNames=()=>[...new Set(cart.filter(l=>byId[l.id]&&byId[l.id].noCode).map(l=>L(byId[l.id].name)))];
+const disc=s=>{ if(!promo||!s) return 0; const b=Math.min(codeSub(),s); return promo.kind==="percent"?Math.round(b*promo.value/100):Math.min(promo.value,b); };
 const promoLabel=p=>p.kind==="percent"?`${p.value}%`:money(p.value);
 const coTotals=(s,f)=>`<dt>${t("subtotal")}</dt><dd class="num">${money(s)}</dd>${promo?`<dt>${esc(t("code_line",promo.code))}</dt><dd class="num">−${money(disc(s))}</dd>`:""}<dt>${t("delivery")}</dt><dd>${f?money(f):t("free")}</dd><dt class="grand">${t("total")}</dt><dd class="grand num">${money(s-disc(s)+f)}</dd>`;
 /* the payment choices the owner switched on (all of them on a page with no server) */
@@ -962,7 +965,8 @@ async function applyPromo(){
   b.disabled=true;
   try{ const r=await fetch("/api/discount",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code,phone:($("#phone")||{}).value||"",sub:sub()})});
     const d=await r.json().catch(()=>({}));
-    if(r.ok&&d.code){ promo=d; m.textContent=t("code_on",d.code,promoLabel(d)); coRefresh(); }
+    if(r.ok&&d.code&&!codeSub()) m.textContent=t("code_none");
+    else if(r.ok&&d.code){ promo=d; const sk=skipNames(); m.textContent=t("code_on",d.code,promoLabel(d))+(sk.length?" "+t("code_skip",sk.join(lang==="ar"?"، ":", ")):""); coRefresh(); }
     else m.textContent=d.message||t("code_fail");
   }catch(e){ m.textContent=t("code_fail"); }
   b.disabled=false;
