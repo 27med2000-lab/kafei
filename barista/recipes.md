@@ -364,7 +364,7 @@ Start: single-wall double basket, built-in grinder level 14, then adjust. Machin
 | Bean | Dose | Shot out | Time | Brew temp | Grind start | Why |
 |---|---|---|---|---|---|---|
 | Milky Cat | 16 g | 32 g (1:2) | 25–30 s | 93 °C | 14 | Medium-dark, made for milk: a classic 1:2 gives chocolate and caramel body |
-| Toffy Cake | 16 g | 32 g (1:2) | 25–30 s | 93 °C | 14 | Listed as an espresso bean; roast and notes [check the bag] |
+| Toffee Cake | 16 g | 32 g (1:2) | 25–30 s | 92 °C | 14 | Medium to dark blend; caramel, nutty, chocolate (bag label, `010_sias_photos.sql`). Full card below |
 | Cattopia | 16 g | 36 g (1:2.25) | 27–32 s | Hottest your machine allows, up to 95 °C | 12 | Medium-light: longer shot and more heat for sweetness; the facts say "smooth as espresso" |
 | Kyoho Field | 16 g | 38 g (1:2.4) | 27–32 s | Hottest your machine allows, up to 95 °C | 12 | Medium-light, "a fruity espresso": longer shot keeps the grape clear, not sour |
 
@@ -515,3 +515,24 @@ Scaled down at the owner's request. A smaller bed drains faster, so the grind go
 - Serving: warm cup, drink after 3–5 minutes (about 60 °C)
 - Expected taste: sweeter and rounder than the V60 version; grape juice, flowers, softer lime, creamy finish
 - Fix it: sour or thin (done before 2:20) → 3 numbers finer (Q Air 2 clicks) · bitter or dry (past 3:10) → 3 numbers coarser, or 91 °C · weak → 16 g · flat → 52/38 first pours
+
+### 12 December 2026 — Toffee Cake espresso, Sage Barista Touch
+Facts (bag label, `supabase/010_sias_photos.sql`): caramel, nutty, chocolate · blend · medium to dark · roasted 2 Nov 2026 · made for espresso. Origin, variety, altitude: [check the bag].
+Why these numbers: a medium-dark blend extracts easily, so a classic 1:2 at a slightly cooler 92 °C keeps caramel sweetness without roasty bitterness, especially with the owner's magnesium-rich water.
+
+- Coffee: 16 g, single-wall double basket (54 mm). Built-in grinder, start at level 14 (Sage's suggested start) (estimate)
+- Puck: break up clumps (WDT tool or a toothpick), level, tamp firmly and flat
+- Water: Rawdatain Brew Water in the tank, 92 °C if your machine lets you set it
+- Shot: 32 g out (1:2) in 25–30 s from pressing start
+
+| Time | Step | What you should see |
+|---|---|---|
+| 0:00 | Press the double-shot button (or manual) | Machine pre-infuses |
+| about 0:06–0:10 | First drops | Dark brown, slow drips |
+| 0:10–0:25 | Main flow | Steady thin stream like warm honey, golden-brown |
+| 0:25–0:30 | Stop at 32 g on the scale | Stream turns pale (blonding): stop |
+
+- Serving: drink within 1–2 minutes, stir the crema in first
+- Expected taste: caramel, toasted nuts, dark chocolate, syrupy body
+- Fix it: sour or fast (under 25 s) → 1 grind level finer · bitter or slow (over 30 s) → 1 level coarser · weak or thin → 17 g in · flat or heavy → 36 g out
+- Milk drinks: flat white = shot + 110 g milk steamed to about 60 °C · iced latte = shot over 150 g cold milk and 4 large ice cubes
