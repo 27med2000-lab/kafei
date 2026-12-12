@@ -99,3 +99,9 @@ EXPORT
 - Kling 2.5 Turbo Pro, 5 s each: `drafts/shot1-v3-kafei-9x16.mp4` (slow arc/push-in), `drafts/shot2-v2-kafei-9x16.mp4` (macro push-in, frost; best), `drafts/shot3-v2-kafei-9x16.mp4` (door opens, vapour; the basket tips forward with the door at the end and there are small fake marks on the door edge, so use about the first 3.5 s).
 - Shot 4 (`drafts/shot4-kling3pro-9x16.mp4`) already matches: dark background, walnut, warm light.
 - Final set for the CapCut edit: shot1-v3, shot2-v2, shot3-v2, shot4.
+
+## Shot 2 fix (2026-12-12): $0.26
+- Owner: in shot2-v2 the machine stretched taller during the push-in (from ~1.5 s).
+- Fix: start + end frame. End frame `refs/end-shot2-closeup-9x16.jpg` is a free local crop/zoom of `refs/start-kafei-style-v2-9x16.png`, so the proportions are exact.
+- Kling 2.1 Pro on MuAPI failed (provider error, refunded). Used Seedance 1.5 Pro i2v with last_image, 1080p, 5 s, $0.26 -> `drafts/shot2-v3-kafei-9x16.mp4` (1088x1888). Window stays wide, no stretching.
+- Owner (next): in shot 3 the basket must stay inside while only the door opens.
