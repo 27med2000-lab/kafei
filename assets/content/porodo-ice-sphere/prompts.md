@@ -126,3 +126,6 @@ shot1-v3-kafei, shot2-v3-kafei, shot3-v3-kafei, shot4-kling3pro (all in `drafts/
 - What changed vs v1: 10 cuts of 0.8-1.9 s using only clean seconds of each AI shot; cold open on the splash; cut on action (door, sphere drop); punch-ins on wrappers; speed ramp on the impact (0.55x); dip cuts into the product card and end card; one shared grain + light vignette on all footage (media-treatment); the REAL studio photo of the Porodo on a cream card; plain copy, left-aligned editorial type with a crema rule; real foley sounds on every action.
 - Copy: "Round ice for iced coffee." / "ثلج دائري لقهوتك المثلجة"; "PORODO Ice Sphere Maker" / "صانعة كرات الثلج"; "Ready when you are." / "جاهزة متى ما تبي"; "Pour. Drop. Sip." / "اسكب. ضيف. استمتع."; end card as v1.
 - Sounds: Openverse (CC0 + CC BY) - credits in `edit-v2/assets/sfx/CREDITS.md`; put them in the post caption or a comment. No music (none clearly licensed): add Instagram music when posting.
+
+## Owner verdict (2026-12-12)
+- v1 is better. v2 felt random (jumped back and forth between scenes) and glitchy (too many cuts, punch-ins, dip flashes, artificial slow-motion, 24 fps footage rendered at 30 fps). Lesson: for AI product footage keep a linear story with few, longer shots; don't over-cut.
