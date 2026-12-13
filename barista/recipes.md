@@ -572,3 +572,8 @@ What changes and why: very high altitude and "aromatic" notes call for the two-t
 - Serving: chilled glass, 2–3 large cubes, drink within 10 minutes
 - Expected taste: perfumed and juicy, red berries and grape, clean finish
 - Fix it: sour or thin (under 2:20) → 3 numbers finer (Q Air 2 clicks) · boozy, bitter or dry → last pour 78 °C, then first pours 92 °C · weak → 21 g · flat → first pours 96 °C
+
+### 13 December 2026 — Toffee Cake espresso feedback (owner)
+- Result: shot ran fast, little to no crema. Machine, setting, dose, shot weight, time and taste: [asked the owner].
+- Diagnosis: fast = grind too coarse for this dose (main cause). Low crema = partly the same, partly bean age: roasted 2 Nov 2026, now 41 days, so less CO2 is left for crema even on a good shot. Judge by time and taste, not crema.
+- Next change (one only): grind finer. E55 Pro: under 15 s → 5 numbers finer; 15–25 s → 2–3 numbers finer. Q Air: 2 clicks / 1 click. Barista Touch: 2 levels / 1 level finer. Keep dose 18 g (TK03 Max) or 16 g (Barista Touch), tamp firm and flat.
