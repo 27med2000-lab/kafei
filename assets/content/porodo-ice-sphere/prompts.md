@@ -152,3 +152,10 @@ shot1-v3-kafei, shot2-v3-kafei, shot3-v3-kafei, shot4-kling3pro (all in `drafts/
 - Door shot (shot3) wrapped in #w-shot3: starts at scale 2.03, x 176, y -268 (measured so its first frame matches the close-up's last frame: invisible cut), holds 0.85 s while the door opens, then pulls back to full frame over 2.1 s (power2.inOut). Shot3 slot 6.5-10.5 s (+0.75 s); everything after moved +0.75 s; total 17.75 s.
 - "PORODO Ice Sphere Maker" text moved to 8.75-10.5 s (after the pull-back) so it doesn't cover the control panel.
 - `final/porodo-reel-v5-9x16.mp4` -> EffectCraft `effectcraft/porodo-v5-fx.ecproj` (glow 3-6.5 s, logo sweep 15.35-16.6 s, no shake) -> `final/porodo-reel-v5-effectcraft-9x16.mp4`; music options remixed at 17.75 s (`final/sound-option-*.mp4`).
+
+## v6 FINAL (2026-12-13)
+- Light streak on the end card removed (EffectCraft: glow only). New shot 4 `drafts/shot4-v2-one-sphere-9x16.mp4`: start frame `refs/start-shot4-no-ice-9x16.png` (Nano Banana Pro edit removing the 2 ice balls, $0.12) + Seedance 1.5 Pro i2v ($0.26): one sphere drops, splashes, floats; nothing melts.
+- Ice drop sound: "Water + ice cube 1" by giddster (CC0) at the impact + "Ice in glass 2" by SDLx (CC BY 3.0) clink; old splash at 30% under it; bass thud removed.
+- Music scrapped by the owner (music options deleted). Add Instagram music when posting if wanted.
+- FINAL: `final/porodo-reel-v6-effectcraft-9x16.mp4` (17.75 s, 1080x1920, 24 fps). Total AI spend on the project: $5.18.
+- Sound credits for the caption (CC BY): davethetech (door/pour set from v2 not used now), SDLx "Ice in glass 2", original_sound "Whoosh Simpler", see `edit-v3/assets/sfx/CREDITS.md`.
