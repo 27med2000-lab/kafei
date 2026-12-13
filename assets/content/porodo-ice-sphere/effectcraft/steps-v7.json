@@ -1,0 +1,126 @@
+[
+ {
+  "command": "comp.open",
+  "params": {
+   "comp": "v7"
+  }
+ },
+ {
+  "command": "layer.newAdjustment",
+  "params": {
+   "name": "Ice glow"
+  }
+ },
+ {
+  "command": "layer.timing",
+  "params": {
+   "layers": [
+    "Ice glow"
+   ],
+   "start": 0,
+   "in": 3.0,
+   "out": 6.5
+  }
+ },
+ {
+  "command": "effect.apply",
+  "params": {
+   "effect": "Glow",
+   "layers": [
+    "Ice glow"
+   ]
+  }
+ },
+ {
+  "command": "prop.set",
+  "params": {
+   "layer": "Ice glow",
+   "path": "effects/#1/threshold",
+   "value": 78
+  }
+ },
+ {
+  "command": "prop.set",
+  "params": {
+   "layer": "Ice glow",
+   "path": "effects/#1/radius",
+   "value": 45
+  }
+ },
+ {
+  "command": "prop.addKey",
+  "params": {
+   "layer": "Ice glow",
+   "path": "effects/#1/intensity",
+   "time": 3.0,
+   "timeBase": "comp",
+   "value": 0.15
+  }
+ },
+ {
+  "command": "prop.addKey",
+  "params": {
+   "layer": "Ice glow",
+   "path": "effects/#1/intensity",
+   "time": 4.6,
+   "timeBase": "comp",
+   "value": 0.55
+  }
+ },
+ {
+  "command": "prop.addKey",
+  "params": {
+   "layer": "Ice glow",
+   "path": "effects/#1/intensity",
+   "time": 6.45,
+   "timeBase": "comp",
+   "value": 0.35
+  }
+ },
+ {
+  "command": "prop.set",
+  "params": {
+   "layer": "Ice glow",
+   "path": "effects/#1/threshold",
+   "value": 88
+  }
+ },
+ {
+  "command": "prop.set",
+  "params": {
+   "layer": "Ice glow",
+   "path": "effects/#1/radius",
+   "value": 28
+  }
+ },
+ {
+  "command": "prop.set",
+  "params": {
+   "layer": "Ice glow",
+   "path": "effects/#1/intensity",
+   "time": 3.0,
+   "timeBase": "comp",
+   "value": 0.05
+  }
+ },
+ {
+  "command": "prop.set",
+  "params": {
+   "layer": "Ice glow",
+   "path": "effects/#1/intensity",
+   "time": 4.6,
+   "timeBase": "comp",
+   "value": 0.22
+  }
+ },
+ {
+  "command": "prop.set",
+  "params": {
+   "layer": "Ice glow",
+   "path": "effects/#1/intensity",
+   "time": 6.45,
+   "timeBase": "comp",
+   "value": 0.15
+  }
+ }
+]

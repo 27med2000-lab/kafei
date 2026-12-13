@@ -159,3 +159,8 @@ shot1-v3-kafei, shot2-v3-kafei, shot3-v3-kafei, shot4-kling3pro (all in `drafts/
 - Music scrapped by the owner (music options deleted). Add Instagram music when posting if wanted.
 - FINAL: `final/porodo-reel-v6-effectcraft-9x16.mp4` (17.75 s, 1080x1920, 24 fps). Total AI spend on the project: $5.18.
 - Sound credits for the caption (only these two are CC BY in v6; the rest are CC0): "Whoosh Simpler" by original_sound (CC BY 3.0) and "Ice in glass 2" by SDLx (CC BY 3.0), both on freesound.org.
+
+## v7 FINAL, teaser (2026-12-13)
+- End card changed to "Coming soon" / "قريباً" (bigger type), Kafei logo + @kafei_kw kept; website line removed (owner: shop not open yet; a launch video comes later).
+- `final/porodo-reel-v7-coming-soon-9x16.mp4` (17.75 s, glow only, no music). This is the one to post.
+- For the launch video later: reuse `edit-v3/` and change the end card to price + "Order now, link in bio" / "اطلب الحين، الرابط في البايو".
