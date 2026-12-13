@@ -17,7 +17,7 @@ export const FREE_OVER = CATALOGUE._delivery.freeOverFils;
 export const FEE = CATALOGUE._delivery.feeFils;
 // The delivery price: the owner sets it in the dashboard (shop_settings, key "delivery"); prices.json is the fallback.
 let delCache = null, delAt = 0;
-export function forgetDelivery() { delCache = null; payCache = null; hideCache = null; ncCache = null; }
+export function forgetDelivery() { delCache = null; payCache = null; hideCache = null; ncCache = null; bunCache = null; }
 // How customers can pay (shop_settings, key "payments"): online (KNET, card, Apple Pay) and/or cash on delivery.
 let payCache = null, payAt = 0;
 export async function paySettings() {
@@ -38,6 +38,31 @@ export async function noCodeIds() {
   const v = r && r.ok && Array.isArray(r.data) && r.data[0] && r.data[0].value;
   ncCache = v && Array.isArray(v.products) ? v.products.filter(x => typeof x === "string") : [];
   ncAt = Date.now(); return ncCache;
+}
+// Bundles (shop_settings, key "bundles", value {bundleId: [{id, qty}]}): a bundle is a normal product whose
+// sale also takes stock from each bag inside it. Discount codes never apply to a bundle's price.
+let bunCache = null, bunAt = 0;
+export async function bundleDefs() {
+  if (!supaOn()) return {};
+  if (bunCache && Date.now() - bunAt < 30000) return bunCache;
+  const r = await supa("GET", "/rest/v1/shop_settings?key=eq.bundles&select=value").catch(() => null);
+  const v = r && r.ok && Array.isArray(r.data) && r.data[0] && r.data[0].value;
+  const out = {};
+  if (v && typeof v === "object") for (const [id, parts] of Object.entries(v)) {
+    if (!Array.isArray(parts)) continue;
+    const ok = parts.filter(x => x && typeof x.id === "string" && x.id !== id).map(x => ({ id: x.id, qty: Math.max(1, Math.floor(Number(x.qty) || 1)) }));
+    if (ok.length) out[id] = ok;
+  }
+  bunCache = out; bunAt = Date.now(); return bunCache;
+}
+// What a bundle holds, priced and counted from the product rows: {parts:[{id,qty,name,name_ar,img,price,left}], separate, left}
+export function bundleInfo(id, defs, byId, lv) {
+  const d = defs[id]; if (!d) return null;
+  const parts = d.filter(x => byId[x.id]).map(x => ({ id: x.id, qty: x.qty, name: byId[x.id].name_en, name_ar: byId[x.id].name_ar, img: byId[x.id].img, price: byId[x.id].price_fils, left: lv[x.id] }));
+  if (!parts.length) return null;
+  const separate = parts.every(x => x.price != null) ? parts.reduce((s, x) => s + x.price * x.qty, 0) : null;
+  const caps = [lv[id], ...parts.map(x => (typeof x.left === "number" ? Math.floor(x.left / x.qty) : undefined))].filter(n => typeof n === "number");
+  return { parts, separate, left: caps.length ? Math.max(0, Math.min(...caps)) : undefined };
 }
 // Categories the owner has hidden (shop_settings, key "categories", value {hidden:[ids]}). A hidden category and every
 // product in it disappear from the shop, its pages, the sitemap and checkout. Nothing is hidden when the database is off.
@@ -158,7 +183,9 @@ export const stockKey = it => (it && it.color ? `${it.id}:${it.color}` : it && i
 export async function adjustStock(items, sign) {
   if (!supaOn() || !Array.isArray(items) || !items.length) return false;
   try {
-    const r = await supa("POST", "/rest/v1/rpc/adjust_stock", { p_items: items.map(it => ({ key: stockKey(it), qty: Math.max(0, Math.floor(Number(it.qty) || 0)) })), p_sign: sign });
+    // a bundle line also moves the stock of each bag inside it
+    const all = items.flatMap(it => [it, ...(Array.isArray(it.contains) ? it.contains.map(c => ({ id: c.id, qty: (Number(it.qty) || 0) * (Number(c.qty) || 1) })) : [])]);
+    const r = await supa("POST", "/rest/v1/rpc/adjust_stock", { p_items: all.map(it => ({ key: stockKey(it), qty: Math.max(0, Math.floor(Number(it.qty) || 0)) })), p_sign: sign });
     if (!r.ok) console.error("stock update failed", r.status, r.data);
     return r.ok;
   } catch (e) { console.error("stock update failed", e.message); return false; }
@@ -186,7 +213,7 @@ export function buildOrder(b, cat = CATALOGUE) {
   if (!/^[4569]\d{7}$/.test(phone)) return bad("phone", "Enter an 8-digit Kuwaiti mobile number.");
   const name = clean(b.customer?.name, 50);
   if (name.length < 2) return bad("name", "Enter your full name.");
-  let sub = 0, codeSub = 0; const products = [], lines = [], items = [];   // codeSub: the part a discount code can apply to
+  let sub = 0, codeSub = 0; const products = [], lines = [], items = [], need = {};   // codeSub: the part a discount code can apply to
   for (const l of Array.isArray(b.items) ? b.items : []) {
     const p = cat[l?.id]; const q = Math.floor(Number(l?.qty));
     if (!p || typeof p !== "object" || !("price" in p) || String(l.id).startsWith("_")) return bad("item", "One product in the cart is not in our list.");
@@ -199,14 +226,19 @@ export function buildOrder(b, cat = CATALOGUE) {
       if (color.soldOut) return bad("color", `${p.name} in ${color.name} is sold out. Choose another colour.`);
       label = `${p.name} (${color.name})`;
     } else if (l.color) return bad("color", `${p.name} doesn't come in colours.`);
+    if (Array.isArray(p.parts) && p.parts.length) label = `${p.name} (${p.parts.map(x => (x.qty > 1 ? `${x.qty} × ` : "") + x.name).join(" + ")})`;
     const left = color ? color.left : p.left;
-    if (left === 0 || (!color && p.soldOut)) return bad("stock", `${label} is sold out.`);
-    if (typeof left === "number" && q > left) return bad("stock", `Only ${left} of ${label} left. Lower the quantity.`);
+    if (left === 0 || (!color && p.soldOut)) return bad("stock", `${p.name} is sold out.`);
+    if (typeof left === "number" && q > left) return bad("stock", `Only ${left} of ${p.name} left. Lower the quantity.`);
+    // bags asked for across the whole cart: single bags plus the bags inside bundles
+    if (Array.isArray(p.parts)) for (const x of p.parts) { const n = need[x.id] || (need[x.id] = { qty: 0, left: x.left, name: x.name }); n.qty += q * x.qty; if (typeof x.left === "number") n.left = x.left; }
+    else if (!color) { const n = need[l.id] || (need[l.id] = { qty: 0, left, name: p.name }); n.qty += q; if (typeof left === "number") n.left = left; }
     sub += p.price * q; if (!p.noCode) codeSub += p.price * q;
     products.push({ name: label, description: label, price: Number(money(p.price)), quantity: q });
     lines.push(`${q} x ${label}`);
-    items.push({ id: l.id, ...(color ? { color: color.id } : {}), name: label, qty: q, price_fils: p.price });
+    items.push({ id: l.id, ...(color ? { color: color.id } : {}), name: label, qty: q, price_fils: p.price, ...(Array.isArray(p.parts) ? { contains: p.parts.map(x => ({ id: x.id, qty: x.qty, name: x.name })) } : {}) });
   }
+  for (const n of Object.values(need)) if (typeof n.left === "number" && n.qty > n.left) return bad("stock", n.left > 0 ? `Only ${n.left} of ${n.name} left for everything in your cart. Lower a quantity.` : `${n.name} is sold out, so part of your cart can't be sent.`);
   if (!products.length) return bad("empty", "The cart is empty.");
   const dl = cat._delivery || { feeFils: FEE, freeOverFils: FREE_OVER };
   const fee = dl.freeOverFils && sub >= dl.freeOverFils ? 0 : dl.feeFils;   // freeOverFils null: delivery is always charged
@@ -304,15 +336,22 @@ export async function getCatalogue() {
   const rows = await productRows().catch(() => null);
   if (!rows) return CATALOGUE;
   const out = { _delivery: await deliverySettings() };
-  const lv = await stockLevels(), hide = await hiddenCats(), nc = await noCodeIds();
-  for (const p of rows) if (p.visible && !hide.includes(p.cat)) out[p.id] = { name: p.name_en, price: p.price_fils, ...(nc.includes(p.id) ? { noCode: true } : {}),
+  const lv = await stockLevels(), hide = await hiddenCats(), nc = await noCodeIds(), bd = await bundleDefs(), byId = Object.fromEntries(rows.map(r => [r.id, r]));
+  for (const p of rows) if (p.visible && !hide.includes(p.cat)) {
+    const bi = bundleInfo(p.id, bd, byId, lv);
+    out[p.id] = { name: p.name_en, price: p.price_fils, ...(nc.includes(p.id) || bi ? { noCode: true } : {}),
     ...(lv[p.id] !== undefined ? { left: lv[p.id], soldOut: lv[p.id] === 0 } : {}),
     ...(Array.isArray(p.colors) && p.colors.length ? { colors: p.colors.map(c => { const k = `${p.id}:${c.id}`;
       return { id: c.id, name: c.name_en, soldOut: !!c.sold_out || lv[k] === 0, ...(lv[k] !== undefined ? { left: lv[k] } : {}) }; }) } : {}) };
+    if (bi) Object.assign(out[p.id], { parts: bi.parts.map(x => ({ id: x.id, qty: x.qty, name: x.name, left: x.left })) },
+      bi.left !== undefined ? { left: bi.left, soldOut: bi.left === 0 } : {});
+  }
   return out;
 }
 // The shape the shop's pages use.
-export const shopProduct = (p, lv = {}, nc = []) => ({ noCode: nc.includes(p.id) || undefined, out: (!(Array.isArray(p.colors) && p.colors.length) && lv[p.id] === 0) || undefined, id: p.id, cat: p.cat, sub: p.sub || undefined, img: p.img, fit: p.fit, price: p.price_fils, brand: p.brand || undefined,
+export const shopProduct = (p, lv = {}, nc = [], bi = null) => ({ noCode: nc.includes(p.id) || !!bi || undefined,
+  bundle: bi ? { separate: bi.separate, items: bi.parts.map(x => ({ id: x.id, qty: x.qty, name: { en: x.name, ar: x.name_ar || x.name }, img: x.img })) } : undefined,
+  out: (bi ? bi.left === 0 : (!(Array.isArray(p.colors) && p.colors.length) && lv[p.id] === 0)) || undefined, id: p.id, cat: p.cat, sub: p.sub || undefined, img: p.img, fit: p.fit, price: p.price_fils, brand: p.brand || undefined,
   name: { en: p.name_en, ar: p.name_ar }, kind: { en: p.kind_en || "", ar: p.kind_ar || "" }, what: { en: p.what_en || "", ar: p.what_ar || "" },
   desc: { en: p.desc_en || "", ar: p.desc_ar || "" }, facts: Array.isArray(p.facts) && p.facts.length ? p.facts : undefined,
   colors: Array.isArray(p.colors) && p.colors.length ? p.colors.map(c => ({ id: c.id, name: { en: c.name_en, ar: c.name_ar }, hex: c.hex, trim: c.trim || undefined, img: c.img || undefined, out: !!c.sold_out || lv[`${p.id}:${c.id}`] === 0 })) : undefined });

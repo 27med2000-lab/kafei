@@ -85,7 +85,7 @@ en:{menu:"Menu",skip:"Skip to content",nav_home:"Home",nav_shop:"Shop",nav_deliv
   fq_which:"I'm not sure which one to buy.", fa_which:"Tell us what you drink and how much space you have on your counter. We'll tell you honestly, even if it's the cheaper one.",
   fq_contact:"How do I reach you?", fa_contact:p=>`WhatsApp <bdi dir="ltr" class="num">${p}</bdi>, or email <a href="mailto:info@kafeikw.com">info@kafeikw.com</a>.`,
   faq_returns_link:"Read the full returns policy",
-  no_code:"Discount codes don't apply to this product.", code_none:"Discount codes don't apply to the items in your cart.", code_skip:n=>`It doesn't apply to ${n}.`, promo_t:"Launch offer: 10% off your first order with code", promo_copied:c=>`Code ${c} copied. Paste it at checkout.`, promo_copy:c=>`Copy code ${c}`, wa_open:"Message on WhatsApp", copy:"Copy number", copied:"Number copied", copy_fail:"Select the number to copy it",
+  bundle_in:"In this set", bundle_sep:"Bought separately", bundle_save:s=>`You save ${s}`, no_code:"Discount codes don't apply to this product.", code_none:"Discount codes don't apply to the items in your cart.", code_skip:n=>`It doesn't apply to ${n}.`, promo_t:"Launch offer: 10% off your first order with code", promo_copied:c=>`Code ${c} copied. Paste it at checkout.`, promo_copy:c=>`Copy code ${c}`, wa_open:"Message on WhatsApp", copy:"Copy number", copied:"Number copied", copy_fail:"Select the number to copy it",
   shop_h:"Shop", home:"Home",
   f_about:"كفي means enough. With a shadda, كفّي, it means my palm: a cup that is exactly enough, held in your hand.",
   f_shop:"Shop", f_help:"Help", f_imprint:"Kafei, Kuwait. Prices in Kuwaiti dinar.", f_credits:"Brewing footage:",
@@ -141,7 +141,7 @@ ar:{menu:"القائمة",skip:"انتقل إلى المحتوى",nav_home:"ال
   fq_which:"محتار شنو أشتري.", fa_which:"قول لنا شنو تشرب وكم المساحة عندك في المطبخ، وبنقولك بصراحة، حتى لو الأرخص.",
   fq_contact:"شلون أتواصل معاكم؟", fa_contact:p=>`واتساب <bdi dir="ltr" class="num">${p}</bdi>، أو إيميل <a href="mailto:info@kafeikw.com">info@kafeikw.com</a>.`,
   faq_returns_link:"اقرأ سياسة الإرجاع كاملة",
-  no_code:"أكواد الخصم ما تنطبق على هذا المنتج.", code_none:"أكواد الخصم ما تنطبق على المنتجات اللي في سلتك.", code_skip:n=>`ما ينطبق على ${n}.`, promo_t:"عرض الافتتاح: خصم 10% على أول طلب بالكود", promo_copied:c=>`تم نسخ الكود ${c}. الصقه عند إتمام الطلب.`, promo_copy:c=>`انسخ الكود ${c}`, wa_open:"راسلنا عبر واتساب", copy:"انسخ الرقم", copied:"تم نسخ الرقم", copy_fail:"حدّد الرقم لنسخه",
+  bundle_in:"في هذا الطقم", bundle_sep:"إذا اشتريتها منفصلة", bundle_save:s=>`توفّر ${s}`, no_code:"أكواد الخصم ما تنطبق على هذا المنتج.", code_none:"أكواد الخصم ما تنطبق على المنتجات اللي في سلتك.", code_skip:n=>`ما ينطبق على ${n}.`, promo_t:"عرض الافتتاح: خصم 10% على أول طلب بالكود", promo_copied:c=>`تم نسخ الكود ${c}. الصقه عند إتمام الطلب.`, promo_copy:c=>`انسخ الكود ${c}`, wa_open:"راسلنا عبر واتساب", copy:"انسخ الرقم", copied:"تم نسخ الرقم", copy_fail:"حدّد الرقم لنسخه",
   shop_h:"المتجر", home:"الرئيسية",
   f_about:"كفي تعني: يكفي. وبالشدّة، كفّي، تعني راحة يدي: كوب يكفي تمامًا، تحمله في يدك.",
   f_shop:"المتجر", f_help:"المساعدة", f_imprint:"كفي، الكويت. الأسعار بالدينار الكويتي.", f_credits:"لقطات التحضير:",
@@ -292,8 +292,13 @@ function viewProduct(p){
   return `<div class="wrap page-head slim">${crumbs([["home",t("home")],["shop-"+c.id,L(c.name)],["",L(p.name)]])}</div>
   <div class="wrap pdp"><div class="stage-col">${vessel(shown,true,'data-pourin')}${detailTiles(p,sel)}</div>
     <div class="copy"><h1>${esc(L(p.name))}</h1>${arName(p.name)}<p class="kind">${esc(L(p.kind))}</p><p class="what">${esc(L(p.what))}</p>
-    ${swatches(p,sel)}${allOut?`<p class="desc">${t(hasC?"all_sold":"one_sold")}</p>`:p.price==null?`<p class="desc">${t("price_soon")}</p>`:`<p class="price num">${money(p.price)}</p>`}${acts}${p.noCode&&CONFIG.promo?`<p class="desc nocode">${t("no_code")}</p>`:""}<p class="desc">${esc(L(p.desc))}</p>${facts}<p><a class="textlink" href="#shop-${c.id}">${t("back")} ${esc(L(c.name))}</a></p></div></div>`;
+    ${swatches(p,sel)}${allOut?`<p class="desc">${t(hasC?"all_sold":"one_sold")}</p>`:p.price==null?`<p class="desc">${t("price_soon")}</p>`:`<p class="price num">${money(p.price)}</p>`}${acts}${bundleBox(p)}${p.noCode&&CONFIG.promo?`<p class="desc nocode">${t("no_code")}</p>`:""}<p class="desc">${esc(L(p.desc))}</p>${facts}<p><a class="textlink" href="#shop-${c.id}">${t("back")} ${esc(L(c.name))}</a></p></div></div>`;
 }
+/* a bundle's page: the bags inside, and what they'd cost one by one */
+function bundleBox(p){ const b=p.bundle; if(!b||!b.items) return "";
+  const save=b.separate!=null&&p.price!=null&&b.separate>p.price?b.separate-p.price:0;
+  return `<div class="bundle"><h2>${t("bundle_in")}</h2><ul>${b.items.map(x=>`<li>${x.img?`<img src="${esc(x.img)}" alt="" width="56" height="56" loading="lazy">`:`<span class="ph" aria-hidden="true"></span>`}<span>${x.qty>1?`${x.qty} × `:""}${byId[x.id]?`<a href="#p-${esc(x.id)}">${esc(L(x.name))}</a>`:esc(L(x.name))}</span></li>`).join("")}</ul>
+  ${save?`<p class="bundle-save"><span>${t("bundle_sep")} <s class="num">${money(b.separate)}</s></span> <b>${t("bundle_save",money(save))}</b></p>`:""}</div>`; }
 function viewDelivery(){
   return `<div class="wrap page-head">${crumbs([["home",t("home")],["",t("deliv_page_h")]])}<h1 data-rise>${t("deliv_page_h")}</h1><p class="lead">${t("deliv_big")}</p></div>
   <div class="wrap"><dl class="dl">${[["fx_same","fx_same_v"],["fx_fee","fx_fee_v"],["fx_pay","fx_pay_v"]].map(([a,b])=>`<div><dt>${t(a)}</dt><dd>${t(b)}</dd></div>`).join("")}</dl></div>
@@ -381,7 +386,7 @@ function viewPaid(){
   if(p.state==="paid"){
     if(cart.length){ cart=[]; saveCart(); }
     const text=(pend&&pend.wa?pend.wa+"\n":"")+`${lang==="ar"?"مدفوع":"Paid"}: ${p.method||"MyFatoorah"}, ${lang==="ar"?"رقم الدفع":"payment"} ${p.track}`;
-    if(pend&&pend.id) track("purchase",{value:pend.total,id:pend.id});
+    if(pend&&pend.id) track("purchase",{value:pend.total,id:pend.id,items:pend.items||[]});
     store.set("kafei-pending",null);
     return `<div class="wrap page-head"><h1>${esc(t("paid_h",p.order||(pend&&pend.id)||""))}</h1><p class="lead">${t("paid_p")}</p><p style="display:flex;flex-wrap:wrap;gap:10px;margin-top:28px"><a class="btn" href="${wa(text)}" target="_blank" rel="noopener">${ICON.wa}<span>${t("paid_send")}</span></a><a class="btn ghost" href="#shop"><span>${t("ok_back")}</span></a></p></div>`;
   }
@@ -637,8 +642,8 @@ function trkLoad(){ if(trkLoaded||!trkOn) return; trkLoaded=true;
 // one call for both: page_view, add_to_cart, begin_checkout, purchase
 function track(ev,o={}){ if(!trkLoaded) return;
   const money=o.value!=null?{value:Number(o.value),currency:"KWD"}:{};
-  if(window.gtag) gtag("event",ev,ev==="page_view"?{page_location:location.href,page_title:document.title}:{...money,...(o.id?{transaction_id:o.id}:{}),...(o.item?{items:[{item_id:o.item}]}:{})});
-  if(window.fbq){ const m={page_view:"PageView",add_to_cart:"AddToCart",begin_checkout:"InitiateCheckout",purchase:"Purchase"}[ev]; if(m) fbq("track",m,{...money,...(o.item?{content_ids:[o.item],content_type:"product"}:{})}); } }
+  if(window.gtag) gtag("event",ev,ev==="page_view"?{page_location:location.href,page_title:document.title}:{...money,...(o.id?{transaction_id:o.id}:{}),...(o.item?{items:[{item_id:o.item}]}:o.items&&o.items.length?{items:o.items.map(i=>({item_id:i}))}:{})});
+  if(window.fbq){ const m={page_view:"PageView",add_to_cart:"AddToCart",begin_checkout:"InitiateCheckout",purchase:"Purchase"}[ev]; if(m) fbq("track",m,{...money,...(o.item?{content_ids:[o.item],content_type:"product"}:o.items&&o.items.length?{content_ids:o.items,content_type:"product"}:{})}); } }
 function consentBar(force){
   if(!trkOn) return; const c=store.get("kafei-consent",null);
   if(c==="yes"&&!force){ trkLoad(); return; } if(c&&!force) return;
@@ -793,7 +798,7 @@ function swap(){
   heroCycle();
   if(!quietSwap) scrollToY(0,true);
   setupPage(); requestAnimationFrame(railState);
-  updateAcct(); if(r.html.includes('id="coForm"')){ sbLoad().then(prefillCheckout); track("begin_checkout",{value:(sub()-disc(sub())+fee(sub()))/1000}); }
+  updateAcct(); if(r.html.includes('id="coForm"')){ sbLoad().then(prefillCheckout); track("begin_checkout",{value:(sub()-disc(sub())+fee(sub()))/1000,items:[...new Set(cart.map(l=>l.id))]}); }
   track("page_view");
   const el=r.target&&document.getElementById(r.target);
   if(el&&r.target!=="main") requestAnimationFrame(()=>scrollToY(el.getBoundingClientRect().top+scrollY-8,true));
@@ -1045,7 +1050,7 @@ async function startPayment(method,v,g,lines){
     const r=await fetch(CONFIG.payments.checkout,{method:"POST",headers:hd,body:JSON.stringify(body)});
     const d=await r.json().catch(()=>({}));
     if(!r.ok||!d.link) throw new Error(d.message||t("pay_fail"));
-    store.set("kafei-pending",{id:d.orderId,total:d.total,method,wa:lines.join("\n")});
+    store.set("kafei-pending",{id:d.orderId,total:d.total,method,wa:lines.join("\n"),items:[...new Set(cart.map(l=>l.id))]});
     location.href=d.link;
   }catch(err){
     btn.disabled=false; btn.innerHTML=label;

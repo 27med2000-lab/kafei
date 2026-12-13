@@ -49,7 +49,7 @@ async function startPayment(method,v,g,lines){
     const r=await fetch(CONFIG.payments.checkout,{method:"POST",headers:hd,body:JSON.stringify(body)});
     const d=await r.json().catch(()=>({}));
     if(!r.ok||!d.link) throw new Error(d.message||t("pay_fail"));
-    store.set("kafei-pending",{id:d.orderId,total:d.total,method,wa:lines.join("\n")});
+    store.set("kafei-pending",{id:d.orderId,total:d.total,method,wa:lines.join("\n"),items:[...new Set(cart.map(l=>l.id))]});
     location.href=d.link;
   }catch(err){
     btn.disabled=false; btn.innerHTML=label;
