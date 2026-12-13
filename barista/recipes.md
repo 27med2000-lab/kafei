@@ -578,3 +578,22 @@ What changes and why: very high altitude and "aromatic" notes call for the two-t
 - Diagnosis: fast = grind too coarse for this dose (main cause). Low crema = partly the same, partly bean age: roasted 2 Nov 2026, now 41 days, so less CO2 is left for crema even on a good shot. Judge by time and taste, not crema.
 - Next change (one only): grind finer. E55 Pro: under 15 s → 5 numbers finer; 15–25 s → 2–3 numbers finer. Q Air: 2 clicks / 1 click. Barista Touch: 2 levels / 1 level finer. Keep dose 18 g (TK03 Max) or 16 g (Barista Touch), tamp firm and flat.
 - Owner details (13 Dec): TK03 Max Pro, E55 Pro 30, 12 s, sour. Next: E55 Pro 25 (5 numbers finer), everything else the same (18 g, about 55 g water, aim 36 g out in 25–30 s). If still under 20 s → 23; if over 32 s or bitter → 27.
+
+### 13 December 2026 — Peachy Pop feedback and new iced V60
+- Owner result (2 brews): bitter, dry, nutty aftertaste. Method, grind, temperature and time: [asked the owner].
+- Diagnosis: bitter + dry = over-extraction. The nutty, roasty aftertaste hides the peach and floral notes the bag promises (peach, floral, cherry, citrus; blend; medium-light). Likely causes, in order: grind too fine for this bean, water too hot, and the owner's magnesium-rich water (TDS 270) pulling hard. Bean age (41 days) dulls the fruit too.
+- New recipe: coarser and cooler, and short contact time.
+
+#### Peachy Pop iced V60 (1 cup)
+- Coffee: 20 g. Grind between fine sea salt and coarse sand. E55 Pro 90 · Q Air 1.6.1 (estimates)
+- Water: Rawdatain Brew Water, 180 g at 90 °C + 120 g ice = 300 g, 1:15. Hario V60 02
+
+| Time | Pour # | Water this pour (g) | Total on scale (g) | Technique note |
+|---|---|---|---|---|
+| 0:00 | 1 | 40 | 40 | Bloom, one gentle swirl (no stirring) |
+| 0:40 | 2 | 32 | 72 | Bigger first pour = brighter (4:6): lifts peach and citrus |
+| 1:20 | 3 | 54 | 126 | Gentle spiral, low kettle, keep off the paper |
+| 2:00 | 4 | 54 | 180 | Gentle, no swirl at the end |
+
+- Total time: 2:40–3:00 (if past 3:10, grind is still too fine)
+- Fix it: still bitter or dry → E55 Pro 3 more numbers coarser (93) · then water 2 parts Brew Water + 1 part distilled · sour or thin → 3 numbers finer · flat → 92 °C
