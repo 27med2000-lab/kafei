@@ -158,4 +158,4 @@ shot1-v3-kafei, shot2-v3-kafei, shot3-v3-kafei, shot4-kling3pro (all in `drafts/
 - Ice drop sound: "Water + ice cube 1" by giddster (CC0) at the impact + "Ice in glass 2" by SDLx (CC BY 3.0) clink; old splash at 30% under it; bass thud removed.
 - Music scrapped by the owner (music options deleted). Add Instagram music when posting if wanted.
 - FINAL: `final/porodo-reel-v6-effectcraft-9x16.mp4` (17.75 s, 1080x1920, 24 fps). Total AI spend on the project: $5.18.
-- Sound credits for the caption (CC BY): davethetech (door/pour set from v2 not used now), SDLx "Ice in glass 2", original_sound "Whoosh Simpler", see `edit-v3/assets/sfx/CREDITS.md`.
+- Sound credits for the caption (only these two are CC BY in v6; the rest are CC0): "Whoosh Simpler" by original_sound (CC BY 3.0) and "Ice in glass 2" by SDLx (CC BY 3.0), both on freesound.org.
