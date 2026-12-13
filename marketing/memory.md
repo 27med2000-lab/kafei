@@ -8,7 +8,8 @@ The marketing agent reads this first in every session and keeps it current. No p
 - Delivery (live, 2026-12-07): KWD 1.500 anywhere in Kuwait, free from KWD 20.000; same day Capital/Hawalli before 2 pm. Launch code KAFEI10 = 10% off first order (not delivery).
 - Payment (live, 2026-12-07): cash on delivery is OFF on the live site; site says KNET/card/Apple Pay but MyFatoorah approval still pending (owner to confirm). Agent recommends COD ON now.
 - Stock (2026-12-07): ZERO products listed live; every category "Coming soon". No ad spend until beans are listed with prices.
-- Bean price/cost: SIAS Thai retail 200 g = 200-340 baht (about KWD 1.9-3.2); Kafei's real landed cost still unknown. Test fixture uses KWD 4.500 for SIAS Cattopia 200 g (assumption only).
+- Bean prices and landed costs are known (supabase/008_sias_order.sql, price = cost x 2): Milky Cat 6.500/3.137, Toffee Cake 8.000/3.921, Cattopia, Bubble Gum and Peachy Pop 9.000/4.392, Kyoho Field 9.250/4.549, Barry Boo 10.500/5.176, Drip Box 5.250/2.588. Stock: 20 each of Milky Cat, Toffee Cake, Kyoho Field and Barry Boo; 10 each of Cattopia, Bubble Gum and Peachy Pop; 50 Drip Box. (Earlier notes saying the price was unknown were wrong: these were in the repo.)
+- Bundles proposed 2026-12-13 (marketing/bundles.md): Starter 18.750, Espresso 21.250, Filter 25.750, Full Collection 52.000. Margins 42-46%. Awaiting approval. Test fixture uses KWD 4.500 for SIAS Cattopia 200 g (assumption only).
 
 ## Tracking
 - GA4: G-HXR99YQW73 (consent-gated).
@@ -49,7 +50,7 @@ Proposed, not approved: pause ad at KWD 6 spend with 0 ATC; pause campaign at KW
 
 ## SIAS collectible cards (owned by marketing since 2026-12-11)
 - Brief: marketing/collectible-cards.md. 7 bean cards + gold Legendary No. 8 (Drip Box). Nothing printed or announced.
-- Draft rewards: 3 cards = free delivery, 5 = Drip Box or 20% off a bag, 7 = Collector box. Estimated cost about KWD 10.25 per full set, around 33% of 7 orders at KWD 4.5 a bag (brief assumed 15-20%). Check against real margins.
+- Draft rewards: 3 cards = free delivery, 5 = Drip Box or 20% off a bag, 7 = Collector box. Reward cost about KWD 10.25 per full set. With real prices, 7 bags = KWD 61.25 revenue and 30.6 profit, so rewards are about 17% of revenue but a third of profit.
 - Blockers: needs all 7 beans in stock; bean facts for all 7 filled in 12-11 from the bag images (spelling: Toffee Cake; Barry Boo label says "Berry Boo"; Peachy Pop and Toffee Cake panel vs label differ, ask SIAS); a draw may need a Ministry of Commerce permit (unchecked).
 - Card back = that bean's Kafei Barista recipe (owner, 2026-12-11), plus a small collect strip and serial; rules move to the insert.
 - Plan role: repeat-order tool for days 15-30 plus Instagram reveal. Not a cold-ad hook. Owner decisions C1-C4 in the audit report addendum.

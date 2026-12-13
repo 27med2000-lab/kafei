@@ -8,3 +8,4 @@
 | 2026-12-11 | Wrote ready-to-paste Gemini prompts for all 8 cards (marketing/card-prompts.md) | Owner asked to write them | Art not made yet; owner runs Gemini |
 | 2026-12-11 | Card back changed to the bean's recipe | Owner decision | Back layout proposal in collectible-cards.md; rules moved to the insert |
 | 2026-12-11 | Card-back design + build script (assets/cards), Barry Boo sample from the owner-tested recipe | Owner asked for the back side | Preview and print PDF ready; other 6 wait for tested recipes; not printed |
+| 2026-12-13 | Proposed 4 SIAS bundles with real costs (marketing/bundles.md) | Owner asked for bundles | Starter, Espresso, Filter, Full Collection at 42-46% margin; needs approval and kafei-web build |
