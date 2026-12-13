@@ -147,3 +147,8 @@ shot1-v3-kafei, shot2-v3-kafei, shot3-v3-kafei, shot4-kling3pro (all in `drafts/
 - Smoother end card: ink background dissolves over the last shot (0.8 s), arc rises slowly, logo/text fade in with a soft blur, no bounce or rotation.
 - `final/porodo-reel-v4-9x16.mp4` (HyperFrames, 24 fps) -> EffectCraft `effectcraft/porodo-v4-fx.ecproj` (glow + logo sweep at 14.6-15.85 s, NO shake) -> `final/porodo-reel-v4-effectcraft-9x16.mp4`.
 - Music options mixed under it (music -22 LUFS, fade out over the end card): `final/sound-option-{lounge,jazz,piano,bossa}.mp4`. Credits in `music/CREDITS.md`.
+
+## v5 (2026-12-13): close-up -> door opens zoomed in -> pull back, free
+- Door shot (shot3) wrapped in #w-shot3: starts at scale 2.03, x 176, y -268 (measured so its first frame matches the close-up's last frame: invisible cut), holds 0.85 s while the door opens, then pulls back to full frame over 2.1 s (power2.inOut). Shot3 slot 6.5-10.5 s (+0.75 s); everything after moved +0.75 s; total 17.75 s.
+- "PORODO Ice Sphere Maker" text moved to 8.75-10.5 s (after the pull-back) so it doesn't cover the control panel.
+- `final/porodo-reel-v5-9x16.mp4` -> EffectCraft `effectcraft/porodo-v5-fx.ecproj` (glow 3-6.5 s, logo sweep 15.35-16.6 s, no shake) -> `final/porodo-reel-v5-effectcraft-9x16.mp4`; music options remixed at 17.75 s (`final/sound-option-*.mp4`).
