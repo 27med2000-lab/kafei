@@ -68,6 +68,7 @@ How to tell grind from time (iced V60, 180 g hot water):
 | Date | Grinder | Bean | Recipe | Setting | Brew time | Taste | Keep? |
 |---|---|---|---|---|---|---|---|
 | 2026-12-08 | Starseeker E55 Pro | Cattopia | Iced V60 B (Winton idea), 20 g / 180 g hot (93 °C bloom, 88 °C rest) / 120 g ice, Rawdatain Brew Water | 85 | 3:10 | Balanced, blueberry, candy, chocolate, good clarity, no sourness, a little bitterness | Yes. Next test: pours 2–5 at 86 °C, grind still 85 |
+| 2026-12-13 | Starseeker E55 Pro | Toffee Cake | Espresso, TK03 Max Pro, 18 g | 30 | 12 s | Sour, little crema | No. Next: 25 |
 | | | | | | | | |
 
 Sources: [1Zpresso grind setting chart](https://1zpresso.coffee/grindsetting) · [Honest Coffee Guide – Q Air settings](https://honestcoffeeguide.com/1zpresso-q-air-grind-settings) · [Honest Coffee Guide – why microns per step are wrong](https://honestcoffeeguide.com/why-conical-burr-microns-per-step-are-always-wrong/) · [Starseeker E55 Pro store page](https://www.starseeker-grinder.com/products/starseeker-e55pro-electric-coffee-grinder-55mm-titanium-cone-burr-stepless-adjustment-espresso-brew-coffee-bean-grinder-black) · [Pourist – E55 Pro ranges](https://pourist.app/en/grinders/starseeker-e55-pro) · [Grindset – E55 Pro](https://grindset.cafe/grinders/starseeker-e55-pro)
