@@ -1,6 +1,6 @@
 # SIAS bean bundles (draft, needs owner approval)
 
-Status 2026-12-13: approved by the owner and sent to the "Kafei website" chat to build. Not on the live site yet. Prices and landed costs are from `supabase/008_sias_order.sql` (selling price = cost × 2, a 50% margin).
+Status 2026-12-13: Starter, Espresso and Filter Sets built by kafei-web (hidden, not live; owner deploys). The Full Collection was not approved and is not built. Prices and landed costs are from `supabase/008_sias_order.sql` (selling price = cost × 2, a 50% margin).
 
 ## Single bags (200 g)
 | Bean | Best for | Price KWD | Cost KWD | Stock |

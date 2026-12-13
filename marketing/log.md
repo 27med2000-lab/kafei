@@ -11,3 +11,4 @@
 | 2026-12-13 | Proposed 4 SIAS bundles with real costs (marketing/bundles.md) | Owner asked for bundles | Starter, Espresso, Filter, Full Collection at 42-46% margin; needs approval and kafei-web build |
 | 2026-12-13 | Sent the approved bundles to the Kafei website chat | Owner approved and asked | Waiting for kafei-web to build; upload to Hostinger needs owner OK |
 | 2026-12-13 | Assessed the 1,000-2,000 follower goal and proposed a 30-day plan | Owner asked if it's possible | Estimates only; needs owner approval of budget, giveaway and influencers |
+| 2026-12-13 | kafei-web built 3 bundles (Starter, Espresso, Filter), hidden | Owner approved 3 of 4 | Full Collection dropped; needs deploy, then bundle photos |
