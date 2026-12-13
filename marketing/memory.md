@@ -55,6 +55,9 @@ Proposed, not approved: pause ad at KWD 6 spend with 0 ATC; pause campaign at KW
 - Card back = that bean's Kafei Barista recipe (owner, 2026-12-11), plus a small collect strip and serial; rules move to the insert.
 - Plan role: repeat-order tool for days 15-30 plus Instagram reveal. Not a cold-ad hook. Owner decisions C1-C4 in the audit report addendum.
 
+## Follower goal (asked 2026-12-13)
+- Owner wants 1,000-2,000 new Instagram followers in 30 days. Agent's view: about 1,000 is reachable with paid follower ads plus a giveaway; 2,000 is a stretch. Estimates: organic alone 100-300; ads at about KWD 0.06-0.12 per follower gives 750-1,500 for KWD 90; giveaway with 2-3 Kuwait coffee micro-influencers adds 300-800. Never buy fake followers. Follower count isn't readable through the connector, so ask the owner for the starting number. Still blocked: no payment method on the ad account. Budget for this is separate from the KWD 90 sales test and not approved yet.
+
 ## Open questions for the owner (2026-12-07)
 - COD on? MyFatoorah live/test/pending? Bean list, prices and cost per bag? Approve tracking fixes T1-T5, advanced matching, budget, stop rules, paused draft of campaign A?
 
