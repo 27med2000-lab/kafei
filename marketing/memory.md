@@ -9,7 +9,7 @@ The marketing agent reads this first in every session and keeps it current. No p
 - Payment (live, 2026-12-07): cash on delivery is OFF on the live site; site says KNET/card/Apple Pay but MyFatoorah approval still pending (owner to confirm). Agent recommends COD ON now.
 - Stock (2026-12-07): ZERO products listed live; every category "Coming soon". No ad spend until beans are listed with prices.
 - Bean prices and landed costs are known (supabase/008_sias_order.sql, price = cost x 2): Milky Cat 6.500/3.137, Toffee Cake 8.000/3.921, Cattopia, Bubble Gum and Peachy Pop 9.000/4.392, Kyoho Field 9.250/4.549, Barry Boo 10.500/5.176, Drip Box 5.250/2.588. Stock: 20 each of Milky Cat, Toffee Cake, Kyoho Field and Barry Boo; 10 each of Cattopia, Bubble Gum and Peachy Pop; 50 Drip Box. (Earlier notes saying the price was unknown were wrong: these were in the repo.)
-- Bundles proposed 2026-12-13 (marketing/bundles.md): Starter 18.750, Espresso 21.250, Filter 25.750, Full Collection 52.000. Margins 42-46%. Awaiting approval. Test fixture uses KWD 4.500 for SIAS Cattopia 200 g (assumption only).
+- Bundles proposed 2026-12-13 (marketing/bundles.md): Starter 18.750, Espresso 21.250, Filter 25.750, Full Collection 52.000. Margins 42-46%. Owner approved 12-13; sent to the Kafei website chat to build. Test fixture uses KWD 4.500 for SIAS Cattopia 200 g (assumption only).
 
 ## Tracking
 - GA4: G-HXR99YQW73 (consent-gated).
