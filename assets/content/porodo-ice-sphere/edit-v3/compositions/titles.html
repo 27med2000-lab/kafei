@@ -64,12 +64,12 @@
       <div id="t1-en" class="en">Perfect ice spheres.<br />At home.</div>
       <div id="t1-ar" class="ar">كرات ثلج مثالية… في البيت</div>
     </div>
-    <div id="t2" class="card clip" data-start="6.75" data-duration="3.0">
+    <div id="t2" class="card clip" data-start="8.75" data-duration="1.75">
       <div id="t2-k" class="kicker" style="color:#f1e7d9">PORODO</div>
       <div id="t2-en" class="en">Ice Sphere Maker</div>
       <div id="t2-ar" class="ar" style="color:#f1e7d9">صانعة كرات الثلج</div>
     </div>
-    <div id="t3" class="card clip" data-start="10.3" data-duration="3.1">
+    <div id="t3" class="card clip" data-start="11.05" data-duration="3.1">
       <div id="t3-r" class="rule"></div>
       <div id="t3-en" class="en">Made for your<br />iced coffee.</div>
       <div id="t3-ar" class="ar">لقهوتك المثلجة</div>
@@ -84,15 +84,15 @@
     tl.fromTo("#t1-ar", { opacity: 0, y: 18 }, IN, 0.35);
     tl.fromTo(["#t1-r", "#t1-en", "#t1-ar"], { opacity: 1, y: 0 }, OUT, 2.5);
     // t2 product name on the door reveal
-    tl.fromTo("#t2-k", { opacity: 0, y: 18 }, IN, 6.75);
-    tl.fromTo("#t2-en", { opacity: 0, y: 24 }, IN, 6.85);
-    tl.fromTo("#t2-ar", { opacity: 0, y: 24 }, IN, 7.0);
-    tl.fromTo(["#t2-k", "#t2-en", "#t2-ar"], { opacity: 1, y: 0 }, OUT, 9.35);
+    tl.fromTo("#t2-k", { opacity: 0, y: 18 }, IN, 8.8);
+    tl.fromTo("#t2-en", { opacity: 0, y: 24 }, IN, 8.9);
+    tl.fromTo("#t2-ar", { opacity: 0, y: 24 }, IN, 9.0);
+    tl.fromTo(["#t2-k", "#t2-en", "#t2-ar"], { opacity: 1, y: 0 }, OUT, 10.2);
     // t3 on the coffee splash
-    tl.fromTo("#t3-r", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.4, ease: "expo.out" }, 10.3);
-    tl.fromTo("#t3-en", { opacity: 0, y: 24 }, IN, 10.35);
-    tl.fromTo("#t3-ar", { opacity: 0, y: 24 }, IN, 10.55);
-    tl.fromTo(["#t3-r", "#t3-en", "#t3-ar"], { opacity: 1, y: 0 }, OUT, 13.05);
+    tl.fromTo("#t3-r", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.4, ease: "expo.out" }, 11.05);
+    tl.fromTo("#t3-en", { opacity: 0, y: 24 }, IN, 11.1);
+    tl.fromTo("#t3-ar", { opacity: 0, y: 24 }, IN, 11.3);
+    tl.fromTo(["#t3-r", "#t3-en", "#t3-ar"], { opacity: 1, y: 0 }, OUT, 13.8);
     window.__timelines["titles"] = tl;
   </script>
 </template>
