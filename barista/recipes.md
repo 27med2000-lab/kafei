@@ -597,3 +597,6 @@ What changes and why: very high altitude and "aromatic" notes call for the two-t
 
 - Total time: 2:40–3:00 (if past 3:10, grind is still too fine)
 - Fix it: still bitter or dry → E55 Pro 3 more numbers coarser (93) · then water 2 parts Brew Water + 1 part distilled · sour or thin → 3 numbers finer · flat → 92 °C
+- Owner brews, Peachy Pop iced V60, all bitter and dry: E55 Pro 85 / 93 °C / 3:20 · 90 / 92 °C / 3:00 · 95 / 88 °C / 3:10.
+- Reading: going 10 numbers coarser and 5 °C cooler did not change the taste, and the time did not drop (3:10 at 95). So grind and temperature are probably not the cause. Suspects, in order: (1) the water: TDS 270, sulfate 102 mg/L, very low buffer, and Cattopia was also "a little bitter" with it; sulfate-heavy, low-buffer water can taste dry; (2) the bean itself: 42 days off roast, blend; stale coffee tastes woody, nutty and dry; (3) fines slowing the drawdown (time stuck around 3:00–3:20 even when coarser).
+- Next test (one change only): repeat brew 2 exactly (E55 Pro 90, 92 °C, same pours) with 2 parts Rawdatain Brew Water + 1 part distilled water. If still dry and bitter: the bean is the cause, so use Peachy Pop for cold brew instead and send a photo of the beans. If better: use the 2:1 mix for all light-roast pour-overs.
