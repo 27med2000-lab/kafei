@@ -1,0 +1,97 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Bricolage Grotesque";
+      src: url("assets/fonts/bricolage-latin-500-800.woff2") format("woff2");
+      font-weight: 500 800;
+    }
+    @font-face {
+      font-family: "IBM Plex Sans Arabic";
+      src: url("assets/fonts/ibm-arabic-500.woff2") format("woff2");
+      font-weight: 500;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+    }
+    #end-bg {
+      position: absolute;
+      inset: 0;
+      background: #1d1209;
+    }
+    #end-arc {
+      position: absolute;
+      left: -260px;
+      top: 1180px;
+      width: 1600px;
+      height: 1600px;
+      border-radius: 50%;
+      border: 90px solid #b9824b;
+    }
+    #end-stack {
+      position: absolute;
+      left: 120px;
+      top: 430px;
+      width: 840px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    #end-mark {
+      width: 240px;
+      height: 240px;
+    }
+    #end-word {
+      margin-top: 28px;
+      height: 130px;
+    }
+    #end-en {
+      margin-top: 70px;
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-weight: 600;
+      font-size: 72px;
+      letter-spacing: -0.03em;
+      color: #f1e7d9;
+    }
+    #end-ar {
+      margin-top: 16px;
+      direction: rtl;
+      font-family: "IBM Plex Sans Arabic", sans-serif;
+      font-weight: 500;
+      font-size: 60px;
+      color: #b9824b;
+    }
+    #end-handle {
+      margin-top: 30px;
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-weight: 500;
+      font-size: 34px;
+      color: #f1e7d9;
+      opacity: 0.7;
+    }
+  </style>
+  <div id="root" data-composition-id="endcard" data-width="1080" data-height="1920">
+    <div id="end-bg"></div>
+    <div id="end-arc"></div>
+    <div id="end-stack">
+      <img id="end-mark" src="assets/logo/kafei-mark.svg" alt="Kafei" />
+      <img id="end-word" src="assets/logo/kafei-wordmark.svg" alt="Kafei" />
+      <div id="end-en">Coming soon</div>
+      <div id="end-ar">قريباً</div>
+      <div id="end-handle">@kafei_kw</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // smooth: the ink background dissolves over the last shot, then everything settles in softly
+    tl.fromTo("#end-bg", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power2.inOut" }, 0);
+    tl.fromTo("#end-arc", { y: 140, opacity: 0 }, { y: 0, opacity: 1, duration: 1.4, ease: "power2.out" }, 0.35);
+    tl.fromTo("#end-mark", { opacity: 0, scale: 0.94, filter: "blur(6px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.9, ease: "power3.out" }, 0.45);
+    tl.fromTo("#end-word", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.8, ease: "power3.out" }, 0.65);
+    tl.fromTo("#end-en", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.7, ease: "power3.out" }, 0.9);
+    tl.fromTo("#end-ar", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.7, ease: "power3.out" }, 1.0);
+    tl.fromTo("#end-handle", { opacity: 0 }, { opacity: 0.7, duration: 0.7, ease: "power2.out" }, 1.15);
+    window.__timelines["endcard"] = tl;
+  </script>
+</template>
