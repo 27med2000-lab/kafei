@@ -604,3 +604,8 @@ What changes and why: very high altitude and "aromatic" notes call for the two-t
 - Updated test order: (1) sort out pale beans from a 20 g dose before grinding, brew brew 2 again (E55 Pro 90, 92 °C, Brew Water); count how many were removed. (2) If still dry, repeat with 2 parts Brew Water + 1 part distilled. (3) If still dry, use Peachy Pop for cold brew. If many quakers per dose (more than 2–3 in 20 g), raise it with the supplier.
 - Correction (14 Dec, owner): the three Peachy Pop brews were made BEFORE switching to Rawdatain Brew Water, so Rawdatain was not the cause. Previous water: [asked the owner].
 - Revised test order: (1) brew 2 again (E55 Pro 90, 92 °C, same pours) with Rawdatain Brew Water, beans unsorted. Better → the old water was the cause. (2) Still dry → sort out pale beans (quakers) and repeat. (3) Still dry → bean age; use it for cold brew.
+
+## Owner taste preference (14 December 2026)
+- Iced V60 at 1:15 (20 g / 180 g hot / 120 g ice) is "sometimes a bit watery, not intense".
+- New default for the owner's iced V60s: 22 g coffee, same 180 g hot + 120 g ice (1:13.6). Same pours and temperatures; if the brew runs past 3:10, grind 2 numbers coarser on the E55 Pro.
+- Serving: 1 large cube (or coffee ice cubes made from leftover coffee) instead of 2–3 fresh cubes, so the glass does not water it down.
