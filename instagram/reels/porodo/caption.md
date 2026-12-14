@@ -2,7 +2,8 @@
 
 **File:** porodo-ice-sphere-reel.mp4 (17.8 s, 1080×1920). The owner's video with a music bed added under its own door and ice sounds.
 **Original (owner's file, silent apart from two sounds):** porodo-ice-sphere-reel-original.mp4
-**Post:** Tuesday 15 Dec 2026, 8:00 pm Kuwait (check message at 7:30 pm)
+**Posted:** Monday 14 Dec 2026, 8:00 pm Kuwait (moved from Tuesday at the owner's request)
+**Live:** https://www.instagram.com/reel/Dg74zXpMzvK/ (media id 18239200243325201)
 **Product check:** matches the real Porodo Lifestyle Sphere Ice Machine, Black (PD-LFST091-BK, porodo.net).
 **Specs used (from porodo.net):** 4 spheres per 40-minute cycle, up to 160 a day, 1.6 L tank, automatic self-cleaning. No price or date (not live yet).
 
