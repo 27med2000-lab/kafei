@@ -2,6 +2,27 @@
 
 Status (2026-12-11): bean facts for all 7 cards filled in from the bag images; idea and art prompt ready; reward plan drafted; nothing printed or launched yet. Owner moved this to the marketing agency to own.
 
+
+## Owner decisions (grill-me session, 2026-12-14) — these override older drafts below
+1. Goal: repeat orders, social buzz and unboxing delight, equally.
+2. Card in each order: the card of the bean they bought (recipe on the back always matches the bag).
+3. Rarity: dropped. All 7 bean cards are equal; only the gold No. 8 is special (earned by completing the set). Remove rarity symbols and "Rarity" from the art prompt.
+4. Stock: all 7 SIAS beans in stock at launch; full "Collect all 7" from day one.
+5. Duplicates: one card per bean per customer, ever (repeat buys of the same bean get no second card).
+6. Rewards (lean): 3 different cards = free delivery code; all 7 = gold No. 8 card + a free 200 g bag of choice + a feature on @kafei_kw. About KWD 5–6 per completed set (~15%). No 5-card step, no mug/tote.
+7. Claiming: automatic on the website (account panel shows cards; free-delivery code at 3; "claim your gold card" at 7) with WhatsApp as a backup for edge cases.
+8. Tracking: by phone number OR account, merged (orders with the same phone or the same account count together).
+9. A card counts only when the order is delivered (paid online or cash collected). Cancelled or refused orders never count.
+10. Duration: Season 1, about 6 months (to around June 2027); Season 2 can bring new beans and art.
+11. Prize draw: left out for now; revisit for Season 2 after checking the MOCI permit.
+12. Card back: short English recipe + QR code to a bilingual (EN/AR) recipe page per bean on kafeikw.com.
+13. First print run: 50 per bean, digital (350 bean cards + 25 gold No. 8 cards).
+14. Serial numbers: none (the website tracks collections; WhatsApp claims are checked against order history by phone).
+15. Art: made by the kafei-content agent with nano-banana on Open Generative AI from the bag photos, about $0.09 per card (~$0.72 for 8 plus redos); owner approves the cost and each card.
+16. SIAS permission: ask SIAS first, with the idea and one sample card, before printing; ask if they can share original mascot art.
+
+Build list (each needs its own go-ahead): kafei-web — collection tracking (phone/account merged, delivered orders only, one per bean), account panel, free-delivery code at 3, gold-card claim at 7, 8 bilingual recipe pages with QR targets. kafei-content — 8 card fronts. kafei-barista — confirm flavour pips and the short recipe for each card back. Marketing — SIAS permission message, print quote (350 + 25, digital), launch content.
+
 ## The cards
 - 7 bean cards + 1 Legendary gold card No. 8 (Drip Box / collector card, only for completing the set).
 - Standard trading-card size 63 × 88 mm, trading-card-game style: SIAS mascot in the art window, flavour bars (sweet, acidity, body, 5 pips each), rarity symbol, card number, "Kafei × SIAS".
