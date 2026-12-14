@@ -1,6 +1,6 @@
 # SIAS collectible cards ("Collect all 7")
 
-Status (2026-12-11): bean facts for all 7 cards filled in from the bag images; idea and art prompt ready; reward plan drafted; nothing printed or launched yet. Owner moved this to the marketing agency to own.
+Status (2026-12-14): owner decisions settled (below). Lean plan recosted, SIAS and printer messages drafted, card back v2 ready (QR, no serial). Nothing printed, sent or launched yet.
 
 
 ## Owner decisions (grill-me session, 2026-12-14) — these override older drafts below
@@ -22,6 +22,36 @@ Status (2026-12-11): bean facts for all 7 cards filled in from the bag images; i
 16. SIAS permission: ask SIAS first, with the idea and one sample card, before printing; ask if they can share original mascot art.
 
 Build list (each needs its own go-ahead): kafei-web — collection tracking (phone/account merged, delivered orders only, one per bean), account panel, free-delivery code at 3, gold-card claim at 7, 8 bilingual recipe pages with QR targets. kafei-content — 8 card fronts. kafei-barista — confirm flavour pips and the short recipe for each card back. Marketing — SIAS permission message, print quote (350 + 25, digital), launch content.
+
+## Lean plan: cost check (marketing, 2026-12-14)
+Prices and landed costs are from `supabase/008_sias_order.sql`. Labels: [Fact] from the repo, [Estimate] planning number.
+- **Card per bag sold:** digital print, about KWD 0.05–0.15 a card [Estimate, needs quote]. The first run of 375 cards is about KWD 20–55.
+- **3 different cards, free-delivery code:** at most KWD 1.500, and KWD 0 if the next order is KWD 20+ (already free).
+- **All 7, free 200 g bag + gold card + feature:** bag at landed cost KWD 3.137–5.176 [Fact] (about 4.3 on average), gold card about 0.1–0.3, feature free. Send the bag with their next order so there's no extra delivery.
+- **Cost per completed set:** typically KWD 5.5–6, worst case about KWD 7 (if they choose Barry Boo and the free delivery is used).
+- **What a completed set brings in:** 7 different single bags = KWD 61.250 revenue, 31.291 gross profit [Fact]. Rewards are about **10% of revenue, or 18–22% of profit**. That's within the owner's ~15% aim on a revenue basis.
+- **Art:** about $0.72 (about KWD 0.22) for 8 cards plus redos.
+- **Season 1 worst case** [Estimate]: 375 cards (up to KWD 55) + 30 free-delivery codes (45) + 10 completed sets (70) = about **KWD 170** over 6 months, which comes from about 20 extra orders of profit. It's only worth it if it brings repeat orders. Measure: the share of customers who place a 2nd and 3rd order.
+
+## Next steps (each needs the owner's own go-ahead)
+| # | Step | Who | Cost | Gate |
+|---|---|---|---|---|
+| 1 | Ask SIAS for permission (draft below). Send a sample card once one exists | Owner sends | Free | Must happen before printing |
+| 2 | Make the 8 card fronts with nano-banana (no rarity, prompts in `marketing/card-prompts.md`) | kafei-content | about $0.72 | Owner approves the spend, then each card |
+| 3 | Confirm flavour pips and write the short card recipe for each bean (5 steps, under 50 words) | kafei-barista | Free | — |
+| 4 | Build card backs for all 7 from step 3 (template ready: `assets/cards/`, Barry Boo sample) | Marketing | Free | After step 3 |
+| 5 | Website: collection tracking (phone or account merged, delivered orders only, one per bean), account panel, free-delivery code at 3, gold claim at 7, 8 bilingual recipe pages at kafeikw.com/recipes/<bean> (the QR targets) | kafei-web | Free (code) | Owner OK, then deploy |
+| 6 | Print quotes for 350 bean + 25 gold cards, digital (draft below) | Owner sends | Free to ask | After SIAS says yes |
+| 7 | Launch content: one card reveal a day for 7 days, then the gold No. 8; "Collect all 7" story highlight | kafei-instagram + kafei-content | Free | After the cards are printed |
+
+### Draft message to SIAS (owner sends, English)
+> Hello SIAS team, this is Ahmed from Kafei in Kuwait (kafeikw.com). We now carry all seven of your beans, and our customers love the cat characters on the bags.
+> We'd like to make a small "Collect all 7" card set for Kuwait: one card per bean, packed in each order, showing your cat from that bag, the tasting notes and one of our brewing recipes, marked "Kafei × SIAS". It's free for customers. A customer who collects all seven gets a free bag.
+> Could we have your permission to use the cat characters this way? We'll send you a sample card before printing. If you have the original artwork files of the cats, they would help the cards look true to your designs.
+> Thank you, Ahmed, Kafei
+
+### Draft quote request to printers (owner sends; Quality Printing Press, Printsouq)
+> Hello, please quote digital printing of trading cards: size 63 × 88 mm with rounded corners, double-sided full colour, thick card (350–400 gsm) with a gloss or soft-touch finish. Quantity: 7 designs × 50 = 350 cards, plus 25 cards of one gold design (gold foil if possible, or metallic print). We'll supply PDFs with 3 mm bleed. Please include price, proof, and lead time to Kuwait City.
 
 ## The cards
 - 7 bean cards + 1 Legendary gold card No. 8 (Drip Box / collector card, only for completing the set).
@@ -46,7 +76,7 @@ Facts for cards 1–7 come from the SIAS bag/panel images the owner sent on 2026
 Fix before printing: the Barry Boo label says "BERRY BOO" but the art says "BARRY BOO" (use Barry Boo, as on the bag art and the website); Peachy Pop and Toffee Cake have notes or process that differ between the panel and the bag label (ask SIAS which is right); fix the spelling "Cartimor"/"Carturra" to Catimor/Caturra.
 Supplier's Thai retail prices per 200 g (not Kafei's cost): Milky Cat 200, Toffee Cake 280, Bubble Gum 320, Cattopia 320, Peachy Pop 320, Kyoho Field 330, Barry Boo 340 baht (about KWD 1.9–3.2, estimate).
 
-## Reward plan (draft, needs owner approval)
+## (Superseded by the owner decisions above) Old reward plan draft
 | Cards collected | Reward | Rough cost |
 |---|---|---|
 | 3 different | Free delivery on next order | ~KWD 1.5 |
@@ -55,7 +85,7 @@ Supplier's Thai retail prices per 200 g (not Kafei's cost): Milky Cat 200, Toffe
 Optional later: completing the set enters a monthly draw for the portable espresso maker.
 Logic: 7 cards = at least 7 orders (~KWD 35–45 revenue); reward ~15–20% of that.
 
-## Anti-cheat
+## (Superseded: no serials, website tracking instead) Old anti-cheat draft
 - Unique serial on each card back; one card per bag ordered; customer picks which bean card.
 - Claim by WhatsApp photo with serials visible; check against orders; record redeemed serials so a set can't be used twice.
 

@@ -48,12 +48,10 @@ The marketing agent reads this first in every session and keeps it current. No p
 (none yet: every launch, edit, pause or budget change needs the owner's approval)
 Proposed, not approved: pause ad at KWD 6 spend with 0 ATC; pause campaign at KWD 30 spend with 0 orders; never exceed KWD 3/day or KWD 90/month.
 
-## SIAS collectible cards (owned by marketing since 2026-12-11)
-- Brief: marketing/collectible-cards.md. 7 bean cards + gold Legendary No. 8 (Drip Box). Nothing printed or announced.
-- Draft rewards: 3 cards = free delivery, 5 = Drip Box or 20% off a bag, 7 = Collector box. Reward cost about KWD 10.25 per full set. With real prices, 7 bags = KWD 61.25 revenue and 30.6 profit, so rewards are about 17% of revenue but a third of profit.
-- Blockers: needs all 7 beans in stock; bean facts for all 7 filled in 12-11 from the bag images (spelling: Toffee Cake; Barry Boo label says "Berry Boo"; Peachy Pop and Toffee Cake panel vs label differ, ask SIAS); a draw may need a Ministry of Commerce permit (unchecked).
-- Card back = that bean's Kafei Barista recipe (owner, 2026-12-11), plus a small collect strip and serial; rules move to the insert.
-- Plan role: repeat-order tool for days 15-30 plus Instagram reveal. Not a cold-ad hook. Owner decisions C1-C4 in the audit report addendum.
+## SIAS collectible cards (owned by marketing; decisions settled 2026-12-14)
+- Owner's 16 decisions are at the top of marketing/collectible-cards.md and override everything older. Rarity dropped, card of the bean bought, one per bean per customer, counts on delivery only, tracked by phone or account merged, lean rewards (3 = free-delivery code; 7 = gold No. 8 + free 200 g bag + feature), no draw, Season 1 about 6 months, English recipe back + QR to a bilingual page, 350 + 25 digital cards, no serials, art by kafei-content (~$0.72), ask SIAS permission first.
+- Recost: about KWD 5.5-6 per completed set (about 10% of revenue, 18-22% of profit); Season 1 worst case about KWD 170.
+- Done: card back v2 (QR to kafeikw.com/recipes/<bean>, no serial); rarity removed from the art prompts; SIAS and printer messages drafted. Next steps table is in collectible-cards.md; each needs the owner's go-ahead.
 
 ## Follower goal (asked 2026-12-13)
 - Owner wants 1,000-2,000 new Instagram followers in 30 days. Agent's view: about 1,000 is reachable with paid follower ads plus a giveaway; 2,000 is a stretch. Estimates: organic alone 100-300; ads at about KWD 0.06-0.12 per follower gives 750-1,500 for KWD 90; giveaway with 2-3 Kuwait coffee micro-influencers adds 300-800. Never buy fake followers. Follower count isn't readable through the connector, so ask the owner for the starting number. Still blocked: no payment method on the ad account. Budget for this is separate from the KWD 90 sales test and not approved yet.

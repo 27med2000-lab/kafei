@@ -12,3 +12,4 @@
 | 2026-12-13 | Sent the approved bundles to the Kafei website chat | Owner approved and asked | Waiting for kafei-web to build; upload to Hostinger needs owner OK |
 | 2026-12-13 | Assessed the 1,000-2,000 follower goal and proposed a 30-day plan | Owner asked if it's possible | Estimates only; needs owner approval of budget, giveaway and influencers |
 | 2026-12-13 | kafei-web built 3 bundles (Starter, Espresso, Filter), hidden | Owner approved 3 of 4 | Full Collection dropped; needs deploy, then bundle photos |
+| 2026-12-14 | Applied the owner's 16 card decisions: recost, card back v2 (QR), prompts without rarity, SIAS and printer drafts | Main chat handed the decisions over | Waiting for owner go-ahead on each next step |
