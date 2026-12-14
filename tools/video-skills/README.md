@@ -2,7 +2,7 @@
 
 Source: TikTok photo post by @promptifexappofficial (saved 2026-12-14). It shows 9 tools (the title says 10).
 Downloaded as shallow copies (no git history). Large demo videos, GIF previews and doc sites were removed to keep the repo small; the code, skills, sound effects and models are kept.
-Nothing here is active yet: to use a skill, copy its folder (the one with `SKILL.md`) into `.claude/skills/`.
+Active (symlinked into `.claude/skills/`, 2026-12-14): `ffmpeg-skill` and the 10 Motion Skills (animated-infographic, animation-principles, chart-animation, explainer-video, javascript-animation, lower-thirds, motion-art-direction, remotion-video, repo-launch-video, talking-head-b-roll). To switch on another, symlink its `SKILL.md` folder the same way.
 
 | # | Tool in the post | Repo (commit) | Folder | Licence | Notes |
 |---|---|---|---|---|---|
