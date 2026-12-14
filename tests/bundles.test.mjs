@@ -1,4 +1,5 @@
-// Bundles: a set of bags sold at one price. Its sale takes stock from each bag inside, discount codes skip it,
+// Bundles: a set of bags sold at one price, with no stock of its own: it sells while every bag inside has stock,
+// a sale takes stock from those bags only, discount codes skip it,
 // and the shop shows what's inside and what it would cost bag by bag. Placeholder products only.
 // Run: node tests/bundles.test.mjs   (offline; uses the fake Supabase and a fake MyFatoorah)
 import assert from "node:assert/strict";
@@ -18,7 +19,7 @@ db.settings.push({ key: "payments", value: { online: true, cod: true } });
 const bag = (id, name, price) => ({ id, cat: "beans", sub: "filter", name_en: name, name_ar: name, kind_en: "Coffee beans", kind_ar: "بن", price_fils: price, img: `img/${id}.webp`, fit: "contain", visible: true, sort: 1, colors: [], brand: "Test" });
 db.products.push(bag("bag-a", "Bag A", 6500), bag("bag-b", "Bag B", 9000), bag("bag-c", "Bag C", 5250),
   { ...bag("set-abc", "Test Set", 18750), sort: 2 });
-db.stock.push({ product_id: "bag-a", units: 20, low_at: 2 }, { product_id: "bag-b", units: 3, low_at: 2 }, { product_id: "bag-c", units: 50, low_at: 2 }, { product_id: "set-abc", units: 4, low_at: 1 });
+db.stock.push({ product_id: "bag-a", units: 20, low_at: 2 }, { product_id: "bag-b", units: 3, low_at: 2 }, { product_id: "bag-c", units: 50, low_at: 2 }, { product_id: "set-abc", units: 1, low_at: 1 });   // a leftover number on the set itself is ignored
 db.settings.push({ key: "bundles", value: { "set-abc": [{ id: "bag-a", qty: 1 }, { id: "bag-b", qty: 1 }, { id: "bag-c", qty: 1 }] } });
 db.codes.push({ code: "KAFEI10", kind: "percent", value: 10, once_per_customer: false, min_order_fils: null, ends_at: null, active: true });
 const checkout = (await import("../api/checkout.js")).default, cod = (await import("../api/order-cod.js")).default, products = (await import("../api/products.js")).default;
@@ -45,12 +46,13 @@ await check("an order line names the bags inside (for the cards)", async () => {
   const r = await call(cod, { body: order([{ id: "set-abc", qty: 1 }], { method: "cod" }) }); assert.equal(r.status, 200, JSON.stringify(r.body));
   const o = db.orders.at(-1); assert.match(o.items[0].name, /Test Set \(Bag A \+ Bag B \+ Bag C\)/);
   assert.deepEqual(o.items[0].contains.map(c => c.id), ["bag-a", "bag-b", "bag-c"]); });
-await check("selling a set takes stock from the set and from each bag", async () => {
-  assert.equal(units("set-abc"), 3); assert.equal(units("bag-a"), 19); assert.equal(units("bag-b"), 2); assert.equal(units("bag-c"), 49); });
+await check("selling a set takes stock from each bag only, not from the set", async () => {
+  assert.equal(units("set-abc"), 1); assert.equal(units("bag-a"), 19); assert.equal(units("bag-b"), 2); assert.equal(units("bag-c"), 49); });
 await check("a set can't take more bags than are left, counting single bags in the same cart", async () => {
   const r = await call(checkout, { body: order([{ id: "set-abc", qty: 1 }, { id: "bag-b", qty: 2 }]) }); assert.equal(r.status, 400);
   assert.match(r.body.message, /Bag B/);
-  assert.equal((await call(checkout, { body: order([{ id: "set-abc", qty: 2 }]) })).status, 200); });
+  assert.equal((await call(checkout, { body: order([{ id: "set-abc", qty: 2 }]) })).status, 200);   // 2 sets: more than the 1 on the set, fine while the bags last
+  assert.equal((await call(checkout, { body: order([{ id: "set-abc", qty: 3 }]) })).status, 400); });   // only 2 of Bag B left
 await check("when a bag runs out, the set shows sold out", async () => {
   db.stock.find(s => s.product_id === "bag-b").units = 0;
   const s = (await call(products, { method: "GET" })).body.find(p => p.id === "set-abc"); assert.equal(s.out, true);

@@ -6,7 +6,7 @@
 //   POST {action:"cat_options", hidden:["cups", ...]}             -> categories hidden from the shop
 //   POST {action:"delivery_price", fee:"1.500", free_over:"10.000"|""}   -> what customers pay for delivery
 //   POST {action:"code_save", code:{code, kind, value, once, min, ends, active}} / {action:"code_delete", code} -> discount codes
-import { sbAuth, json, readBody, supa, supaOn, userFromToken, bearer, isAdmin, CATALOGUE, GOVS, CATS, productRows, forgetCatalogue, adjustStock, deliverySettings, forgetDelivery, paySettings, hiddenCats, noCodeIds, mf, MF_BASE, METHODS } from "./_lib.js";
+import { sbAuth, json, readBody, supa, supaOn, userFromToken, bearer, isAdmin, CATALOGUE, GOVS, CATS, productRows, forgetCatalogue, adjustStock, deliverySettings, forgetDelivery, paySettings, hiddenCats, noCodeIds, bundleDefs, mf, MF_BASE, METHODS } from "./_lib.js";
 
 const SAME_DAY = new Set(["capital", "hawalli"]);
 const PLACED = new Set(["paid", "cod"]);          // an order counts once it is paid online or placed for cash
@@ -137,6 +137,7 @@ export default async function handler(req, res) {
       s.payOptions = await paySettings();
       s.catOptions = { hidden: await hiddenCats() };
       s.noCodes = await noCodeIds();
+      { const bd = await bundleDefs(); s.stock = s.stock.filter(x => !bd[x.product] && !bd[x.id]); }   // bundles count from the bags inside
       return json(res, 200, s);
     }
     if (req.method === "POST") {

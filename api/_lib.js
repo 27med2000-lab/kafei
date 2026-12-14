@@ -39,8 +39,9 @@ export async function noCodeIds() {
   ncCache = v && Array.isArray(v.products) ? v.products.filter(x => typeof x === "string") : [];
   ncAt = Date.now(); return ncCache;
 }
-// Bundles (shop_settings, key "bundles", value {bundleId: [{id, qty}]}): a bundle is a normal product whose
-// sale also takes stock from each bag inside it. Discount codes never apply to a bundle's price.
+// Bundles (shop_settings, key "bundles", value {bundleId: [{id, qty}]}): a bundle is a normal product with no
+// stock of its own: it sells while every bag inside has stock, and a sale takes stock from those bags only.
+// Discount codes never apply to a bundle's price.
 let bunCache = null, bunAt = 0;
 export async function bundleDefs() {
   if (!supaOn()) return {};
@@ -61,7 +62,7 @@ export function bundleInfo(id, defs, byId, lv) {
   const parts = d.filter(x => byId[x.id]).map(x => ({ id: x.id, qty: x.qty, name: byId[x.id].name_en, name_ar: byId[x.id].name_ar, img: byId[x.id].img, price: byId[x.id].price_fils, left: lv[x.id] }));
   if (!parts.length) return null;
   const separate = parts.every(x => x.price != null) ? parts.reduce((s, x) => s + x.price * x.qty, 0) : null;
-  const caps = [lv[id], ...parts.map(x => (typeof x.left === "number" ? Math.floor(x.left / x.qty) : undefined))].filter(n => typeof n === "number");
+  const caps = parts.map(x => (typeof x.left === "number" ? Math.floor(x.left / x.qty) : undefined)).filter(n => typeof n === "number");
   return { parts, separate, left: caps.length ? Math.max(0, Math.min(...caps)) : undefined };
 }
 // Categories the owner has hidden (shop_settings, key "categories", value {hidden:[ids]}). A hidden category and every
@@ -183,8 +184,8 @@ export const stockKey = it => (it && it.color ? `${it.id}:${it.color}` : it && i
 export async function adjustStock(items, sign) {
   if (!supaOn() || !Array.isArray(items) || !items.length) return false;
   try {
-    // a bundle line also moves the stock of each bag inside it
-    const all = items.flatMap(it => [it, ...(Array.isArray(it.contains) ? it.contains.map(c => ({ id: c.id, qty: (Number(it.qty) || 0) * (Number(c.qty) || 1) })) : [])]);
+    // a bundle has no stock of its own: its line moves the stock of each bag inside it instead
+    const all = items.flatMap(it => Array.isArray(it.contains) ? it.contains.map(c => ({ id: c.id, qty: (Number(it.qty) || 0) * (Number(c.qty) || 1) })) : [it]);
     const r = await supa("POST", "/rest/v1/rpc/adjust_stock", { p_items: all.map(it => ({ key: stockKey(it), qty: Math.max(0, Math.floor(Number(it.qty) || 0)) })), p_sign: sign });
     if (!r.ok) console.error("stock update failed", r.status, r.data);
     return r.ok;
