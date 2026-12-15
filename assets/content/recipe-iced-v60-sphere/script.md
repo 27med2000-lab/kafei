@@ -33,3 +33,30 @@ End card (added in the edit): Kafei logo, "Coming soon" / "قريباً", @kafei
 - Keep your hands in frame from one side only (right hand pours, left steadies).
 - Steam shows best against the dark background with side light.
 - Send all clips to Kafei Editor: it cuts, adds the text and sounds, and speeds up the waiting parts.
+
+## Shot-by-shot steps (beginner, in FILMING order)
+
+Before every shot: phone vertical, 1× lens, tap and hold on the subject to lock focus + brightness, press record, wait 2 s, do the action, wait 2 s, stop.
+
+### Brew 1: safety wide take
+1. Put the gimbal on its tripod (or prop the phone) about 1 m away, 45° to the side of the bar, at bar height.
+2. Frame the scale, V60, server and kettle with space above.
+3. Record and make the whole recipe start to finish without stopping. Don't look at the camera.
+
+### Brew 2: close-ups
+- Shot 2, beans on the scale: phone straight above the scale (arms out, gimbal pointing down, Tilt Locked), about 30 cm high. Bowl on the scale, tare to 0. Pour beans slowly until 20.0 g; keep the screen numbers in frame. Hold still.
+- Shot 3, grinder: phone at the height of the grinder, side view, 30-40 cm away. Start with the grinder on the left of the screen. Start grinding, then turn your body slowly to the right for about 3 s (pan). If the 85 setting shows, start on it.
+- Shot 4, V60 onto the ice: server with 120 g ice on the scale. Phone at 45°, about 40 cm away, pointing at the V60 in your hand. Slowly tilt down as you place the V60 on the server, ending on the ice.
+- Shot 5, bloom: locked. Gimbal on the tripod or elbows on the table, 20-25 cm from the V60, slightly above the rim. Pour 36 g at 93 °C in slow circles and keep recording 10 s while the grounds rise. Don't move.
+- Shot 6, pours 2-5: phone 40 cm away at 45°, V60 in the centre. Start recording at a pour, then take 2-3 slow side-steps around the bar keeping the V60 centred (orbit). Repeat on another pour as a second take.
+- Shot 7, scale + timer: locked, 15-20 cm from the scale screen, straight on. Film the timer passing 2:10 and the weight going up. 5 s is enough.
+- Shot 8, drawdown: locked, side view at the V60's level, 30 cm away. Film the last water draining through the coffee bed (it can be 30-60 s; the editor speeds it up).
+- Shot 9, swirl: take the V60 off. Phone at the server's level, side view, 40 cm away. Start recording, swirl gently, and slowly lean in to about 25 cm over 3 s. Keep swirling until the ice is gone; lift out any leftover piece.
+
+### Glass shots (with the finished coffee)
+- Shot 10, glass set down: chilled glass with 1 sphere. Phone at eye level with the glass, 30 cm away. Start recording, set the glass down in the centre, and slowly step back to 60 cm.
+- Shot 1 + 11, hero pour (do these 2-3 times): phone at glass height, 60 cm away (shot 11) or 40 cm (shot 1). Start recording, pour the coffee slowly down the side of the sphere, and lean in slowly over 3 s. Stop pouring at about 3/4 full. Top up from the server between takes, or use a fresh sphere.
+- Shot 12, glass + bag: put the SIAS Cattopia bag behind and to the side of the glass, label facing the camera. Phone at glass height, 50 cm away. Record, slowly step 1-2 steps to the side keeping the glass centred (small arc), and slide the glass forward with your hand.
+
+### After filming
+Check 2-3 clips on the phone at full size: sharp, not shaky, not too dark. Then send ALL clips (good and bad) to the Kafei Editor chat.
