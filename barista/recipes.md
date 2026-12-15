@@ -615,3 +615,5 @@ What changes and why: very high altitude and "aromatic" notes call for the two-t
 - Taste: peach first, a nutty note in the middle, citrus at the end; a little bitter. A big step up from the three earlier brews (old water, unsorted beans), which were bitter, dry and nutty with no fruit.
 - Note: the label lists peach, floral, cherry, citrus (no chocolate or nut), so the nutty middle likely comes from one of the blend's components or slight over-extraction, not from the flowers.
 - Next change (one only): 88 °C for all pours. If still a little bitter → E55 Pro 92.
+- Owner details: 3:00 total (on target). Removed 6–7 pale beans (quakers) from 22 g, well above the 2–3 limit. Quakers taste of peanut, cereal or paper, which explains the nutty, dry note.
+- Action: quality issue for this Peachy Pop batch (SIAS order INV-20261031-02, Bold Beans Co., roasted 2 Nov 2026). Check a second bag (count pale beans in 20 g) before selling; if similar, raise it with the supplier with photos. Until then, sort beans before every brew.
