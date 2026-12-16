@@ -60,3 +60,12 @@ Before every shot: phone vertical, 1× lens, tap and hold on the subject to lock
 
 ### After filming
 Check 2-3 clips on the phone at full size: sharp, not shaky, not too dark. Then send ALL clips (good and bad) to the Kafei Editor chat.
+
+## Brew 2 timing (which shot during which part of the brew)
+- Before brewing: shot 2 (beans), shot 3 (grinder), shot 4 (V60 onto the ice).
+- 0:00 bloom: shot 5 (tripod, locked).
+- 0:40 and 1:10 pours: shot 6 (orbit).
+- 1:40 and 2:10 pours: shot 7 (scale + timer).
+- 2:10 to 3:10: shot 8 (drawdown).
+- After: shot 9 (swirl). Keep the coffee for the glass shots (10, 1, 11, 12).
+Visual guide: `brew2-shot-guide.png`. Set-up for a bar against the wall: `set-diagram-wall.png`.
