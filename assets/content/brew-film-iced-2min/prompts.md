@@ -20,3 +20,4 @@ Project: `iced-reel-grade-warm-negative.fcproj` (points at the absolute path of 
 
 ## 2-minute film colour grade in FilmCraft (2026-12-17): free
 Owner: "Grade the film too". Same look as the Reel (Warm Negative) on `final/iced-brew-film-2min-original-audio-4k-vertical.mp4`. Project `iced-film-grade-warm-negative.fcproj`. Export H.264 4K quality 90 -> `final/iced-brew-film-2min-graded-original-audio-4k-vertical.mp4` + silent copy `...-graded-no-audio-4k-vertical.mp4` (kept out of git, sent in chat).
+Done: 120.0 s, 2160x3840, about 300 MB each, -16.6 LUFS. Before/after: `film-grade-before-after.jpg`.

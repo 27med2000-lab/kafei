@@ -9,5 +9,5 @@ Owned by the kafei-content agent (`.claude/agents/kafei-content.md`). One folder
 | Espresso maker teaser | `assets/espresso-teaser/` | Earlier versions made |
 | Brew demo Reel (owner DJI pour-over clip, demo of editing) | `brew-demo/` | DONE: `final/brew-demo-9x16.mp4` (18.5 s, free). Source was a compressed 512x910 upload; re-render from the original for full sharpness |
 | 2-minute brew film (owner's 7 clips, no text, 4K) | `brew-film-2min/` | DONE: original-audio and no-audio versions, 2:00, 3840x2160 (5 of 7 clips upscaled from 720p). Files too big for git: sent in chat |
-| 2-minute iced brew film (owner's 8 vertical clips, Peachy Pop over ice, no text, 4K 9:16) | `brew-film-iced-2min/` | DONE: 2:00 film + 30 s Reel (plus a FilmCraft-graded Reel, Warm Negative), each with original audio and without, 2160x3840. Files too big for git: sent in chat |
+| 2-minute iced brew film (owner's 8 vertical clips, Peachy Pop over ice, no text, 4K 9:16) | `brew-film-iced-2min/` | DONE: 2:00 film + 30 s Reel (plus FilmCraft-graded versions of both, Warm Negative), each with original audio and without, 2160x3840. Files too big for git: sent in chat |
 | Iced V60 over ice sphere recipe Reel (owner films, Osmo Mobile 8P) | `recipe-iced-v60-sphere/` | Shooting script ready 2026-12-13 (recipe: barista, Cattopia iced V60 B) |
