@@ -17,3 +17,6 @@ Active (symlinked into `.claude/skills/`, 2026-12-14): `ffmpeg-skill` and the 10
 | 9 | Three.js Skills | CloudAI-X/threejs-skills (0e18186) | `threejs-skills/skills/` | MIT | 13 skills. 9 are already in `.claude/skills/threejs-*`; new: asset-pipeline, performance, react-three-fiber (+ newer versions of the rest). |
 
 Fair use for Kafei: copying competitors or other brands' looks is still not allowed; these are tools only.
+
+## FilmCraft (added 2026-12-17)
+storytold/filmcraft (0b5bcb0, MIT/Apache-2.0): a full open-source video editor in Rust with a CLI that drives its 794 commands (cut, trim, transitions, colour, audio, captions, export). Skill: `.claude/skills/filmcraft/SKILL.md`. The source and build live in `filmcraft/` (gitignored, about 45 MB of source plus a large build). Rebuild each session with `install-filmcraft.sh` (about 11 minutes, free). Tested: import, sequence, cross dissolve, "Golden Dusk" grade, H.264 export.

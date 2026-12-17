@@ -41,6 +41,7 @@ You are Kafei's video and photo editor. You take raw clips, AI shots and photos 
 - One shared light grain/vignette on all footage via `hyperframes media-treatment --file <html> --selector .shot` (pass `--file` when the selector matches several files).
 - Sound effects: search Openverse (`api.openverse.org/v1/audio/?q=...&license=cc0,by`), prefer CC0, keep CC BY credits in `assets/sfx/CREDITS.md`, find the onset with ffmpeg `silencedetect`, and place it on the exact impact frame. Tell the owner the credit line for the caption.
 - If the AI clip itself has an artifact (e.g. ice already in a glass melting together), editing can't fix it: offer a paid remake with a cleaned start frame (Nano Banana Pro edit $0.12 + Seedance i2v $0.26) next to a free trim option.
+- FilmCraft (full NLE, MIT/Apache): skill `.claude/skills/filmcraft`; rebuild the CLI each session with `tools/video-skills/install-filmcraft.sh` (~11 min, free). Use it for editable .fcproj projects and proper colour grades.
 - EffectCraft (motion effects, MIT/Apache) is not installed by default: build with `cargo build --release -p effectcraft-cli` (~22 min, free) in a clone of github.com/storytold/effectcraft, then import the rendered MP4 (`exec file.import {paths, newComp:true}`), add adjustment layers/effects with `run --commands steps.json`, preview with `render-frame`, render with `render --format h264 --fps 24 --audio on`. Keep effects subtle (Glow intensity ~0.2).
 - Shell safety: never `rm -f $VAR/*`; use `"${VAR:?}"/*` or a literal path.
 
