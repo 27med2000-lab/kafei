@@ -7,3 +7,6 @@ node_modules/
 .shots/
 img-source/
 img-orig/
+
+# FilmCraft source + Rust build (rebuild: tools/video-skills/install-filmcraft.sh)
+tools/video-skills/filmcraft/
