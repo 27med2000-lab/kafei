@@ -14,7 +14,9 @@ const css = `${fonts} *{margin:0;box-sizing:border-box} body{width:1080px;height
  .cover .m{position:absolute;left:30px;top:430px;width:560px;height:820px;object-fit:cover;object-position:50% 60%;border-radius:36px}
  .cover .s{position:absolute;right:40px;top:520px;width:500px;height:625px;object-fit:cover;border-radius:30px;box-shadow:0 30px 60px rgba(0,0,0,.45);border:6px solid #F5F1E8}
  .cover .plus{position:absolute;left:540px;top:760px;width:80px;height:80px;border-radius:50%;background:#B9824B;color:#29221E;font:800 56px/80px 'Bricolage Grotesque';text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
- .cover .ft{position:absolute;bottom:52px;left:0;right:0;text-align:center;font:500 28px/1 'Bricolage Grotesque';color:#EAE3D6;opacity:.8}
+ .cover .on{position:absolute;left:50%;transform:translateX(-50%);top:408px;width:708px;height:885px;object-fit:cover;border-radius:34px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+ .cover .tag{position:absolute;left:210px;top:1230px;background:rgba(41,34,30,.85);color:#F5F1E8;border-radius:999px;padding:12px 24px 14px;font:600 26px/1 'Bricolage Grotesque'}
+ .cover .ft{position:absolute;bottom:22px;left:0;right:0;text-align:center;font:500 28px/1 'Bricolage Grotesque';color:#EAE3D6;opacity:.8}
  .photo{position:relative;width:1080px;height:1350px} .photo img{width:1080px;height:1350px;object-fit:cover}
  .chip{position:absolute;left:56px;top:56px;background:rgba(41,34,30,.88);color:#F5F1E8;border-radius:999px;padding:16px 30px 18px;font:700 34px/1 'Bricolage Grotesque';display:flex;gap:16px;align-items:center}
  .chip .ar{font:600 30px/1 'IBM Plex Sans Arabic';color:#E9C9A0}
@@ -35,7 +37,7 @@ const css = `${fonts} *{margin:0;box-sizing:border-box} body{width:1080px;height
     await p.screenshot({ path: path.join(D, out) });
   }
   await shot(`<div class="cover"><div class="eb">FOR XBLOOM STUDIO</div><h1>Complete your<br>xBloom setup</h1><div class="h1ar">كمّل ستيشن <bdi>xBloom</bdi> حقك</div>
-    <img class="m" src="file://${S}/xbloom-black.jpg"><img class="s" src="file://${S}/set-black.jpg"><div class="plus">+</div>
+    <img class="on" src="file://${S}/set-sage-on-xbloom.jpg"><div class="tag">Shown in Sage · زيتي</div>
     <div class="ft">5 colours · swipe →</div></div>`, '01-cover.png');
   for (let i = 0; i < sets.length; i++) {
     const [k, en, ar] = sets[i];

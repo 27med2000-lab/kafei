@@ -1,7 +1,7 @@
 # xBloom accessory-set carousel
 
 **Slides (1080×1350):** 01-cover → 02-black → 03-white → 04-sage → 05-sand → 06-brown → 07-which-colour
-**Photos:** owner's photos of the accessory sets in stock (5 colours); xBloom Studio photo from kafeikw.com.
+**Photos:** cover = owner's real photo of the Sage set fitted on a white xBloom Studio (cropped to remove another brand's cups); slides 2–6 = owner's photos of the 5 sets.
 **[check] with owner before posting:** the set's product name, that it fits the xBloom Studio, the colour names, and whether to show a price (none shown).
 
 ## Caption (copy all)
