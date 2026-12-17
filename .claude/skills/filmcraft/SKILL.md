@@ -16,6 +16,7 @@ $FC --version
 ## How it works
 - Everything is a command with an id and JSON params (794 of them). Find them with `$FC commands <filter>` and `$FC describe <id>`.
 - Headless sessions do not remember anything between calls: put the steps in a `.jsonl` script (one `{"id":..,"params":..}` per line, `#` comments ok) and run it with `--project p.fcproj --save` (or `--save-as` for a new file). Separate `exec` calls do not share selection.
+- Clip ids are NOT stable between projects (one imported file gave clips [6,7] in one project and [7,8] in another): always read them from the `newSequenceFromClip` / `timeline.place` result. `lumetri.applyPreset` needs the video clip id (the first of the pair).
 - Read the ids each step returns (items, clips, sequence, transition) and use them in the next script. `$FC --project p.fcproj inspect sequence` shows the timeline as JSON.
 - Time: most params take `seconds`, `frame` or `timecode`; raw ticks are 254016000000 per second.
 

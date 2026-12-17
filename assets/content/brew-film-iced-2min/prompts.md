@@ -12,3 +12,8 @@ Outputs (over GitHub's 100 MB limit, so NOT in git; sent to the owner in chat): 
 Owner asked for the Reel cut. Same style as the film: no text, dissolves (0.5 s), vertical 4K 2160x3840, 24 fps, original-audio and no-audio versions. No fade-in so frame 0 already shows the hook; 1 s fade-out.
 7 shots (`make-reel.py`): 9127 7.6-11.6 (bag tips, beans fall on the scale) | 9130 6-10 (beans into the grinder) | 9134 2.3-7.3 (ice spheres into the server) | 9136 4.5-8.5 (grounds into the dripper) | 9137 2-7 (pour + bloom) | 9139 1.5-5.5 (pour, side) | 9140 0.5-7.5 (pour over ice, ends on the glass). Kettle clip left out to keep it tight.
 Outputs (about 80 MB each, kept out of git, sent in chat): `final/iced-brew-reel-30s-original-audio-4k.mp4` (-17.3 LUFS), `final/iced-brew-reel-30s-no-audio-4k.mp4`.
+
+## Reel colour grade in FilmCraft (2026-12-17): free
+Owner: "Grade the Reel". Imported the finished `final/iced-brew-reel-30s-original-audio-4k.mp4` into FilmCraft as one clip and tried presets on 3 frames (2 s, 14 s, 28 s): comparison in `grade-looks-compare.jpg`.
+Chosen: **Warm Negative** (warm print stock, gentle roll-off): coffee and wood warmer, white filter and bag stay clean, shadows soft. Golden Dusk tinted the whites yellow; Hard Sun crushed the shadows; Faded Print looked washed out.
+Project: `iced-reel-grade-warm-negative.fcproj` (points at the absolute path of the ungraded Reel). Export: H.264 4K, quality 90 -> `final/iced-brew-reel-30s-graded-original-audio-4k.mp4`, silent copy `final/iced-brew-reel-30s-graded-no-audio-4k.mp4` (kept out of git, sent in chat).
