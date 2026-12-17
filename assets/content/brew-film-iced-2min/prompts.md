@@ -7,3 +7,8 @@ Story (shooting order): 9127 Peachy Pop beans on the scale | 9130 hand grinder |
 Trims (`make.py`): 9127 0.2-19.5, 9130 4.5-29, 9133 1-10, 9134 0.5-9.7, 9136 3-12, 9137 0-30, 9139 0-12, 9140 0-12.6; 0.8 s dissolves; fade in 0.6 s, out 1.2 s; 24 fps, H.264 CRF 18.
 Audio version: same chain as brew-film-2min (crossfades, highpass 70 Hz, dynaudnorm max +15.6 dB, loudnorm -16 LUFS).
 Outputs (over GitHub's 100 MB limit, so NOT in git; sent to the owner in chat): `final/iced-brew-film-2min-original-audio-4k-vertical.mp4`, `final/iced-brew-film-2min-no-audio-4k-vertical.mp4`. Cost $0.
+
+## 30-second Reel (2026-12-17): free
+Owner asked for the Reel cut. Same style as the film: no text, dissolves (0.5 s), vertical 4K 2160x3840, 24 fps, original-audio and no-audio versions. No fade-in so frame 0 already shows the hook; 1 s fade-out.
+7 shots (`make-reel.py`): 9127 7.6-11.6 (bag tips, beans fall on the scale) | 9130 6-10 (beans into the grinder) | 9134 2.3-7.3 (ice spheres into the server) | 9136 4.5-8.5 (grounds into the dripper) | 9137 2-7 (pour + bloom) | 9139 1.5-5.5 (pour, side) | 9140 0.5-7.5 (pour over ice, ends on the glass). Kettle clip left out to keep it tight.
+Outputs (about 80 MB each, kept out of git, sent in chat): `final/iced-brew-reel-30s-original-audio-4k.mp4` (-17.3 LUFS), `final/iced-brew-reel-30s-no-audio-4k.mp4`.
