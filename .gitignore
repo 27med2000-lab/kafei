@@ -7,3 +7,4 @@ node_modules/
 .shots/
 img-source/
 img-orig/
+graphify-out/
