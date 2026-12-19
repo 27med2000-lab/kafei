@@ -617,3 +617,21 @@ What changes and why: very high altitude and "aromatic" notes call for the two-t
 - Next change (one only): 88 °C for all pours. If still a little bitter → E55 Pro 92.
 - Owner details: 3:00 total (on target). Removed 6–7 pale beans (quakers) from 22 g, well above the 2–3 limit. Quakers taste of peanut, cereal or paper, which explains the nutty, dry note.
 - Action: quality issue for this Peachy Pop batch (SIAS order INV-20261031-02, Bold Beans Co., roasted 2 Nov 2026). Check a second bag (count pale beans in 20 g) before selling; if similar, raise it with the supplier with photos. Until then, sort beans before every brew.
+
+### 19 December 2026 — B75 iced, 15 g, owner's stronger ratio (any bean)
+Owner prefers stronger iced coffee (1:13.6), so the 15 g B75 recipe moves from 135 g + 90 g to 122 g + 82 g.
+
+- Coffee: 15 g. Grind a little finer than fine sea salt. E55 Pro 80 · Q Air 1.4.0 (estimates, not yet tested on the B75)
+- Water: Rawdatain Brew Water, 122 g hot + 82 g ice in the server = 204 g, 1:13.6. Filter: Timemore B75 wave or Kalita Wave 155, rinsed
+
+| Time | Pour # | Water this pour (g) | Total on scale (g) | Technique note |
+|---|---|---|---|---|
+| 0:00 | 1 | 24 | 24 | Bloom, gentle swirl so the bed sits flat |
+| 0:35 | 2 | 25 | 49 | Small circles in the middle; end of the 40% phase |
+| 1:05 | 3 | 37 | 86 | Small circles, keep off the paper |
+| 1:35 | 4 | 36 | 122 | Last pour, tap the dripper once to level the bed |
+
+Water temperature by bean: Kyoho Field 93 °C · Cattopia 92 °C · Bubble Gum 92 °C · Barry Boo 91 °C · Peachy Pop 88 °C (sort out pale beans first) · Banko Gotiti 94 °C · Guji 92 °C.
+- Total time: 2:15–2:45
+- Serving: chilled glass over 1 large cube; about 200 g in the glass; caffeine about 120–170 mg (estimate)
+- Fix it: sour or fast (under 2:10) → E55 Pro 3 numbers finer · bitter or dry → 2 °C cooler · weak → 16 g · flat → 2 °C hotter
