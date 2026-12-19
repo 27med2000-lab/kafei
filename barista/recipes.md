@@ -654,3 +654,21 @@ Why: Cattopia is sweet (blueberry, candy, chocolate, creamy; washed & carbonic m
 - Serving: warm cup, drink after 3–5 minutes (about 60 °C)
 - Expected taste: blueberry pie, candy sweetness, creamy chocolate finish
 - Fix it: sour or thin (done before 2:20) → 3 numbers finer · bitter or dry → 88 °C · weak → 16 g · flat → 92 °C
+
+### 19 December 2026 — Cattopia iced for 2, Hario V60 02
+Based on the owner's tested Cattopia iced recipe (B, Winton idea: E55 Pro 85, 93 °C bloom then 88 °C, 3:10, good but a little bitter), scaled to 32 g at the owner's stronger ratio (1:13.6). The later pours drop to 86 °C (the planned next step), and the grind goes coarser for the deeper bed.
+
+- Coffee: 32 g. Grind E55 Pro 89 · Q Air 1.6.0 (estimates)
+- Water: Rawdatain Brew Water, 261 g hot (first pour 93 °C, the rest 86 °C) + 174 g ice in the server = 435 g, 1:13.6
+
+| Time | Pour # | Water this pour (g) | Total on scale (g) | Technique note |
+|---|---|---|---|---|
+| 0:00 | 1 | 53 | 53 | 93 °C. Bloom, swirl; then cool the kettle to 86 °C |
+| 0:40 | 2 | 52 | 105 | 86 °C. Slow centre spiral |
+| 1:10 | 3 | 52 | 157 | Steady spiral, keep off the paper |
+| 1:40 | 4 | 52 | 209 | Same |
+| 2:10 | 5 | 52 | 261 | Same, then one gentle swirl |
+
+- Total time: 3:10–3:25, never past 3:30 (if slower, 3 numbers coarser)
+- Serving: swirl the server, split into 2 chilled glasses (about 218 g each) over 1 large cube each; caffeine about 130–190 mg per glass (estimate)
+- Fix it: sour or fast (under 2:50) → 3 numbers finer · bitter → 84 °C for pours 2–5 · weak → 34 g · flat → 88 °C
