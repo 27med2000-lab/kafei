@@ -21,6 +21,16 @@ const css = `${fonts} *{margin:0;box-sizing:border-box} body{width:1080px;height
  .chip{position:absolute;left:56px;top:56px;background:rgba(41,34,30,.88);color:#F5F1E8;border-radius:999px;padding:16px 30px 18px;font:700 34px/1 'Bricolage Grotesque';display:flex;gap:16px;align-items:center}
  .chip .ar{font:600 30px/1 'IBM Plex Sans Arabic';color:#E9C9A0}
  .num{position:absolute;right:56px;top:64px;font:600 26px/1 'Bricolage Grotesque';color:#29221E;opacity:.55}
+ .soon{background:#29221E;color:#F5F1E8;width:1080px;height:1350px;position:relative;padding:0 96px}
+ .soon .eb{position:absolute;top:96px;left:96px;font:600 26px/1 'Bricolage Grotesque';letter-spacing:.3em;color:#B9824B}
+ .soon h2{position:absolute;top:330px;left:90px;font:800 210px/.9 'Bricolage Grotesque';letter-spacing:-.05em}
+ .soon h2 em{font-style:normal;color:#B9824B}
+ .soon .ar{position:absolute;top:770px;right:96px;font:700 120px/1 'IBM Plex Sans Arabic';direction:rtl;color:#E9C9A0}
+ .soon .dots{position:absolute;top:960px;left:96px;display:flex;gap:18px}
+ .soon .d{width:62px;height:62px;border-radius:50%;border:3px solid rgba(245,241,232,.35)}
+ .d.black{background:#1d1b1a}.d.white{background:#efefec}.d.sage{background:#7e9473}.d.sand{background:#b8a58c}.d.brown{background:#5c4031}
+ .soon .sub{position:absolute;top:1060px;left:96px;font:500 32px/1.5 'Bricolage Grotesque';color:#EAE3D6}
+ .soon .hd{position:absolute;bottom:80px;right:96px;font:600 28px/1 'Bricolage Grotesque';color:#B9824B}
  .end{background:#F5F1E8;color:#29221E;width:1080px;height:1350px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;text-align:center}
  .end h2{font:800 84px/1.02 'Bricolage Grotesque';letter-spacing:-.04em}
  .end .ar{font:600 46px/1.35 'IBM Plex Sans Arabic';color:#76513B}
@@ -43,8 +53,8 @@ const css = `${fonts} *{margin:0;box-sizing:border-box} body{width:1080px;height
     const [k, en, ar] = sets[i];
     await shot(`<div class="photo"><img src="file://${S}/set-${k}.jpg"><div class="chip">${en} <span class="ar">${ar}</span></div><div class="num">${i + 2}/7</div></div>`, `0${i + 2}-${k}.png`);
   }
-  await shot(`<div class="end"><h2>Which colour<br>is yours?</h2><div class="ar">أي لون يناسب ستيشنك؟</div>
-    <div class="row">${sets.map(s => `<div class="c"><i>${s[3]}</i>${s[1]}</div>`).join('')}</div>
-    <div class="cta">Comment your colour · علّق باللون</div><div class="sub">Coming soon to Kafei · @kafei_kw</div></div>`, '07-which-colour.png');
+  await shot(`<div class="soon"><div class="eb">KAFEI · كفي</div><h2>Coming<br><em>soon.</em></h2><div class="ar">قريباً</div>
+    <div class="dots">${sets.map(s => `<span class="d ${s[0]}"></span>`).join('')}</div>
+    <div class="sub">xBloom station sets · 5 colours<div dir="rtl" style="text-align:left;font-family:'IBM Plex Sans Arabic';unicode-bidi:isolate">ستيشن <bdi>xBloom</bdi> · ٥ ألوان</div></div><div class="hd">@kafei_kw</div></div>`, '07-coming-soon.png');
   await b.close(); fs.unlinkSync(path.join(D, 'slide.html'));
 })();
