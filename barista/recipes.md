@@ -635,3 +635,22 @@ Water temperature by bean: Kyoho Field 93 °C · Cattopia 92 °C · Bubble Gum 9
 - Total time: 2:15–2:45
 - Serving: chilled glass over 1 large cube; about 200 g in the glass; caffeine about 120–170 mg (estimate)
 - Fix it: sour or fast (under 2:10) → E55 Pro 3 numbers finer · bitter or dry → 2 °C cooler · weak → 16 g · flat → 2 °C hotter
+
+### 19 December 2026 — Cattopia hot, Timemore B75, 15 g
+Why: Cattopia is sweet (blueberry, candy, chocolate, creamy; washed & carbonic maceration; medium-light). The flat B75 bed brings out that sweetness. The owner's iced test was a little bitter at 93/88 °C, so this hot recipe runs at 90 °C, uses the sweet 4:6 split (smaller first pour), and the owner's stronger taste (1:14).
+
+- Coffee: 15 g. Grind a little finer than fine sea salt. E55 Pro 86 · Q Air 1.5.0 (estimates)
+- Water: Rawdatain Brew Water, 210 g at 90 °C, ratio 1:14. Filter: B75 wave or Kalita Wave 155, rinsed; server and cup preheated
+
+| Time | Pour # | Water this pour (g) | Total on scale (g) | Technique note |
+|---|---|---|---|---|
+| 0:00 | 1 | 38 | 38 | Bloom, gentle swirl so the bed sits flat |
+| 0:40 | 2 | 46 | 84 | Small circles in the middle; end of the 40% phase (sweet split) |
+| 1:05 | 3 | 42 | 126 | Small circles, keep off the paper |
+| 1:30 | 4 | 42 | 168 | Same |
+| 1:55 | 5 | 42 | 210 | Same, then tap the dripper once to level the bed |
+
+- Total time: 2:30–2:50
+- Serving: warm cup, drink after 3–5 minutes (about 60 °C)
+- Expected taste: blueberry pie, candy sweetness, creamy chocolate finish
+- Fix it: sour or thin (done before 2:20) → 3 numbers finer · bitter or dry → 88 °C · weak → 16 g · flat → 92 °C
