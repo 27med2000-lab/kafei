@@ -672,3 +672,20 @@ Based on the owner's tested Cattopia iced recipe (B, Winton idea: E55 Pro 85, 93
 - Total time: 3:10–3:25, never past 3:30 (if slower, 3 numbers coarser)
 - Serving: swirl the server, split into 2 chilled glasses (about 218 g each) over 1 large cube each; caffeine about 130–190 mg per glass (estimate)
 - Fix it: sour or fast (under 2:50) → 3 numbers finer · bitter → 84 °C for pours 2–5 · weak → 34 g · flat → 88 °C
+
+### 19 December 2026 — Banko Gotiti iced for 2, Hario V60 02
+Scaled from the 1-cup Banko Gotiti recipe (20 g, 94 °C, E55 Pro 84; not yet tested by the owner) to 32 g at the owner's stronger ratio (1:13.6). Now about 76 days from the 4 Oct date, so keep the hot water and short bloom; grind coarser for the deeper bed.
+
+- Coffee: 32 g. Grind E55 Pro 88 · Q Air 1.5.2 (estimates)
+- Water: Rawdatain Brew Water, 261 g at 94 °C + 174 g ice in the server = 435 g, 1:13.6
+
+| Time | Pour # | Water this pour (g) | Total on scale (g) | Technique note |
+|---|---|---|---|---|
+| 0:00 | 1 | 52 | 52 | Bloom, swirl well (older coffee, short bloom) |
+| 0:35 | 2 | 52 | 104 | Slow centre spiral; end of the 40% phase |
+| 1:20 | 3 | 79 | 183 | Steady spiral, keep off the paper |
+| 2:05 | 4 | 78 | 261 | Last pour, one gentle swirl |
+
+- Total time: 3:10–3:25, never past 3:30 (if slower, 3 numbers coarser)
+- Serving: split into 2 chilled glasses (about 218 g each) over 1 large cube each; caffeine about 130–190 mg per glass (estimate)
+- Fix it: sour or thin (under 2:50) → 3 numbers finer · bitter or dry → 92 °C · weak → 34 g · dull → 60/44 first pours, then 96 °C
